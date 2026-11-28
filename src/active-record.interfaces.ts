@@ -128,7 +128,8 @@ export interface IJoinWith {
 
 /**
  * A row of a table as an object: its properties are the columns of the table
- * (`Yiisoft\ActiveRecord\ActiveRecordInterface`). What reads the table, its schema included, gives a promise.
+ * (`Yiisoft\ActiveRecord\ActiveRecordInterface`). What reads or writes the table gives a promise. The schema of the
+ * table is read once and kept by the connection: what needs it afterwards reads the kept schema, without a promise.
  */
 export interface IActiveRecord {
     /**
@@ -136,7 +137,7 @@ export interface IActiveRecord {
      *
      * @throws InvalidArgumentError when the model has no such property
      */
-    assignOldValue(propertyName: string, value: unknown): Promise<void>;
+    assignOldValue(propertyName: string, value: unknown): void;
 
     /**
      * Set the old values of the model. Without old values the model is new.
@@ -146,7 +147,7 @@ export interface IActiveRecord {
     /**
      * The column of a property.
      */
-    column(propertyName: string): Promise<AbstractColumn>;
+    column(propertyName: string): AbstractColumn;
 
     /**
      * A query of models.
@@ -178,7 +179,7 @@ export interface IActiveRecord {
     /**
      * Whether a model is the same row of the same table. A new model equals none.
      */
-    equals(record: IActiveRecord): Promise<boolean>;
+    equals(record: IActiveRecord): boolean;
 
     /**
      * The value of a property, `null` when it is not set or does not exist.
@@ -199,7 +200,7 @@ export interface IActiveRecord {
      */
     hasOne(modelClass: IModelClass, link: ILink): IActiveQuery;
 
-    hasProperty(name: string): Promise<boolean>;
+    hasProperty(name: string): boolean;
 
     /**
      * Insert the model as a new row. An auto-increment key left `null` is given its value.
@@ -212,7 +213,7 @@ export interface IActiveRecord {
     /**
      * Whether a property has changed since the model was read or saved.
      */
-    isChanged(): Promise<boolean>;
+    isChanged(): boolean;
 
     /**
      * Whether the model has no row yet: `save()` inserts it.
@@ -222,7 +223,7 @@ export interface IActiveRecord {
     /**
      * Whether a set of property names is the primary key of the model.
      */
-    isPrimaryKey(keys: string[]): Promise<boolean>;
+    isPrimaryKey(keys: string[]): boolean;
 
     /**
      * Whether a property has changed, compared with `!==`.
@@ -249,7 +250,7 @@ export interface IActiveRecord {
      *
      * @param skipIfSet `true` when absent: only the properties that are `null`
      */
-    loadDefaultValues(skipIfSet?: boolean): Promise<this>;
+    loadDefaultValues(skipIfSet?: boolean): this;
 
     /**
      * The model has a row: `save()` updates it. Its properties are held unchanged.
@@ -271,7 +272,7 @@ export interface IActiveRecord {
      *
      * @param propertyNames the properties to look at, all of them when absent
      */
-    newValues(propertyNames?: string[] | null): Promise<IPropertyValues>;
+    newValues(propertyNames?: string[] | null): IPropertyValues;
 
     /**
      * The value a property had when the model was read or saved, `null` when it had none.
@@ -283,13 +284,13 @@ export interface IActiveRecord {
     /**
      * Set the properties in one go; a value that is not a property of the model is left out.
      */
-    populateProperties(values: IPropertyValues): Promise<void>;
+    populateProperties(values: IPropertyValues): void;
 
     /**
      * Fill the model with a row read from the table: its values, converted by their columns, are the properties and
      * the old values.
      */
-    populateRecord(row: IRow): Promise<this>;
+    populateRecord(row: IRow): this;
 
     /**
      * Give a relation its models, without checking the relation exists.
@@ -299,40 +300,40 @@ export interface IActiveRecord {
     /**
      * The names of the properties of the primary key.
      */
-    primaryKey(): Promise<string[]>;
+    primaryKey(): string[];
 
     /**
      * The old value of the primary key.
      *
      * @throws LogicError when the model has no primary key, or one of several columns
      */
-    primaryKeyOldValue(): Promise<IPrimaryKeyValue>;
+    primaryKeyOldValue(): IPrimaryKeyValue;
 
     /**
      * The old values of the primary key, by property name.
      *
      * @throws LogicError when the model has no primary key
      */
-    primaryKeyOldValues(): Promise<IPrimaryKeyValues>;
+    primaryKeyOldValues(): IPrimaryKeyValues;
 
     /**
      * The value of the primary key.
      *
      * @throws LogicError when the model has no primary key, or one of several columns
      */
-    primaryKeyValue(): Promise<IPrimaryKeyValue>;
+    primaryKeyValue(): IPrimaryKeyValue;
 
     /**
      * The values of the primary key, by property name.
      *
      * @throws LogicError when the model has no primary key
      */
-    primaryKeyValues(): Promise<IPrimaryKeyValues>;
+    primaryKeyValues(): IPrimaryKeyValues;
 
     /**
      * The names of the properties of the model: the columns of its table.
      */
-    propertyNames(): Promise<string[]>;
+    propertyNames(): string[];
 
     /**
      * The values of the properties, by name.
@@ -340,7 +341,15 @@ export interface IActiveRecord {
      * @param names the properties to give, all of them when absent
      * @param except the properties to leave out
      */
-    propertyValues(names?: string[] | null, except?: string[]): Promise<IPropertyValues>;
+    propertyValues(names?: string[] | null, except?: string[]): IPropertyValues;
+
+    /**
+     * Read the schema of the table of the model, through the connection that keeps it. Every method that reads or
+     * writes the table does it first.
+     *
+     * @throws InvalidConfigError when the table does not exist
+     */
+    readTableSchema(): Promise<TableSchema>;
 
     /**
      * The relations that hold their models, by name.
@@ -386,7 +395,7 @@ export interface IActiveRecord {
      *
      * @throws InvalidConfigError when the table does not exist
      */
-    tableSchema(): Promise<TableSchema>;
+    tableSchema(): TableSchema;
 
     /**
      * Unlink a model from this one: the foreign key is set to `null` and its model saved, or its row deleted.

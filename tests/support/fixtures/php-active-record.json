@@ -1,0 +1,823 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArCustomers}}",
+        "CREATE TABLE {{%nodeArCustomers}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL, [[email]] VARCHAR(128) NULL UNIQUE, [[age]] INT NOT NULL DEFAULT 18, [[balance]] DECIMAL(10,2) NOT NULL DEFAULT 0.00, [[active]] TINYINT(1) NOT NULL DEFAULT 1, [[score]] DOUBLE NULL, [[meta]] JSON NULL, [[dateCreate]] DATETIME NULL, [[visits]] INT NOT NULL DEFAULT 0)",
+        "DROP TABLE IF EXISTS {{%nodeArDocuments}}",
+        "CREATE TABLE {{%nodeArDocuments}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[title]] VARCHAR(64) NOT NULL, [[version]] BIGINT NOT NULL DEFAULT 0)",
+        "DROP TABLE IF EXISTS {{%nodeArPairs}}",
+        "CREATE TABLE {{%nodeArPairs}} ([[leftId]] INT NOT NULL, [[rightId]] INT NOT NULL, [[label]] VARCHAR(16) NULL, PRIMARY KEY ([[leftId]], [[rightId]]))"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArDocuments}}",
+        "DROP TABLE IF EXISTS {{%nodeArPairs}}"
+    ],
+    "steps": {
+        "new": {
+            "isNew": true,
+            "isChanged": true,
+            "values": {
+                "name": null,
+                "email": null,
+                "score": null,
+                "meta": null,
+                "dateCreate": null
+            },
+            "oldValues": {},
+            "newValues": {
+                "name": null,
+                "email": null,
+                "score": null,
+                "meta": null,
+                "dateCreate": null
+            }
+        },
+        "set": {
+            "isNew": true,
+            "isChanged": true,
+            "values": {
+                "name": "Qiang",
+                "email": "q@example.com",
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                }
+            },
+            "oldValues": {},
+            "newValues": {
+                "name": "Qiang",
+                "email": "q@example.com",
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                }
+            }
+        },
+        "inserted": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Qiang",
+                "email": "q@example.com",
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                }
+            },
+            "oldValues": {
+                "name": "Qiang",
+                "email": "q@example.com",
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "id": 1
+            },
+            "newValues": {}
+        },
+        "insertedRows": [
+            {
+                "id": "1",
+                "name": "Qiang",
+                "email": "q@example.com",
+                "age": "18",
+                "balance": "12.50",
+                "active": "1",
+                "score": "1.5",
+                "meta": "{\"a\":1,\"b\":[1,2]}",
+                "dateCreate": "2026-11-28 10:20:30",
+                "visits": "0"
+            }
+        ],
+        "read": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Qiang",
+                "email": "q@example.com",
+                "age": 18,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang",
+                "email": "q@example.com",
+                "age": 18,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "newValues": {}
+        },
+        "updateUnchanged": 0,
+        "changed": {
+            "isNew": false,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "q@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang",
+                "email": "q@example.com",
+                "age": 18,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "newValues": {
+                "name": "Qiang Xue",
+                "age": 30
+            }
+        },
+        "update": 1,
+        "updated": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "q@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "q@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "newValues": {}
+        },
+        "savedWithValues": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 1.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "newValues": {}
+        },
+        "updateSameValue": 0,
+        "updateNamed": 1,
+        "afterUpdateNamed": {
+            "isNew": false,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 0
+            },
+            "newValues": {
+                "age": 31
+            }
+        },
+        "updatedRows": [
+            {
+                "id": "1",
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": "30",
+                "balance": "12.50",
+                "active": "1",
+                "score": "2.5",
+                "meta": "{\"a\":1,\"b\":[1,2]}",
+                "dateCreate": "2026-11-28 10:20:30",
+                "visits": "0"
+            }
+        ],
+        "counted": {
+            "isNew": false,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 3
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 30,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 3
+            },
+            "newValues": {
+                "age": 31
+            }
+        },
+        "updateAllCounters": 1,
+        "countedRows": [
+            {
+                "id": "1",
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": "32",
+                "balance": "12.50",
+                "active": "1",
+                "score": "2.5",
+                "meta": "{\"a\":1,\"b\":[1,2]}",
+                "dateCreate": "2026-11-28 10:20:30",
+                "visits": "2"
+            }
+        ],
+        "marked": {
+            "newValues": {
+                "name": "Qiang Xue",
+                "age": 31
+            },
+            "name": true,
+            "email": false,
+            "none": false
+        },
+        "updateMarked": 1,
+        "updateAll": 1,
+        "deleteAllNone": 0,
+        "upserted": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Other",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 0,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 2
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Other",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 0,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 2
+            },
+            "newValues": {}
+        },
+        "upsertedNamed": {
+            "isNew": false,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "Third",
+                "email": "x@example.com",
+                "score": null,
+                "meta": null,
+                "dateCreate": null
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Third",
+                "email": "x@example.com",
+                "score": null
+            },
+            "newValues": {
+                "meta": null,
+                "dateCreate": null
+            }
+        },
+        "upsertedNew": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 4,
+                "name": "Fourth",
+                "email": "fourth@example.com",
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            },
+            "oldValues": {
+                "id": 4,
+                "name": "Fourth",
+                "email": "fourth@example.com",
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            },
+            "newValues": {}
+        },
+        "upsertedRows": [
+            {
+                "id": "1",
+                "name": "Third",
+                "email": "x@example.com",
+                "age": "31",
+                "balance": "12.50",
+                "active": "0",
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": "2"
+            },
+            {
+                "id": "4",
+                "name": "Fourth",
+                "email": "fourth@example.com",
+                "age": "18",
+                "balance": "0.00",
+                "active": "1",
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": "0"
+            }
+        ],
+        "told": {
+            "propertyNames": [
+                "id",
+                "name",
+                "email",
+                "age",
+                "balance",
+                "active",
+                "score",
+                "meta",
+                "dateCreate",
+                "visits"
+            ],
+            "primaryKey": [
+                "id"
+            ],
+            "primaryKeyValue": 1,
+            "primaryKeyOldValue": 1,
+            "primaryKeyValues": {
+                "id": 1
+            },
+            "some": {
+                "name": "Qiang Xue",
+                "age": 31
+            },
+            "hasName": true,
+            "hasNone": false,
+            "isPrimaryKey": true,
+            "isNotPrimaryKey": false,
+            "oldName": "Qiang Xue",
+            "oldNone": null,
+            "getNone": null,
+            "equalsItself": true,
+            "equalsOther": false,
+            "equalsNew": false,
+            "tableNames": [
+                "{{%order_item}}",
+                "{{%user_ar}}",
+                "{{%bit_values}}"
+            ]
+        },
+        "defaults": {
+            "isNew": true,
+            "isChanged": true,
+            "values": {
+                "name": null,
+                "email": null,
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            },
+            "oldValues": {},
+            "newValues": {
+                "name": null,
+                "email": null,
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            }
+        },
+        "defaultsOverSet": {
+            "isNew": true,
+            "isChanged": true,
+            "values": {
+                "name": "kept",
+                "email": null,
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            },
+            "oldValues": {},
+            "newValues": {
+                "name": "kept",
+                "email": null,
+                "age": 18,
+                "balance": "0.00",
+                "active": 1,
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": 0
+            }
+        },
+        "errors": {
+            "insertExisting": [
+                "InvalidCallException",
+                "The record is not new and cannot be inserted."
+            ],
+            "updateNew": [
+                "InvalidCallException",
+                "The record is new and cannot be updated."
+            ],
+            "upsertExisting": [
+                "InvalidCallException",
+                "The record is not new and cannot be inserted."
+            ],
+            "countersNew": [
+                "LogicException",
+                "Updating counters is not possible for new records."
+            ],
+            "assignOldValue": [
+                "InvalidArgumentException",
+                "Customer has no property named \"none\"."
+            ],
+            "primaryKeyValue": [
+                "LogicException",
+                "Pair has multiple primary keys. Use primaryKeyValues() method instead."
+            ],
+            "primaryKeyOldValue": [
+                "LogicException",
+                "Pair has multiple primary keys. Use primaryKeyOldValues() method instead."
+            ]
+        },
+        "delete": 1,
+        "deleted": {
+            "isNew": true,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 3
+            },
+            "oldValues": {},
+            "newValues": {
+                "id": 1,
+                "name": "Qiang Xue",
+                "email": "x@example.com",
+                "age": 31,
+                "balance": "12.50",
+                "active": 1,
+                "score": 2.5,
+                "meta": {
+                    "a": 1,
+                    "b": [
+                        1,
+                        2
+                    ]
+                },
+                "dateCreate": {
+                    "date": "2026-11-28T10:20:30.000Z"
+                },
+                "visits": 3
+            }
+        },
+        "deletedRows": [
+            {
+                "id": "4",
+                "name": "Fourth",
+                "email": "fourth@example.com",
+                "age": "18",
+                "balance": "0.00",
+                "active": "1",
+                "score": null,
+                "meta": null,
+                "dateCreate": null,
+                "visits": "0"
+            }
+        ],
+        "documentInserted": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "title": "a",
+                "version": 0
+            },
+            "oldValues": {
+                "title": "a",
+                "version": 0,
+                "id": 1
+            },
+            "newValues": {}
+        },
+        "documentUpdate": 1,
+        "documentUpdated": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "title": "b",
+                "version": 1
+            },
+            "oldValues": {
+                "title": "b",
+                "version": 1,
+                "id": 1
+            },
+            "newValues": {}
+        },
+        "staleUpdate": [
+            "OptimisticLockException",
+            "The object being updated is outdated."
+        ],
+        "staleDelete": [
+            "OptimisticLockException",
+            "The object being deleted is outdated."
+        ],
+        "documentRows": [
+            {
+                "id": "1",
+                "title": "b",
+                "version": "1"
+            }
+        ],
+        "documentDelete": 1,
+        "pairSaved": {
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "leftId": 1,
+                "rightId": 2,
+                "label": "x"
+            },
+            "oldValues": {
+                "leftId": 1,
+                "rightId": 2,
+                "label": "x"
+            },
+            "newValues": {}
+        },
+        "pairRows": [
+            {
+                "leftId": "1",
+                "rightId": "2",
+                "label": "y"
+            }
+        ],
+        "pairKeys": {
+            "values": {
+                "leftId": 1,
+                "rightId": 2
+            },
+            "oldValues": {
+                "leftId": 1,
+                "rightId": 2
+            }
+        },
+        "pairDelete": 1
+    }
+}

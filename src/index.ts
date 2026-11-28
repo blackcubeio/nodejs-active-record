@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { AbstractActiveRecord, ActiveRecord } from './active-record';
 export {
     InvalidCallError,
     InvalidConfigError,
@@ -29,6 +30,7 @@ export {
     type IVia,
     type IWith,
 } from './active-record.interfaces';
+export { ConnectionProvider } from './connection-provider';
 export {
     type IElastic,
     type IElasticQuery,
@@ -45,6 +47,12 @@ export {
 } from './hazeltree/hazeltree.interfaces';
 export { Matrix } from './hazeltree/helpers/matrix';
 export { TreeHelper } from './hazeltree/helpers/tree-helper';
+export {
+    isOptimisticLock,
+    OptimisticLockError,
+    type IOptimisticLock,
+} from './optimistic-lock';
+export { PopulateProperty } from './populate-property.decorator';
 export {
     type IFormulaeExpression,
     type IScopableQuery,
