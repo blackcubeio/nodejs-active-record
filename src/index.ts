@@ -1,0 +1,50 @@
+/**
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+export {
+    InvalidCallError,
+    InvalidConfigError,
+    UnknownPropertyError,
+    UnknownScopeError,
+} from './active-record.errors';
+export {
+    type IActiveQuery,
+    type IActiveQueryResult,
+    type IActiveRecord,
+    type IActiveRecordConstructor,
+    type IJoinWith,
+    type ILink,
+    type IModelClass,
+    type IPrimaryKeyValue,
+    type IPrimaryKeyValues,
+    type IProperties,
+    type IPropertyValues,
+    type IRelated,
+    type IRelationCallback,
+    type IRelations,
+    type IUpdateFrom,
+    type IVia,
+    type IWith,
+} from './active-record.interfaces';
+export {
+    type IElastic,
+    type IElasticQuery,
+} from './elastic/elastic.interfaces';
+export {
+    InvalidItemConfigurationError,
+    InvalidSegmentError,
+} from './hazeltree/hazeltree.errors';
+export {
+    type IHazeltree,
+    type IHazeltreeQuery,
+} from './hazeltree/hazeltree.interfaces';
+export {
+    type IFormulaeExpression,
+    type IScopableQuery,
+    type IScope,
+    type IScopeConstructor,
+    type IScopeParameters,
+} from './scope.interfaces';
