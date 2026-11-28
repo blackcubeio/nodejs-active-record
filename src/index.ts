@@ -40,7 +40,11 @@ export {
 export {
     type IHazeltree,
     type IHazeltreeQuery,
+    type IMatrixData,
+    type IMatrixValue,
 } from './hazeltree/hazeltree.interfaces';
+export { Matrix } from './hazeltree/helpers/matrix';
+export { TreeHelper } from './hazeltree/helpers/tree-helper';
 export {
     type IFormulaeExpression,
     type IScopableQuery,

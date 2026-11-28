@@ -1,0 +1,5325 @@
+{
+    "paths": [
+        {
+            "path": "1",
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:2",
+                "i:1",
+                "i:-1"
+            ],
+            "left": "f:3ff0000000000000",
+            "right": "f:4000000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:1",
+            "matrixLastSegment": "i:1",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "1",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        },
+        {
+            "path": "2",
+            "matrix": [
+                "i:2",
+                "i:3",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:3",
+                "i:1",
+                "i:-2"
+            ],
+            "left": "f:4000000000000000",
+            "right": "f:4008000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:2",
+            "matrixLastSegment": "i:2",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "2",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        },
+        {
+            "path": "3",
+            "matrix": [
+                "i:3",
+                "i:4",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:4",
+                "i:1",
+                "i:-3"
+            ],
+            "left": "f:4008000000000000",
+            "right": "f:4010000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:3",
+            "matrixLastSegment": "i:3",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "3",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        },
+        {
+            "path": "5",
+            "matrix": [
+                "i:5",
+                "i:6",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:6",
+                "i:1",
+                "i:-5"
+            ],
+            "left": "f:4014000000000000",
+            "right": "f:4018000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:5",
+            "matrixLastSegment": "i:5",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "5",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        },
+        {
+            "path": "10",
+            "matrix": [
+                "i:10",
+                "i:11",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:11",
+                "i:1",
+                "i:-10"
+            ],
+            "left": "f:4024000000000000",
+            "right": "f:4026000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:10",
+            "matrixLastSegment": "i:10",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "10",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        },
+        {
+            "path": "1.1",
+            "matrix": [
+                "i:3",
+                "i:5",
+                "i:2",
+                "i:3"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-3",
+                "i:5",
+                "i:2",
+                "i:-3"
+            ],
+            "left": "f:3ff8000000000000",
+            "right": "f:3ffaaaaaaaaaaaab",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:1",
+            "matrixLastSegment": "i:1",
+            "basePath": "1",
+            "matrixBasePath": "1",
+            "parent": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:1"
+            ],
+            "back": "1.1",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "1"
+            ]
+        },
+        {
+            "path": "1.2",
+            "matrix": [
+                "i:5",
+                "i:7",
+                "i:3",
+                "i:4"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-4",
+                "i:7",
+                "i:3",
+                "i:-5"
+            ],
+            "left": "f:3ffaaaaaaaaaaaab",
+            "right": "f:3ffc000000000000",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:2",
+            "matrixLastSegment": "i:2",
+            "basePath": "1",
+            "matrixBasePath": "1",
+            "parent": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:1"
+            ],
+            "back": "1.2",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "1"
+            ]
+        },
+        {
+            "path": "1.3",
+            "matrix": [
+                "i:7",
+                "i:9",
+                "i:4",
+                "i:5"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-5",
+                "i:9",
+                "i:4",
+                "i:-7"
+            ],
+            "left": "f:3ffc000000000000",
+            "right": "f:3ffccccccccccccd",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:3",
+            "matrixLastSegment": "i:3",
+            "basePath": "1",
+            "matrixBasePath": "1",
+            "parent": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:1"
+            ],
+            "back": "1.3",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "1"
+            ]
+        },
+        {
+            "path": "2.1",
+            "matrix": [
+                "i:5",
+                "i:8",
+                "i:2",
+                "i:3"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-3",
+                "i:8",
+                "i:2",
+                "i:-5"
+            ],
+            "left": "f:4004000000000000",
+            "right": "f:4005555555555555",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:1",
+            "matrixLastSegment": "i:1",
+            "basePath": "2",
+            "matrixBasePath": "2",
+            "parent": [
+                "i:2",
+                "i:3",
+                "i:1",
+                "i:1"
+            ],
+            "back": "2.1",
+            "ancestorMatrices": [
+                [
+                    "i:2",
+                    "i:3",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "2"
+            ]
+        },
+        {
+            "path": "2.4",
+            "matrix": [
+                "i:14",
+                "i:17",
+                "i:5",
+                "i:6"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-6",
+                "i:17",
+                "i:5",
+                "i:-14"
+            ],
+            "left": "f:4006666666666666",
+            "right": "f:4006aaaaaaaaaaab",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:4",
+            "matrixLastSegment": "i:4",
+            "basePath": "2",
+            "matrixBasePath": "2",
+            "parent": [
+                "i:2",
+                "i:3",
+                "i:1",
+                "i:1"
+            ],
+            "back": "2.4",
+            "ancestorMatrices": [
+                [
+                    "i:2",
+                    "i:3",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "2"
+            ]
+        },
+        {
+            "path": "3.7",
+            "matrix": [
+                "i:31",
+                "i:35",
+                "i:8",
+                "i:9"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-9",
+                "i:35",
+                "i:8",
+                "i:-31"
+            ],
+            "left": "f:400f000000000000",
+            "right": "f:400f1c71c71c71c7",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:7",
+            "matrixLastSegment": "i:7",
+            "basePath": "3",
+            "matrixBasePath": "3",
+            "parent": [
+                "i:3",
+                "i:4",
+                "i:1",
+                "i:1"
+            ],
+            "back": "3.7",
+            "ancestorMatrices": [
+                [
+                    "i:3",
+                    "i:4",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "3"
+            ]
+        },
+        {
+            "path": "1.1.1",
+            "matrix": [
+                "i:8",
+                "i:13",
+                "i:5",
+                "i:8"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-8",
+                "i:13",
+                "i:5",
+                "i:-8"
+            ],
+            "left": "f:3ff999999999999a",
+            "right": "f:3ffa000000000000",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:1",
+            "matrixLastSegment": "i:1",
+            "basePath": "1.1",
+            "matrixBasePath": "1.1",
+            "parent": [
+                "i:3",
+                "i:5",
+                "i:2",
+                "i:3"
+            ],
+            "back": "1.1.1",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:5",
+                    "i:2",
+                    "i:3"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.1"
+            ]
+        },
+        {
+            "path": "1.1.2",
+            "matrix": [
+                "i:13",
+                "i:18",
+                "i:8",
+                "i:11"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-11",
+                "i:18",
+                "i:8",
+                "i:-13"
+            ],
+            "left": "f:3ffa000000000000",
+            "right": "f:3ffa2e8ba2e8ba2f",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:2",
+            "matrixLastSegment": "i:2",
+            "basePath": "1.1",
+            "matrixBasePath": "1.1",
+            "parent": [
+                "i:3",
+                "i:5",
+                "i:2",
+                "i:3"
+            ],
+            "back": "1.1.2",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:5",
+                    "i:2",
+                    "i:3"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.1"
+            ]
+        },
+        {
+            "path": "1.2.1",
+            "matrix": [
+                "i:12",
+                "i:19",
+                "i:7",
+                "i:11"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-11",
+                "i:19",
+                "i:7",
+                "i:-12"
+            ],
+            "left": "f:3ffb6db6db6db6db",
+            "right": "f:3ffba2e8ba2e8ba3",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:1",
+            "matrixLastSegment": "i:1",
+            "basePath": "1.2",
+            "matrixBasePath": "1.2",
+            "parent": [
+                "i:5",
+                "i:7",
+                "i:3",
+                "i:4"
+            ],
+            "back": "1.2.1",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2"
+            ]
+        },
+        {
+            "path": "1.2.3",
+            "matrix": [
+                "i:26",
+                "i:33",
+                "i:15",
+                "i:19"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-19",
+                "i:33",
+                "i:15",
+                "i:-26"
+            ],
+            "left": "f:3ffbbbbbbbbbbbbc",
+            "right": "f:3ffbca1af286bca2",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:3",
+            "matrixLastSegment": "i:3",
+            "basePath": "1.2",
+            "matrixBasePath": "1.2",
+            "parent": [
+                "i:5",
+                "i:7",
+                "i:3",
+                "i:4"
+            ],
+            "back": "1.2.3",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2"
+            ]
+        },
+        {
+            "path": "2.4.3",
+            "matrix": [
+                "i:65",
+                "i:82",
+                "i:23",
+                "i:29"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-29",
+                "i:82",
+                "i:23",
+                "i:-65"
+            ],
+            "left": "f:40069bd37a6f4dea",
+            "right": "f:40069ee58469ee58",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:3",
+            "matrixLastSegment": "i:3",
+            "basePath": "2.4",
+            "matrixBasePath": "2.4",
+            "parent": [
+                "i:14",
+                "i:17",
+                "i:5",
+                "i:6"
+            ],
+            "back": "2.4.3",
+            "ancestorMatrices": [
+                [
+                    "i:2",
+                    "i:3",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:14",
+                    "i:17",
+                    "i:5",
+                    "i:6"
+                ]
+            ],
+            "ancestorPaths": [
+                "2",
+                "2.4"
+            ]
+        },
+        {
+            "path": "2.1.4",
+            "matrix": [
+                "i:37",
+                "i:45",
+                "i:14",
+                "i:17"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-17",
+                "i:45",
+                "i:14",
+                "i:-37"
+            ],
+            "left": "f:4005249249249249",
+            "right": "f:40052d2d2d2d2d2d",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:4",
+            "matrixLastSegment": "i:4",
+            "basePath": "2.1",
+            "matrixBasePath": "2.1",
+            "parent": [
+                "i:5",
+                "i:8",
+                "i:2",
+                "i:3"
+            ],
+            "back": "2.1.4",
+            "ancestorMatrices": [
+                [
+                    "i:2",
+                    "i:3",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:8",
+                    "i:2",
+                    "i:3"
+                ]
+            ],
+            "ancestorPaths": [
+                "2",
+                "2.1"
+            ]
+        },
+        {
+            "path": "10.20.30",
+            "matrix": [
+                "i:7460",
+                "i:7701",
+                "i:681",
+                "i:703"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-703",
+                "i:7701",
+                "i:681",
+                "i:-7460"
+            ],
+            "left": "f:4025e8b16ee54f52",
+            "right": "f:4025e8b1b4fbfe8b",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:30",
+            "matrixLastSegment": "i:30",
+            "basePath": "10.20",
+            "matrixBasePath": "10.20",
+            "parent": [
+                "i:230",
+                "i:241",
+                "i:21",
+                "i:22"
+            ],
+            "back": "10.20.30",
+            "ancestorMatrices": [
+                [
+                    "i:10",
+                    "i:11",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:230",
+                    "i:241",
+                    "i:21",
+                    "i:22"
+                ]
+            ],
+            "ancestorPaths": [
+                "10",
+                "10.20"
+            ]
+        },
+        {
+            "path": "100.200.300",
+            "matrix": [
+                "i:6140600",
+                "i:6161001",
+                "i:60801",
+                "i:61003"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-61003",
+                "i:6161001",
+                "i:60801",
+                "i:-6140600"
+            ],
+            "left": "f:40593faee3c6fd8c",
+            "right": "f:40593faee3c747a8",
+            "level": "i:3",
+            "matrixLevel": "i:3",
+            "lastSegment": "i:300",
+            "matrixLastSegment": "i:300",
+            "basePath": "100.200",
+            "matrixBasePath": "100.200",
+            "parent": [
+                "i:20300",
+                "i:20401",
+                "i:201",
+                "i:202"
+            ],
+            "back": "100.200.300",
+            "ancestorMatrices": [
+                [
+                    "i:100",
+                    "i:101",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:20300",
+                    "i:20401",
+                    "i:201",
+                    "i:202"
+                ]
+            ],
+            "ancestorPaths": [
+                "100",
+                "100.200"
+            ]
+        },
+        {
+            "path": "1.2.3.4",
+            "matrix": [
+                "i:158",
+                "i:191",
+                "i:91",
+                "i:110"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-110",
+                "i:191",
+                "i:91",
+                "i:-158"
+            ],
+            "left": "f:3ffbc7bc7bc7bc7c",
+            "right": "f:3ffbc8253c8253c8",
+            "level": "i:4",
+            "matrixLevel": "i:4",
+            "lastSegment": "i:4",
+            "matrixLastSegment": "i:4",
+            "basePath": "1.2.3",
+            "matrixBasePath": "1.2.3",
+            "parent": [
+                "i:26",
+                "i:33",
+                "i:15",
+                "i:19"
+            ],
+            "back": "1.2.3.4",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:26",
+                    "i:33",
+                    "i:15",
+                    "i:19"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2",
+                "1.2.3"
+            ]
+        },
+        {
+            "path": "1.2.3.4.5",
+            "matrix": [
+                "i:1113",
+                "i:1304",
+                "i:641",
+                "i:751"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-751",
+                "i:1304",
+                "i:641",
+                "i:-1113"
+            ],
+            "left": "f:3ffbc8165d7437ea",
+            "right": "f:3ffbc8188b141ca2",
+            "level": "i:5",
+            "matrixLevel": "i:5",
+            "lastSegment": "i:5",
+            "matrixLastSegment": "i:5",
+            "basePath": "1.2.3.4",
+            "matrixBasePath": "1.2.3.4",
+            "parent": [
+                "i:158",
+                "i:191",
+                "i:91",
+                "i:110"
+            ],
+            "back": "1.2.3.4.5",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:26",
+                    "i:33",
+                    "i:15",
+                    "i:19"
+                ],
+                [
+                    "i:158",
+                    "i:191",
+                    "i:91",
+                    "i:110"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2",
+                "1.2.3",
+                "1.2.3.4"
+            ]
+        },
+        {
+            "path": "3.1.4.1.5",
+            "matrix": [
+                "i:988",
+                "i:1163",
+                "i:271",
+                "i:319"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-319",
+                "i:1163",
+                "i:271",
+                "i:-988"
+            ],
+            "left": "f:400d2a825c935d85",
+            "right": "f:400d2a886d241ce4",
+            "level": "i:5",
+            "matrixLevel": "i:5",
+            "lastSegment": "i:5",
+            "matrixLastSegment": "i:5",
+            "basePath": "3.1.4.1",
+            "matrixBasePath": "3.1.4.1",
+            "parent": [
+                "i:113",
+                "i:175",
+                "i:31",
+                "i:48"
+            ],
+            "back": "3.1.4.1.5",
+            "ancestorMatrices": [
+                [
+                    "i:3",
+                    "i:4",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:7",
+                    "i:11",
+                    "i:2",
+                    "i:3"
+                ],
+                [
+                    "i:51",
+                    "i:62",
+                    "i:14",
+                    "i:17"
+                ],
+                [
+                    "i:113",
+                    "i:175",
+                    "i:31",
+                    "i:48"
+                ]
+            ],
+            "ancestorPaths": [
+                "3",
+                "3.1",
+                "3.1.4",
+                "3.1.4.1"
+            ]
+        },
+        {
+            "path": "1.2.3.4.5.6.7",
+            "matrix": [
+                "i:80624",
+                "i:90865",
+                "i:46433",
+                "i:52331"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-52331",
+                "i:90865",
+                "i:46433",
+                "i:-80624"
+            ],
+            "left": "f:3ffbc8184d7ec75f",
+            "right": "f:3ffbc8184d9b0f4c",
+            "level": "i:7",
+            "matrixLevel": "i:7",
+            "lastSegment": "i:7",
+            "matrixLastSegment": "i:7",
+            "basePath": "1.2.3.4.5.6",
+            "matrixBasePath": "1.2.3.4.5.6",
+            "parent": [
+                "i:8937",
+                "i:10241",
+                "i:5147",
+                "i:5898"
+            ],
+            "back": "1.2.3.4.5.6.7",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:26",
+                    "i:33",
+                    "i:15",
+                    "i:19"
+                ],
+                [
+                    "i:158",
+                    "i:191",
+                    "i:91",
+                    "i:110"
+                ],
+                [
+                    "i:1113",
+                    "i:1304",
+                    "i:641",
+                    "i:751"
+                ],
+                [
+                    "i:8937",
+                    "i:10241",
+                    "i:5147",
+                    "i:5898"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2",
+                "1.2.3",
+                "1.2.3.4",
+                "1.2.3.4.5",
+                "1.2.3.4.5.6"
+            ]
+        },
+        {
+            "path": "1.2.3.4.5.6.7.8.9.10",
+            "matrix": [
+                "i:106809565",
+                "i:116601199",
+                "i:61513799",
+                "i:67153000"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-67153000",
+                "i:116601199",
+                "i:61513799",
+                "i:-106809565"
+            ],
+            "left": "f:3ffbc8184d987f80",
+            "right": "f:3ffbc8184d987f81",
+            "level": "i:10",
+            "matrixLevel": "i:10",
+            "lastSegment": "i:10",
+            "matrixLastSegment": "i:10",
+            "basePath": "1.2.3.4.5.6.7.8.9",
+            "matrixBasePath": "1.2.3.4.5.6.7.8.9",
+            "parent": [
+                "i:8893225",
+                "i:9791634",
+                "i:5121789",
+                "i:5639201"
+            ],
+            "back": "1.2.3.4.5.6.7.8.9.10",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:5",
+                    "i:7",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:26",
+                    "i:33",
+                    "i:15",
+                    "i:19"
+                ],
+                [
+                    "i:158",
+                    "i:191",
+                    "i:91",
+                    "i:110"
+                ],
+                [
+                    "i:1113",
+                    "i:1304",
+                    "i:641",
+                    "i:751"
+                ],
+                [
+                    "i:8937",
+                    "i:10241",
+                    "i:5147",
+                    "i:5898"
+                ],
+                [
+                    "i:80624",
+                    "i:90865",
+                    "i:46433",
+                    "i:52331"
+                ],
+                [
+                    "i:807544",
+                    "i:898409",
+                    "i:465081",
+                    "i:517412"
+                ],
+                [
+                    "i:8893225",
+                    "i:9791634",
+                    "i:5121789",
+                    "i:5639201"
+                ]
+            ],
+            "ancestorPaths": [
+                "1",
+                "1.2",
+                "1.2.3",
+                "1.2.3.4",
+                "1.2.3.4.5",
+                "1.2.3.4.5.6",
+                "1.2.3.4.5.6.7",
+                "1.2.3.4.5.6.7.8",
+                "1.2.3.4.5.6.7.8.9"
+            ]
+        },
+        {
+            "path": "1000000.1000000.1000000",
+            "matrix": [
+                "i:1000004000003000000",
+                "i:1000005000006000001",
+                "i:1000003000001",
+                "i:1000004000003"
+            ],
+            "determinant": "f:42e0000000000000",
+            "inverse": [
+                "f:3f7d1a9c43206000",
+                "f:c0bbc1767f9df1bb",
+                "f:bf7d1a9a5ad82000",
+                "f:40bbc174adf44c0e"
+            ],
+            "left": "f:412e8481ffffde73",
+            "right": "f:412e8481ffffde72",
+            "level": "i:3",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:1000000",
+            "matrixLastSegment": "i:1000000",
+            "basePath": "1000000.1000000",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": [
+                "f:426d1b0000000000",
+                "i:1000003000001",
+                "i:1000001",
+                "i:1000002"
+            ],
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": [
+                [
+                    "i:1000000",
+                    "i:1000001",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:1000002000000",
+                    "i:1000003000001",
+                    "i:1000001",
+                    "i:1000002"
+                ]
+            ],
+            "ancestorPaths": [
+                "1000000",
+                "1000000.1000000"
+            ]
+        },
+        {
+            "path": "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+            "matrix": [
+                "i:7540975847100341583",
+                "i:8497044673870859191",
+                "i:956068826770517608",
+                "i:1077282263871477369"
+            ],
+            "determinant": "f:0000000000000000",
+            "inverse": "e:DivisionByZeroError:Division by zero",
+            "left": "f:401f8cc821d6d3e2",
+            "right": "f:401f8cc821d6d3e3",
+            "level": "i:20",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:7",
+            "matrixLastSegment": "i:7",
+            "basePath": "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": [
+                "f:43a78ce9b41db200",
+                "i:956068826770517608",
+                "i:107574767063799281",
+                "i:121213437100959761"
+            ],
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": [
+                [
+                    "i:7",
+                    "i:8",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:63",
+                    "i:71",
+                    "i:8",
+                    "i:9"
+                ],
+                [
+                    "i:560",
+                    "i:631",
+                    "i:71",
+                    "i:80"
+                ],
+                [
+                    "i:4977",
+                    "i:5608",
+                    "i:631",
+                    "i:711"
+                ],
+                [
+                    "i:44233",
+                    "i:49841",
+                    "i:5608",
+                    "i:6319"
+                ],
+                [
+                    "i:393120",
+                    "i:442961",
+                    "i:49841",
+                    "i:56160"
+                ],
+                [
+                    "i:3493847",
+                    "i:3936808",
+                    "i:442961",
+                    "i:499121"
+                ],
+                [
+                    "i:31051503",
+                    "i:34988311",
+                    "i:3936808",
+                    "i:4435929"
+                ],
+                [
+                    "i:275969680",
+                    "i:310957991",
+                    "i:34988311",
+                    "i:39424240"
+                ],
+                [
+                    "i:2452675617",
+                    "i:2763633608",
+                    "i:310957991",
+                    "i:350382231"
+                ],
+                [
+                    "i:21798110873",
+                    "i:24561744481",
+                    "i:2763633608",
+                    "i:3114015839"
+                ],
+                [
+                    "i:193730322240",
+                    "i:218292066721",
+                    "i:24561744481",
+                    "i:27675760320"
+                ],
+                [
+                    "i:1721774789287",
+                    "i:1940066856008",
+                    "i:218292066721",
+                    "i:245967827041"
+                ],
+                [
+                    "i:15302242781343",
+                    "i:17242309637351",
+                    "i:1940066856008",
+                    "i:2186034683049"
+                ],
+                [
+                    "i:135998410242800",
+                    "i:153240719880151",
+                    "i:17242309637351",
+                    "i:19428344320400"
+                ],
+                [
+                    "i:1208683449403857",
+                    "i:1361924169284008",
+                    "i:153240719880151",
+                    "i:172669064200551"
+                ],
+                [
+                    "i:10742152634391913",
+                    "i:12104076803675921",
+                    "i:1361924169284008",
+                    "i:1534593233484559"
+                ],
+                [
+                    "i:95470690260123360",
+                    "i:107574767063799281",
+                    "i:12104076803675921",
+                    "i:13638670037160480"
+                ],
+                [
+                    "i:848494059706718327",
+                    "i:956068826770517608",
+                    "i:107574767063799281",
+                    "i:121213437100959761"
+                ]
+            ],
+            "ancestorPaths": [
+                "7",
+                "7.7",
+                "7.7.7",
+                "7.7.7.7",
+                "7.7.7.7.7",
+                "7.7.7.7.7.7",
+                "7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7",
+                "7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7.7"
+            ]
+        },
+        {
+            "path": "9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9",
+            "matrix": [
+                "f:45162ea7432170b7",
+                "f:45186bc5cd773c32",
+                "f:44e1e8f452ae5bda",
+                "f:44e3b7b11f3a2b4e"
+            ],
+            "determinant": "f:0000000000000000",
+            "inverse": "e:DivisionByZeroError:Division by zero",
+            "left": "f:4023d11039a481bb",
+            "right": "f:4023d11039a481ba",
+            "level": "i:24",
+            "matrixLevel": "i:9",
+            "lastSegment": "i:9",
+            "matrixLastSegment": "i:9",
+            "basePath": "9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9.9",
+            "matrixBasePath": "0.14.9.9.9.9.9.9",
+            "parent": [
+                "f:44e044a330ea4b40",
+                "f:44e1e8f452ae5bd8",
+                "f:44aa45121c410c00",
+                "f:44acebccc8bcf740"
+            ],
+            "back": "0.14.9.9.9.9.9.9.9",
+            "ancestorMatrices": "e:TypeError",
+            "ancestorPaths": "e:TypeError"
+        },
+        {
+            "path": "0",
+            "matrix": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "determinant": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "inverse": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "left": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "right": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "level": "i:1",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:0",
+            "matrixLastSegment": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "basePath": "",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorPaths": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        },
+        {
+            "path": "",
+            "matrix": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "determinant": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "inverse": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "left": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "right": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "level": "i:1",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:0",
+            "matrixLastSegment": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "basePath": "",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorPaths": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        },
+        {
+            "path": "-1",
+            "matrix": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "determinant": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "inverse": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "left": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "right": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "level": "i:1",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:-1",
+            "matrixLastSegment": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "basePath": "",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorPaths": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        },
+        {
+            "path": "a.b",
+            "matrix": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "determinant": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "inverse": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "left": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "right": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "level": "i:2",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:0",
+            "matrixLastSegment": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "basePath": "a",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorPaths": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        },
+        {
+            "path": "1..2",
+            "matrix": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "determinant": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "inverse": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "left": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "right": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "level": "i:3",
+            "matrixLevel": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:2",
+            "matrixLastSegment": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "basePath": "1.",
+            "matrixBasePath": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "back": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorMatrices": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "ancestorPaths": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        },
+        {
+            "path": "1.2abc",
+            "matrix": [
+                "i:5",
+                "i:7",
+                "i:3",
+                "i:4"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-4",
+                "i:7",
+                "i:3",
+                "i:-5"
+            ],
+            "left": "f:3ffaaaaaaaaaaaab",
+            "right": "f:3ffc000000000000",
+            "level": "i:2",
+            "matrixLevel": "i:2",
+            "lastSegment": "i:2",
+            "matrixLastSegment": "i:2",
+            "basePath": "1",
+            "matrixBasePath": "1",
+            "parent": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:1"
+            ],
+            "back": "1.2",
+            "ancestorMatrices": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "ancestorPaths": [
+                "1"
+            ]
+        },
+        {
+            "path": " 3",
+            "matrix": [
+                "i:3",
+                "i:4",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "i:-1",
+            "inverse": [
+                "i:-1",
+                "i:4",
+                "i:1",
+                "i:-3"
+            ],
+            "left": "f:4008000000000000",
+            "right": "f:4010000000000000",
+            "level": "i:1",
+            "matrixLevel": "i:1",
+            "lastSegment": "i:3",
+            "matrixLastSegment": "i:3",
+            "basePath": "",
+            "matrixBasePath": "",
+            "parent": null,
+            "back": "3",
+            "ancestorMatrices": [],
+            "ancestorPaths": []
+        }
+    ],
+    "moves": [
+        {
+            "from": "1.1",
+            "to": "2.1",
+            "bump": "i:0",
+            "matrix": [
+                "i:1",
+                "i:1",
+                "i:0",
+                "i:1"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1.1",
+            "to": "2.1",
+            "bump": "i:1",
+            "matrix": [
+                "i:-23",
+                "i:41",
+                "i:-9",
+                "i:16"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1",
+            "to": "1",
+            "bump": "i:0",
+            "matrix": [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1",
+            "to": "2",
+            "bump": "i:1",
+            "matrix": [
+                "i:-2",
+                "i:7",
+                "i:-1",
+                "i:3"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1.1",
+            "to": "1.1",
+            "bump": "i:2",
+            "matrix": [
+                "i:-29",
+                "i:50",
+                "i:-18",
+                "i:31"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1.1",
+            "to": "1.1",
+            "bump": "i:-1",
+            "matrix": [
+                "i:16",
+                "i:-25",
+                "i:9",
+                "i:-14"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1.2.3",
+            "to": "2.1",
+            "bump": "i:5",
+            "matrix": [
+                "i:-735",
+                "i:1277",
+                "i:-278",
+                "i:483"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "1.2.3",
+            "to": "2.1.4",
+            "bump": "i:2",
+            "matrix": [
+                "i:-1738",
+                "i:3021",
+                "i:-657",
+                "i:1142"
+            ],
+            "determinant": "i:1"
+        },
+        {
+            "from": "100.200.300",
+            "to": "3.1.4.1.5",
+            "bump": "i:-7",
+            "matrix": [
+                "i:507066022",
+                "i:-51211157953",
+                "i:139083405",
+                "i:-14046735362"
+            ],
+            "determinant": "i:1"
+        }
+    ],
+    "ancestors": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        "e:TypeError",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+        false,
+        false
+    ],
+    "matrices": [
+        {
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:3",
+                "i:4"
+            ],
+            "determinant": "i:-2",
+            "adjugate": [
+                "i:4",
+                "i:-2",
+                "i:-3",
+                "i:1"
+            ],
+            "inverse": [
+                "f:c000000000000000",
+                "f:3ff0000000000000",
+                "f:3ff8000000000000",
+                "f:bfe0000000000000"
+            ],
+            "transpose": [
+                "i:1",
+                "i:3",
+                "i:2",
+                "i:4"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:4",
+                    "i:6",
+                    "i:8"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:-6",
+                    "i:-8"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff0000000000000",
+                    "f:3ff8000000000000",
+                    "f:4000000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:-2",
+                    "i:-3",
+                    "i:-4"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f0000000000000",
+                    "f:43f8000000000000",
+                    "f:4400000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:7",
+                    "i:10",
+                    "i:15",
+                    "i:22"
+                ],
+                [
+                    "i:19",
+                    "i:22",
+                    "i:43",
+                    "i:50"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:10",
+                    "i:20",
+                    "i:22",
+                    "i:44"
+                ],
+                [
+                    "i:2",
+                    "i:1",
+                    "i:4",
+                    "i:3"
+                ],
+                [
+                    "i:111",
+                    "i:140",
+                    "i:287",
+                    "i:362"
+                ],
+                [
+                    "f:401e000000000000",
+                    "f:4025000000000000",
+                    "f:4030800000000000",
+                    "f:4037800000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "i:7",
+                    "f:4025000000000000",
+                    "i:15",
+                    "f:4037800000000000"
+                ],
+                [
+                    "i:1",
+                    "i:4",
+                    "i:3",
+                    "i:10"
+                ],
+                [
+                    "i:3",
+                    "i:2",
+                    "i:7",
+                    "i:6"
+                ],
+                [
+                    "i:-1",
+                    "i:4",
+                    "i:-1",
+                    "i:10"
+                ],
+                [
+                    "i:3",
+                    "i:0",
+                    "i:7",
+                    "i:2"
+                ],
+                [
+                    "i:3037000502",
+                    "i:6074001001",
+                    "i:9111001504",
+                    "i:12148002003"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "i:-9223372036854775806",
+                    "f:43f8000000000000",
+                    "f:c3f8000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "f:3fd5555555555555",
+            "right": "f:3fe0000000000000"
+        },
+        {
+            "matrix": [
+                "i:5",
+                "i:6",
+                "i:7",
+                "i:8"
+            ],
+            "determinant": "i:-2",
+            "adjugate": [
+                "i:8",
+                "i:-6",
+                "i:-7",
+                "i:5"
+            ],
+            "inverse": [
+                "f:c010000000000000",
+                "f:4008000000000000",
+                "f:400c000000000000",
+                "f:c004000000000000"
+            ],
+            "transpose": [
+                "i:5",
+                "i:7",
+                "i:6",
+                "i:8"
+            ],
+            "scaled": [
+                [
+                    "i:10",
+                    "i:12",
+                    "i:14",
+                    "i:16"
+                ],
+                [
+                    "i:-10",
+                    "i:-12",
+                    "i:-14",
+                    "i:-16"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:400c000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "i:-5",
+                    "i:-6",
+                    "i:-7",
+                    "i:-8"
+                ],
+                [
+                    "f:4404000000000000",
+                    "f:4408000000000000",
+                    "f:440c000000000000",
+                    "f:4410000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:23",
+                    "i:34",
+                    "i:31",
+                    "i:46"
+                ],
+                [
+                    "i:67",
+                    "i:78",
+                    "i:91",
+                    "i:106"
+                ],
+                [
+                    "i:5",
+                    "i:6",
+                    "i:7",
+                    "i:8"
+                ],
+                [
+                    "i:34",
+                    "i:68",
+                    "i:46",
+                    "i:92"
+                ],
+                [
+                    "i:6",
+                    "i:5",
+                    "i:8",
+                    "i:7"
+                ],
+                [
+                    "i:463",
+                    "i:584",
+                    "i:639",
+                    "i:806"
+                ],
+                [
+                    "f:4039800000000000",
+                    "f:4042400000000000",
+                    "f:4041400000000000",
+                    "f:4048c00000000000"
+                ],
+                [
+                    "f:4014000000000000",
+                    "f:4018000000000000",
+                    "f:401c000000000000",
+                    "f:4020000000000000"
+                ],
+                [
+                    "i:23",
+                    "f:4042400000000000",
+                    "i:31",
+                    "f:4048c00000000000"
+                ],
+                [
+                    "i:5",
+                    "i:16",
+                    "i:7",
+                    "i:22"
+                ],
+                [
+                    "i:11",
+                    "i:10",
+                    "i:15",
+                    "i:14"
+                ],
+                [
+                    "i:-1",
+                    "i:16",
+                    "i:-1",
+                    "i:22"
+                ],
+                [
+                    "i:11",
+                    "i:4",
+                    "i:15",
+                    "i:6"
+                ],
+                [
+                    "i:15185002506",
+                    "i:18222003005",
+                    "i:21259003508",
+                    "i:24296004007"
+                ],
+                [
+                    "f:4404000000000000",
+                    "f:c404000000000000",
+                    "f:440c000000000000",
+                    "f:c40c000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:5",
+            "left": "f:3fe6db6db6db6db7",
+            "right": "f:3fe8000000000000"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ],
+            "determinant": "i:1",
+            "adjugate": [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ],
+            "inverse": [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ],
+            "transpose": [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:0",
+                    "i:0",
+                    "i:2"
+                ],
+                [
+                    "i:-2",
+                    "i:0",
+                    "i:0",
+                    "i:-2"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:3fe0000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:0",
+                    "i:0",
+                    "i:-1"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "i:0",
+                    "i:0",
+                    "i:9223372036854775807"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:1",
+                    "i:2",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:5",
+                    "i:6",
+                    "i:7",
+                    "i:8"
+                ],
+                [
+                    "i:1",
+                    "i:0",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:2",
+                    "i:4",
+                    "i:4",
+                    "i:8"
+                ],
+                [
+                    "i:0",
+                    "i:1",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:65",
+                    "i:82",
+                    "i:23",
+                    "i:29"
+                ],
+                [
+                    "f:3ff8000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "i:1",
+                    "f:4004000000000000",
+                    "i:3",
+                    "f:4010000000000000"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:-1",
+                    "i:1"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:-1"
+                ],
+                [
+                    "i:3037000500",
+                    "i:1",
+                    "i:1",
+                    "i:3037000500"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "i:-9223372036854775808",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:-1",
+            "left": "e:DivisionByZeroError:Division by zero",
+            "right": "f:0000000000000000"
+        },
+        {
+            "matrix": [
+                "i:2",
+                "i:4",
+                "i:4",
+                "i:8"
+            ],
+            "determinant": "i:0",
+            "adjugate": [
+                "i:8",
+                "i:-4",
+                "i:-4",
+                "i:2"
+            ],
+            "inverse": "e:DivisionByZeroError:Division by zero",
+            "transpose": [
+                "i:2",
+                "i:4",
+                "i:4",
+                "i:8"
+            ],
+            "scaled": [
+                [
+                    "i:4",
+                    "i:8",
+                    "i:8",
+                    "i:16"
+                ],
+                [
+                    "i:-4",
+                    "i:-8",
+                    "i:-8",
+                    "i:-16"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:4000000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:-4",
+                    "i:-8"
+                ],
+                [
+                    "f:43f0000000000000",
+                    "f:4400000000000000",
+                    "f:4400000000000000",
+                    "f:4410000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:14",
+                    "i:20",
+                    "i:28",
+                    "i:40"
+                ],
+                [
+                    "i:38",
+                    "i:44",
+                    "i:76",
+                    "i:88"
+                ],
+                [
+                    "i:2",
+                    "i:4",
+                    "i:4",
+                    "i:8"
+                ],
+                [
+                    "i:20",
+                    "i:40",
+                    "i:40",
+                    "i:80"
+                ],
+                [
+                    "i:4",
+                    "i:2",
+                    "i:8",
+                    "i:4"
+                ],
+                [
+                    "i:222",
+                    "i:280",
+                    "i:444",
+                    "i:560"
+                ],
+                [
+                    "f:402e000000000000",
+                    "f:4035000000000000",
+                    "f:403e000000000000",
+                    "f:4045000000000000"
+                ],
+                [
+                    "f:4000000000000000",
+                    "f:4010000000000000",
+                    "f:4010000000000000",
+                    "f:4020000000000000"
+                ],
+                [
+                    "i:14",
+                    "f:4035000000000000",
+                    "i:28",
+                    "f:4045000000000000"
+                ],
+                [
+                    "i:2",
+                    "i:8",
+                    "i:4",
+                    "i:16"
+                ],
+                [
+                    "i:6",
+                    "i:4",
+                    "i:12",
+                    "i:8"
+                ],
+                [
+                    "i:-2",
+                    "i:8",
+                    "i:-4",
+                    "i:16"
+                ],
+                [
+                    "i:6",
+                    "i:0",
+                    "i:12",
+                    "i:0"
+                ],
+                [
+                    "i:6074001004",
+                    "i:12148002002",
+                    "i:12148002008",
+                    "i:24296004004"
+                ],
+                [
+                    "f:43f0000000000000",
+                    "f:c3f0000000000000",
+                    "f:4400000000000000",
+                    "f:c400000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "f:3fe0000000000000",
+            "right": "f:3fe0000000000000"
+        },
+        {
+            "matrix": [
+                "i:0",
+                "i:1",
+                "i:1",
+                "i:0"
+            ],
+            "determinant": "i:-1",
+            "adjugate": [
+                "i:0",
+                "i:-1",
+                "i:-1",
+                "i:0"
+            ],
+            "inverse": [
+                "i:0",
+                "i:1",
+                "i:1",
+                "i:0"
+            ],
+            "transpose": [
+                "i:0",
+                "i:1",
+                "i:1",
+                "i:0"
+            ],
+            "scaled": [
+                [
+                    "i:0",
+                    "i:2",
+                    "i:2",
+                    "i:0"
+                ],
+                [
+                    "i:0",
+                    "i:-2",
+                    "i:-2",
+                    "i:0"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:0000000000000000",
+                    "f:3fe0000000000000",
+                    "f:3fe0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "i:0",
+                    "i:-1",
+                    "i:-1",
+                    "i:0"
+                ],
+                [
+                    "i:0",
+                    "i:9223372036854775807",
+                    "i:9223372036854775807",
+                    "i:0"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:3",
+                    "i:4",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:7",
+                    "i:8",
+                    "i:5",
+                    "i:6"
+                ],
+                [
+                    "i:0",
+                    "i:1",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:4",
+                    "i:8",
+                    "i:2",
+                    "i:4"
+                ],
+                [
+                    "i:1",
+                    "i:0",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:23",
+                    "i:29",
+                    "i:65",
+                    "i:82"
+                ],
+                [
+                    "f:4008000000000000",
+                    "f:4010000000000000",
+                    "f:3ff8000000000000",
+                    "f:4004000000000000"
+                ],
+                [
+                    "f:0000000000000000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "i:3",
+                    "f:4010000000000000",
+                    "i:1",
+                    "f:4004000000000000"
+                ],
+                [
+                    "i:0",
+                    "i:1",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:1",
+                    "i:0",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:-1",
+                    "i:1",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:1",
+                    "i:-1",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:1",
+                    "i:3037000500",
+                    "i:3037000500",
+                    "i:1"
+                ],
+                [
+                    "i:1",
+                    "i:1",
+                    "i:9223372036854775807",
+                    "i:-9223372036854775808"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:0",
+            "left": "f:0000000000000000",
+            "right": "e:DivisionByZeroError:Division by zero"
+        },
+        {
+            "matrix": [
+                "i:65",
+                "i:82",
+                "i:23",
+                "i:29"
+            ],
+            "determinant": "i:-1",
+            "adjugate": [
+                "i:29",
+                "i:-82",
+                "i:-23",
+                "i:65"
+            ],
+            "inverse": [
+                "i:-29",
+                "i:82",
+                "i:23",
+                "i:-65"
+            ],
+            "transpose": [
+                "i:65",
+                "i:23",
+                "i:82",
+                "i:29"
+            ],
+            "scaled": [
+                [
+                    "i:130",
+                    "i:164",
+                    "i:46",
+                    "i:58"
+                ],
+                [
+                    "i:-130",
+                    "i:-164",
+                    "i:-46",
+                    "i:-58"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:4040400000000000",
+                    "f:4044800000000000",
+                    "f:4027000000000000",
+                    "f:402d000000000000"
+                ],
+                [
+                    "i:-65",
+                    "i:-82",
+                    "i:-23",
+                    "i:-29"
+                ],
+                [
+                    "f:4440400000000000",
+                    "f:4444800000000000",
+                    "f:4427000000000000",
+                    "f:442d000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:311",
+                    "i:458",
+                    "i:110",
+                    "i:162"
+                ],
+                [
+                    "i:899",
+                    "i:1046",
+                    "i:318",
+                    "i:370"
+                ],
+                [
+                    "i:65",
+                    "i:82",
+                    "i:23",
+                    "i:29"
+                ],
+                [
+                    "i:458",
+                    "i:916",
+                    "i:162",
+                    "i:324"
+                ],
+                [
+                    "i:82",
+                    "i:65",
+                    "i:29",
+                    "i:23"
+                ],
+                [
+                    "i:6111",
+                    "i:7708",
+                    "i:2162",
+                    "i:2727"
+                ],
+                [
+                    "f:4075780000000000",
+                    "f:407ea80000000000",
+                    "f:405e600000000000",
+                    "f:4065b00000000000"
+                ],
+                [
+                    "f:4050400000000000",
+                    "f:4054800000000000",
+                    "f:4037000000000000",
+                    "f:403d000000000000"
+                ],
+                [
+                    "i:311",
+                    "f:407ea80000000000",
+                    "i:110",
+                    "f:4065b00000000000"
+                ],
+                [
+                    "i:65",
+                    "i:212",
+                    "i:23",
+                    "i:75"
+                ],
+                [
+                    "i:147",
+                    "i:130",
+                    "i:52",
+                    "i:46"
+                ],
+                [
+                    "i:-17",
+                    "i:212",
+                    "i:-6",
+                    "i:75"
+                ],
+                [
+                    "i:147",
+                    "i:48",
+                    "i:52",
+                    "i:17"
+                ],
+                [
+                    "i:197405032582",
+                    "i:249034041065",
+                    "i:69851011529",
+                    "i:88073014523"
+                ],
+                [
+                    "f:4440400000000000",
+                    "f:c440400000000000",
+                    "f:4427000000000000",
+                    "f:c427000000000000"
+                ]
+            ],
+            "parent": [
+                "i:14",
+                "i:17",
+                "i:5",
+                "i:6"
+            ],
+            "lastSegment": "i:3",
+            "left": "f:40069bd37a6f4dea",
+            "right": "f:40069ee58469ee58"
+        },
+        {
+            "matrix": [
+                "f:3ff8000000000000",
+                "f:4004000000000000",
+                "f:4008000000000000",
+                "f:4010000000000000"
+            ],
+            "determinant": "f:bff8000000000000",
+            "adjugate": [
+                "f:4010000000000000",
+                "f:c004000000000000",
+                "f:c008000000000000",
+                "f:3ff8000000000000"
+            ],
+            "inverse": [
+                "f:c005555555555555",
+                "f:3ffaaaaaaaaaaaaa",
+                "f:4000000000000000",
+                "f:bff0000000000000"
+            ],
+            "transpose": [
+                "f:3ff8000000000000",
+                "f:4008000000000000",
+                "f:4004000000000000",
+                "f:4010000000000000"
+            ],
+            "scaled": [
+                [
+                    "f:4008000000000000",
+                    "f:4014000000000000",
+                    "f:4018000000000000",
+                    "f:4020000000000000"
+                ],
+                [
+                    "f:c008000000000000",
+                    "f:c014000000000000",
+                    "f:c018000000000000",
+                    "f:c020000000000000"
+                ],
+                [
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "f:3fe8000000000000",
+                    "f:3ff4000000000000",
+                    "f:3ff8000000000000",
+                    "f:4000000000000000"
+                ],
+                [
+                    "f:bff8000000000000",
+                    "f:c004000000000000",
+                    "f:c008000000000000",
+                    "f:c010000000000000"
+                ],
+                [
+                    "f:43e8000000000000",
+                    "f:43f4000000000000",
+                    "f:43f8000000000000",
+                    "f:4400000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "f:4022000000000000",
+                    "f:402a000000000000",
+                    "f:402e000000000000",
+                    "f:4036000000000000"
+                ],
+                [
+                    "f:4039000000000000",
+                    "f:403d000000000000",
+                    "f:4045800000000000",
+                    "f:4049000000000000"
+                ],
+                [
+                    "f:3ff8000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:402a000000000000",
+                    "f:403a000000000000",
+                    "f:4036000000000000",
+                    "f:4046000000000000"
+                ],
+                [
+                    "f:4004000000000000",
+                    "f:3ff8000000000000",
+                    "f:4010000000000000",
+                    "f:4008000000000000"
+                ],
+                [
+                    "f:4063600000000000",
+                    "f:4068700000000000",
+                    "f:4071f00000000000",
+                    "f:4076a00000000000"
+                ],
+                [
+                    "f:4023800000000000",
+                    "f:402b800000000000",
+                    "f:4030800000000000",
+                    "f:4037800000000000"
+                ],
+                [
+                    "f:3ff8000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:4022000000000000",
+                    "f:402b800000000000",
+                    "f:402e000000000000",
+                    "f:4037800000000000"
+                ],
+                [
+                    "f:3ff8000000000000",
+                    "f:4016000000000000",
+                    "f:4008000000000000",
+                    "f:4024000000000000"
+                ],
+                [
+                    "f:4010000000000000",
+                    "f:4008000000000000",
+                    "f:401c000000000000",
+                    "f:4018000000000000"
+                ],
+                [
+                    "f:bff0000000000000",
+                    "f:4016000000000000",
+                    "f:bff0000000000000",
+                    "f:4024000000000000"
+                ],
+                [
+                    "f:4010000000000000",
+                    "f:3fe0000000000000",
+                    "f:401c000000000000",
+                    "f:4000000000000000"
+                ],
+                [
+                    "f:41f0f876cd080000",
+                    "f:41fc48c600380000",
+                    "f:4200f876cd000000",
+                    "f:4206a09e66980000"
+                ],
+                [
+                    "f:43e8000000000000",
+                    "f:c3e8000000000000",
+                    "f:43f8000000000000",
+                    "f:c3f8000000000000"
+                ]
+            ],
+            "parent": [
+                "f:3fe0000000000000",
+                "f:3ff0000000000000",
+                "f:4000000000000000",
+                "f:3ff0000000000000"
+            ],
+            "lastSegment": "i:1",
+            "left": "f:3fe0000000000000",
+            "right": "f:3fe4000000000000"
+        },
+        {
+            "matrix": [
+                "f:3ff0000000000000",
+                "f:0000000000000000",
+                "f:0000000000000000",
+                "f:3ff0000000000000"
+            ],
+            "determinant": "f:3ff0000000000000",
+            "adjugate": [
+                "f:3ff0000000000000",
+                "f:8000000000000000",
+                "f:8000000000000000",
+                "f:3ff0000000000000"
+            ],
+            "inverse": [
+                "f:3ff0000000000000",
+                "f:8000000000000000",
+                "f:8000000000000000",
+                "f:3ff0000000000000"
+            ],
+            "transpose": [
+                "f:3ff0000000000000",
+                "f:0000000000000000",
+                "f:0000000000000000",
+                "f:3ff0000000000000"
+            ],
+            "scaled": [
+                [
+                    "f:4000000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:4000000000000000"
+                ],
+                [
+                    "f:c000000000000000",
+                    "f:8000000000000000",
+                    "f:8000000000000000",
+                    "f:c000000000000000"
+                ],
+                [
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:3fe0000000000000"
+                ],
+                [
+                    "f:bff0000000000000",
+                    "f:8000000000000000",
+                    "f:8000000000000000",
+                    "f:bff0000000000000"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:43e0000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:4014000000000000",
+                    "f:4018000000000000",
+                    "f:401c000000000000",
+                    "f:4020000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "f:4000000000000000",
+                    "f:4010000000000000",
+                    "f:4010000000000000",
+                    "f:4020000000000000"
+                ],
+                [
+                    "f:0000000000000000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "f:4050400000000000",
+                    "f:4054800000000000",
+                    "f:4037000000000000",
+                    "f:403d000000000000"
+                ],
+                [
+                    "f:3ff8000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:0000000000000000",
+                    "f:0000000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:0000000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:3ff0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:bff0000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:3ff0000000000000",
+                    "f:bff0000000000000"
+                ],
+                [
+                    "f:41e6a09e66800000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000",
+                    "f:41e6a09e66800000"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "f:c3e0000000000000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:-1",
+            "left": "e:DivisionByZeroError:Division by zero",
+            "right": "f:0000000000000000"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "f:4004000000000000",
+                "i:3",
+                "i:4"
+            ],
+            "determinant": "f:c00c000000000000",
+            "adjugate": [
+                "i:4",
+                "f:c004000000000000",
+                "i:-3",
+                "i:1"
+            ],
+            "inverse": [
+                "f:bff2492492492492",
+                "f:3fe6db6db6db6db6",
+                "f:3feb6db6db6db6db",
+                "f:bfd2492492492492"
+            ],
+            "transpose": [
+                "i:1",
+                "i:3",
+                "f:4004000000000000",
+                "i:4"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "f:4014000000000000",
+                    "i:6",
+                    "i:8"
+                ],
+                [
+                    "i:-2",
+                    "f:c014000000000000",
+                    "i:-6",
+                    "i:-8"
+                ],
+                [
+                    "i:0",
+                    "f:0000000000000000",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff4000000000000",
+                    "f:3ff8000000000000",
+                    "f:4000000000000000"
+                ],
+                [
+                    "i:-1",
+                    "f:c004000000000000",
+                    "i:-3",
+                    "i:-4"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f4000000000000",
+                    "f:43f8000000000000",
+                    "f:4400000000000000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "f:4021000000000000",
+                    "f:4028000000000000",
+                    "i:15",
+                    "i:22"
+                ],
+                [
+                    "f:4036800000000000",
+                    "f:403a000000000000",
+                    "i:43",
+                    "i:50"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4004000000000000",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "f:4028000000000000",
+                    "f:4038000000000000",
+                    "i:22",
+                    "i:44"
+                ],
+                [
+                    "f:4004000000000000",
+                    "f:3ff0000000000000",
+                    "i:4",
+                    "i:3"
+                ],
+                [
+                    "f:405ea00000000000",
+                    "f:4063500000000000",
+                    "i:287",
+                    "i:362"
+                ],
+                [
+                    "f:4022000000000000",
+                    "f:4029000000000000",
+                    "f:4030800000000000",
+                    "f:4037800000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4004000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:4021000000000000",
+                    "f:4029000000000000",
+                    "i:15",
+                    "f:4037800000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4012000000000000",
+                    "i:3",
+                    "i:10"
+                ],
+                [
+                    "f:400c000000000000",
+                    "f:4000000000000000",
+                    "i:7",
+                    "i:6"
+                ],
+                [
+                    "f:bff8000000000000",
+                    "f:4012000000000000",
+                    "i:-1",
+                    "i:10"
+                ],
+                [
+                    "f:400c000000000000",
+                    "f:bfe0000000000000",
+                    "i:7",
+                    "i:2"
+                ],
+                [
+                    "f:41e6a09e66d00000",
+                    "f:41fc48c600300000",
+                    "i:9111001504",
+                    "i:12148002003"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "f:c3e0000000000000",
+                    "f:43f8000000000000",
+                    "f:c3f8000000000000"
+                ]
+            ],
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:0",
+            "left": "f:3fd5555555555555",
+            "right": "f:3fe4000000000000"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:0",
+                "i:1"
+            ],
+            "determinant": "i:1",
+            "adjugate": [
+                "i:1",
+                "i:-2",
+                "i:0",
+                "i:1"
+            ],
+            "inverse": [
+                "i:1",
+                "i:-2",
+                "i:0",
+                "i:1"
+            ],
+            "transpose": [
+                "i:1",
+                "i:0",
+                "i:2",
+                "i:1"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:4",
+                    "i:0",
+                    "i:2"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:0",
+                    "i:-2"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff0000000000000",
+                    "f:0000000000000000",
+                    "f:3fe0000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:-2",
+                    "i:0",
+                    "i:-1"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f0000000000000",
+                    "i:0",
+                    "i:9223372036854775807"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:7",
+                    "i:10",
+                    "i:3",
+                    "i:4"
+                ],
+                [
+                    "i:19",
+                    "i:22",
+                    "i:7",
+                    "i:8"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:10",
+                    "i:20",
+                    "i:4",
+                    "i:8"
+                ],
+                [
+                    "i:2",
+                    "i:1",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:111",
+                    "i:140",
+                    "i:23",
+                    "i:29"
+                ],
+                [
+                    "f:401e000000000000",
+                    "f:4025000000000000",
+                    "f:4008000000000000",
+                    "f:4010000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:0000000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "i:7",
+                    "f:4025000000000000",
+                    "i:3",
+                    "f:4010000000000000"
+                ],
+                [
+                    "i:1",
+                    "i:4",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:2",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:-1",
+                    "i:4",
+                    "i:-1",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:0",
+                    "i:1",
+                    "i:-1"
+                ],
+                [
+                    "i:3037000502",
+                    "i:6074001001",
+                    "i:1",
+                    "i:3037000500"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "i:-9223372036854775806",
+                    "i:1",
+                    "i:1"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "e:DivisionByZeroError:Division by zero",
+            "right": "f:4000000000000000"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:0"
+            ],
+            "determinant": "i:-2",
+            "adjugate": [
+                "i:0",
+                "i:-2",
+                "i:-1",
+                "i:1"
+            ],
+            "inverse": [
+                "f:8000000000000000",
+                "f:3ff0000000000000",
+                "f:3fe0000000000000",
+                "f:bfe0000000000000"
+            ],
+            "transpose": [
+                "i:1",
+                "i:1",
+                "i:2",
+                "i:0"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:4",
+                    "i:2",
+                    "i:0"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:-2",
+                    "i:0"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff0000000000000",
+                    "f:3fe0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:-2",
+                    "i:-1",
+                    "i:0"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f0000000000000",
+                    "i:9223372036854775807",
+                    "i:0"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:7",
+                    "i:10",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:19",
+                    "i:22",
+                    "i:5",
+                    "i:6"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:0"
+                ],
+                [
+                    "i:10",
+                    "i:20",
+                    "i:2",
+                    "i:4"
+                ],
+                [
+                    "i:2",
+                    "i:1",
+                    "i:0",
+                    "i:1"
+                ],
+                [
+                    "i:111",
+                    "i:140",
+                    "i:65",
+                    "i:82"
+                ],
+                [
+                    "f:401e000000000000",
+                    "f:4025000000000000",
+                    "f:3ff8000000000000",
+                    "f:4004000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:3ff0000000000000",
+                    "f:0000000000000000"
+                ],
+                [
+                    "i:7",
+                    "f:4025000000000000",
+                    "i:1",
+                    "f:4004000000000000"
+                ],
+                [
+                    "i:1",
+                    "i:4",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:3",
+                    "i:2",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:-1",
+                    "i:4",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:3",
+                    "i:0",
+                    "i:1",
+                    "i:2"
+                ],
+                [
+                    "i:3037000502",
+                    "i:6074001001",
+                    "i:3037000500",
+                    "i:1"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "i:-9223372036854775806",
+                    "i:9223372036854775807",
+                    "i:-9223372036854775808"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "f:3ff0000000000000",
+            "right": "e:DivisionByZeroError:Division by zero"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:-1",
+                "i:1"
+            ],
+            "determinant": "i:3",
+            "adjugate": [
+                "i:1",
+                "i:-2",
+                "i:1",
+                "i:1"
+            ],
+            "inverse": [
+                "f:3fd5555555555555",
+                "f:bfe5555555555555",
+                "f:3fd5555555555555",
+                "f:3fd5555555555555"
+            ],
+            "transpose": [
+                "i:1",
+                "i:-1",
+                "i:2",
+                "i:1"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:4",
+                    "i:-2",
+                    "i:2"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:2",
+                    "i:-2"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff0000000000000",
+                    "f:bfe0000000000000",
+                    "f:3fe0000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:-2",
+                    "i:1",
+                    "i:-1"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f0000000000000",
+                    "i:-9223372036854775807",
+                    "i:9223372036854775807"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:7",
+                    "i:10",
+                    "i:2",
+                    "i:2"
+                ],
+                [
+                    "i:19",
+                    "i:22",
+                    "i:2",
+                    "i:2"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:-1",
+                    "i:1"
+                ],
+                [
+                    "i:10",
+                    "i:20",
+                    "i:2",
+                    "i:4"
+                ],
+                [
+                    "i:2",
+                    "i:1",
+                    "i:1",
+                    "i:-1"
+                ],
+                [
+                    "i:111",
+                    "i:140",
+                    "i:-42",
+                    "i:-53"
+                ],
+                [
+                    "f:401e000000000000",
+                    "f:4025000000000000",
+                    "f:3ff8000000000000",
+                    "f:3ff8000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:bff0000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "i:7",
+                    "f:4025000000000000",
+                    "i:2",
+                    "f:3ff8000000000000"
+                ],
+                [
+                    "i:1",
+                    "i:4",
+                    "i:-1",
+                    "i:-1"
+                ],
+                [
+                    "i:3",
+                    "i:2",
+                    "i:0",
+                    "i:-2"
+                ],
+                [
+                    "i:-1",
+                    "i:4",
+                    "i:-2",
+                    "i:-1"
+                ],
+                [
+                    "i:3",
+                    "i:0",
+                    "i:0",
+                    "i:-3"
+                ],
+                [
+                    "i:3037000502",
+                    "i:6074001001",
+                    "i:-3037000499",
+                    "i:3037000499"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "i:-9223372036854775806",
+                    "i:-9223372036854775806",
+                    "f:43e0000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "f:bff0000000000000",
+            "right": "f:4000000000000000"
+        },
+        {
+            "matrix": [
+                "i:1",
+                "i:2",
+                "i:1",
+                "i:-1"
+            ],
+            "determinant": "i:-3",
+            "adjugate": [
+                "i:-1",
+                "i:-2",
+                "i:-1",
+                "i:1"
+            ],
+            "inverse": [
+                "f:3fd5555555555555",
+                "f:3fe5555555555555",
+                "f:3fd5555555555555",
+                "f:bfd5555555555555"
+            ],
+            "transpose": [
+                "i:1",
+                "i:1",
+                "i:2",
+                "i:-1"
+            ],
+            "scaled": [
+                [
+                    "i:2",
+                    "i:4",
+                    "i:2",
+                    "i:-2"
+                ],
+                [
+                    "i:-2",
+                    "i:-4",
+                    "i:-2",
+                    "i:2"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:3fe0000000000000",
+                    "f:3ff0000000000000",
+                    "f:3fe0000000000000",
+                    "f:bfe0000000000000"
+                ],
+                [
+                    "i:-1",
+                    "i:-2",
+                    "i:-1",
+                    "i:1"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43f0000000000000",
+                    "i:9223372036854775807",
+                    "i:-9223372036854775807"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:7",
+                    "i:10",
+                    "i:-2",
+                    "i:-2"
+                ],
+                [
+                    "i:19",
+                    "i:22",
+                    "i:-2",
+                    "i:-2"
+                ],
+                [
+                    "i:1",
+                    "i:2",
+                    "i:1",
+                    "i:-1"
+                ],
+                [
+                    "i:10",
+                    "i:20",
+                    "i:-2",
+                    "i:-4"
+                ],
+                [
+                    "i:2",
+                    "i:1",
+                    "i:-1",
+                    "i:1"
+                ],
+                [
+                    "i:111",
+                    "i:140",
+                    "i:42",
+                    "i:53"
+                ],
+                [
+                    "f:401e000000000000",
+                    "f:4025000000000000",
+                    "f:bff8000000000000",
+                    "f:bff8000000000000"
+                ],
+                [
+                    "f:3ff0000000000000",
+                    "f:4000000000000000",
+                    "f:3ff0000000000000",
+                    "f:bff0000000000000"
+                ],
+                [
+                    "i:7",
+                    "f:4025000000000000",
+                    "i:-2",
+                    "f:bff8000000000000"
+                ],
+                [
+                    "i:1",
+                    "i:4",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:2",
+                    "i:0",
+                    "i:2"
+                ],
+                [
+                    "i:-1",
+                    "i:4",
+                    "i:2",
+                    "i:1"
+                ],
+                [
+                    "i:3",
+                    "i:0",
+                    "i:0",
+                    "i:3"
+                ],
+                [
+                    "i:3037000502",
+                    "i:6074001001",
+                    "i:3037000499",
+                    "i:-3037000499"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "i:-9223372036854775806",
+                    "i:9223372036854775806",
+                    "f:c3e0000000000000"
+                ]
+            ],
+            "parent": null,
+            "lastSegment": "i:1",
+            "left": "f:3ff0000000000000",
+            "right": "f:c000000000000000"
+        },
+        {
+            "matrix": [
+                "i:3037000500",
+                "i:1",
+                "i:1",
+                "i:3037000500"
+            ],
+            "determinant": "f:43e0000000011578",
+            "adjugate": [
+                "i:3037000500",
+                "i:-1",
+                "i:-1",
+                "i:3037000500"
+            ],
+            "inverse": [
+                "f:3df6a09e667e779a",
+                "f:bbfffffffffdd510",
+                "f:bbfffffffffdd510",
+                "f:3df6a09e667e779a"
+            ],
+            "transpose": [
+                "i:3037000500",
+                "i:1",
+                "i:1",
+                "i:3037000500"
+            ],
+            "scaled": [
+                [
+                    "i:6074001000",
+                    "i:2",
+                    "i:2",
+                    "i:6074001000"
+                ],
+                [
+                    "i:-6074001000",
+                    "i:-2",
+                    "i:-2",
+                    "i:-6074001000"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:41d6a09e66800000",
+                    "f:3fe0000000000000",
+                    "f:3fe0000000000000",
+                    "f:41d6a09e66800000"
+                ],
+                [
+                    "i:-3037000500",
+                    "i:-1",
+                    "i:-1",
+                    "i:-3037000500"
+                ],
+                [
+                    "f:45d6a09e66800000",
+                    "i:9223372036854775807",
+                    "i:9223372036854775807",
+                    "f:45d6a09e66800000"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "i:3037000503",
+                    "i:6074001004",
+                    "i:9111001501",
+                    "i:12148002002"
+                ],
+                [
+                    "i:15185002507",
+                    "i:18222003008",
+                    "i:21259003505",
+                    "i:24296004006"
+                ],
+                [
+                    "i:3037000500",
+                    "i:1",
+                    "i:1",
+                    "i:3037000500"
+                ],
+                [
+                    "i:6074001004",
+                    "i:12148002008",
+                    "i:12148002002",
+                    "i:24296004004"
+                ],
+                [
+                    "i:1",
+                    "i:3037000500",
+                    "i:3037000500",
+                    "i:1"
+                ],
+                [
+                    "i:197405032523",
+                    "i:249034041029",
+                    "i:69851011565",
+                    "i:88073014582"
+                ],
+                [
+                    "f:41f0f876cd100000",
+                    "f:41fc48c600600000",
+                    "f:4200f876ccec0000",
+                    "f:4206a09e66940000"
+                ],
+                [
+                    "f:41e6a09e66800000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000",
+                    "f:41e6a09e66800000"
+                ],
+                [
+                    "i:3037000503",
+                    "f:41fc48c600600000",
+                    "i:9111001501",
+                    "f:4206a09e66940000"
+                ],
+                [
+                    "i:3037000500",
+                    "i:6074001001",
+                    "i:1",
+                    "i:3037000502"
+                ],
+                [
+                    "i:3037000501",
+                    "i:6074001000",
+                    "i:3037000501",
+                    "i:2"
+                ],
+                [
+                    "i:3037000499",
+                    "i:6074001001",
+                    "i:-3037000499",
+                    "i:3037000502"
+                ],
+                [
+                    "i:3037000501",
+                    "i:6074000999",
+                    "i:3037000501",
+                    "i:-3037000498"
+                ],
+                [
+                    "f:43e0000000011578",
+                    "i:6074001000",
+                    "i:6074001000",
+                    "f:43e0000000011578"
+                ],
+                [
+                    "f:45d6a09e66800000",
+                    "f:c5d6a09e66800000",
+                    "f:43e000000016a09e",
+                    "i:-9223372033817775308"
+                ]
+            ],
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:-1",
+            "left": "f:41e6a09e66800000",
+            "right": "f:3df6a09e667e7799"
+        },
+        {
+            "matrix": [
+                "i:9223372036854775807",
+                "i:-9223372036854775808",
+                "i:1",
+                "i:1"
+            ],
+            "determinant": "f:43f0000000000000",
+            "adjugate": [
+                "i:1",
+                "f:43e0000000000000",
+                "i:-1",
+                "i:9223372036854775807"
+            ],
+            "inverse": [
+                "f:3bf0000000000000",
+                "f:3fe0000000000000",
+                "f:bbf0000000000000",
+                "f:3fe0000000000000"
+            ],
+            "transpose": [
+                "i:9223372036854775807",
+                "i:1",
+                "i:-9223372036854775808",
+                "i:1"
+            ],
+            "scaled": [
+                [
+                    "f:43f0000000000000",
+                    "f:c3f0000000000000",
+                    "i:2",
+                    "i:2"
+                ],
+                [
+                    "f:c3f0000000000000",
+                    "f:43f0000000000000",
+                    "i:-2",
+                    "i:-2"
+                ],
+                [
+                    "i:0",
+                    "i:0",
+                    "i:0",
+                    "i:0"
+                ],
+                [
+                    "f:43d0000000000000",
+                    "f:c3d0000000000000",
+                    "f:3fe0000000000000",
+                    "f:3fe0000000000000"
+                ],
+                [
+                    "i:-9223372036854775807",
+                    "f:43e0000000000000",
+                    "i:-1",
+                    "i:-1"
+                ],
+                [
+                    "f:47d0000000000000",
+                    "f:c7d0000000000000",
+                    "i:9223372036854775807",
+                    "i:9223372036854775807"
+                ]
+            ],
+            "multiplied": [
+                [
+                    "f:c3f0000000000000",
+                    "f:c3f0000000000000",
+                    "i:4",
+                    "i:6"
+                ],
+                [
+                    "f:c3f0000000000000",
+                    "f:c3f0000000000000",
+                    "i:12",
+                    "i:14"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "i:-9223372036854775808",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "f:c3f0000000000000",
+                    "f:c400000000000000",
+                    "i:6",
+                    "i:12"
+                ],
+                [
+                    "i:-9223372036854775808",
+                    "i:9223372036854775807",
+                    "i:1",
+                    "i:1"
+                ],
+                [
+                    "f:4435000000000000",
+                    "f:443a800000000000",
+                    "i:88",
+                    "i:111"
+                ],
+                [
+                    "f:c3e8000000000000",
+                    "f:c3e8000000000000",
+                    "f:4012000000000000",
+                    "f:401a000000000000"
+                ],
+                [
+                    "f:43e0000000000000",
+                    "f:c3e0000000000000",
+                    "f:3ff0000000000000",
+                    "f:3ff0000000000000"
+                ],
+                [
+                    "f:c3f0000000000000",
+                    "f:c3e8000000000000",
+                    "i:4",
+                    "f:401a000000000000"
+                ],
+                [
+                    "i:9223372036854775807",
+                    "f:43e0000000000000",
+                    "i:1",
+                    "i:3"
+                ],
+                [
+                    "i:-1",
+                    "f:43f0000000000000",
+                    "i:2",
+                    "i:2"
+                ],
+                [
+                    "f:43f0000000000000",
+                    "f:43e0000000000000",
+                    "i:0",
+                    "i:3"
+                ],
+                [
+                    "i:-1",
+                    "f:43f8000000000000",
+                    "i:2",
+                    "i:1"
+                ],
+                [
+                    "f:45d6a09e66600000",
+                    "f:c5d6a09e66600000",
+                    "i:3037000501",
+                    "i:3037000501"
+                ],
+                [
+                    "f:47d0000000000000",
+                    "f:c7d0000000000000",
+                    "f:43e0000000000000",
+                    "i:-9223372036854775807"
+                ]
+            ],
+            "parent": "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0",
+            "lastSegment": "i:0",
+            "left": "f:43e0000000000000",
+            "right": "f:c3e0000000000000"
+        }
+    ],
+    "scalars": [
+        "i:2",
+        "i:-2",
+        "i:0",
+        "f:3fe0000000000000",
+        "i:-1",
+        "i:9223372036854775807"
+    ],
+    "segments": [
+        [
+            "i:1",
+            [
+                "i:1",
+                "i:1",
+                "i:1",
+                "i:2"
+            ]
+        ],
+        [
+            "i:2",
+            [
+                "i:1",
+                "i:1",
+                "i:2",
+                "i:3"
+            ]
+        ],
+        [
+            "i:5",
+            [
+                "i:1",
+                "i:1",
+                "i:5",
+                "i:6"
+            ]
+        ],
+        [
+            "i:0",
+            "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        ],
+        [
+            "i:-1",
+            "e:Blackcube\\ActiveRecord\\Hazeltree\\Exceptions\\InvalidSegmentException:Tree segment must be greater than 0"
+        ],
+        [
+            "i:9223372036854775807",
+            [
+                "i:1",
+                "i:1",
+                "i:9223372036854775807",
+                "f:43e0000000000000"
+            ]
+        ]
+    ],
+    "bumps": [
+        [
+            "i:0",
+            [
+                "i:1",
+                "i:0",
+                "i:0",
+                "i:1"
+            ]
+        ],
+        [
+            "i:3",
+            [
+                "i:1",
+                "i:0",
+                "i:3",
+                "i:1"
+            ]
+        ],
+        [
+            "i:-2",
+            [
+                "i:1",
+                "i:0",
+                "i:-2",
+                "i:1"
+            ]
+        ]
+    ],
+    "root": [
+        "i:0",
+        "i:1",
+        "i:1",
+        "i:0"
+    ],
+    "separator": "."
+}

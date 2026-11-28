@@ -5,6 +5,17 @@
  */
 
 /**
+ * A value of a matrix: a `bigint` stands for an integer of PHP, exact up to its 64 bits, a `number` for a float.
+ */
+export type IMatrixValue = bigint | number;
+
+/**
+ * The four values of a matrix `| a, b |`, written `[a, b, c, d]`.
+ *                             `| c, d |`
+ */
+export type IMatrixData = [a: IMatrixValue, b: IMatrixValue, c: IMatrixValue, d: IMatrixValue];
+
+/**
  * A model that is a node of a tree on rational numbers. Its table has the columns `path`, `left`, `right` and
  * `level`: they are computed from the path, and read only from outside the model.
  */
