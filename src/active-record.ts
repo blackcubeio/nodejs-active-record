@@ -10,6 +10,7 @@ import {
     type Connection,
     Expression,
     type ICondition,
+    type IKeyedList,
     type IParams,
     type IRow,
     InvalidArgumentError,
@@ -20,6 +21,7 @@ import {
 import { ActiveQuery, type IModelSource } from './active-query';
 import { InvalidCallError, InvalidConfigError } from './active-record.errors';
 import type {
+    ILink,
     IPrimaryKeyValue,
     IPrimaryKeyValues,
     IProperties,
@@ -42,7 +44,19 @@ const RECORD: unique symbol = Symbol('@blackcube/active-record.record');
 interface IRecordState {
     /** The values the properties had when the model was read or saved; `null` for a new model. */
     oldValues: IPropertyValues | null;
+    /** The relations that hold their models, by name. */
+    related: Record<string, IRelatedRecords>;
+    /**
+     * For each property a relation is linked by, the relations to forget when the property changes: under their
+     * name, or without a name for the relation another one goes through.
+     */
+    relationsDependencies: Record<string, Array<[name: string | null, relation: string]>>;
 }
+
+/**
+ * What a relation holds: a model or a row, a list of them — by key when the relation is indexed — or nothing.
+ */
+export type IRelatedRecords = AbstractActiveRecord | IRow | Array<AbstractActiveRecord | IRow> | IKeyedList<AbstractActiveRecord | IRow> | null;
 
 /**
  * The base of the models: a row of a table as an object, whatever holds its properties
@@ -51,7 +65,7 @@ interface IRecordState {
 export abstract class AbstractActiveRecord {
     readonly [ACTIVE_RECORD] = true;
 
-    private [RECORD]: IRecordState = { oldValues: null };
+    private [RECORD]: IRecordState = { oldValues: null, related: {}, relationsDependencies: {} };
 
     /**
      * A query of the models of the class.
@@ -132,9 +146,85 @@ export abstract class AbstractActiveRecord {
         const clone = Object.assign(Object.create(Object.getPrototypeOf(this) as object) as this, this);
         const oldValues = this[RECORD].oldValues;
 
-        clone[RECORD] = { oldValues: oldValues === null ? null : { ...oldValues } };
+        clone[RECORD] = {
+            oldValues: oldValues === null ? null : { ...oldValues },
+            related: { ...this[RECORD].related },
+            relationsDependencies: Object.fromEntries(Object.entries(this[RECORD].relationsDependencies).map(([name, relations]) => [name, [...relations]])),
+        };
 
         return clone;
+    }
+
+    /**
+     * Declare a relation to several models.
+     *
+     *     getOrdersQuery(): ActiveQuery<Order> {
+     *         return this.hasMany(Order, { customerId: 'id' });
+     *     }
+     *
+     * @param link the properties of the related model, each with the property of this model it equals
+     */
+    hasMany<TModel extends AbstractActiveRecord>(modelClass: IModelSource<TModel>, link: ILink): ActiveQuery<TModel> {
+        return this.createRelationQuery(modelClass, link, true);
+    }
+
+    /**
+     * Declare a relation to one model.
+     *
+     *     getCountryQuery(): ActiveQuery<Country> {
+     *         return this.hasOne(Country, { id: 'countryId' });
+     *     }
+     *
+     * @param link the properties of the related model, each with the property of this model it equals
+     */
+    hasOne<TModel extends AbstractActiveRecord>(modelClass: IModelSource<TModel>, link: ILink): ActiveQuery<TModel> {
+        return this.createRelationQuery(modelClass, link, false);
+    }
+
+    isRelationPopulated(name: string): boolean {
+        return Object.hasOwn(this[RECORD].related, name) === true;
+    }
+
+    /**
+     * Give a relation its models, without checking the relation exists.
+     */
+    populateRelation(name: string, records: IRelatedRecords): void {
+        this.releaseRelation(name);
+        this[RECORD].related[name] = records;
+    }
+
+    /**
+     * The relations that hold their models, by name.
+     */
+    relatedRecords(): Record<string, IRelatedRecords> {
+        return this[RECORD].related;
+    }
+
+    /**
+     * The models of a relation, read from the table when the relation does not hold them yet.
+     */
+    async relation(name: string): Promise<IRelatedRecords> {
+        const related = this[RECORD].related;
+
+        return Object.hasOwn(related, name) === true ? related[name] : await this.retrieveRelation(name);
+    }
+
+    /**
+     * The query of a relation. A model declares its relations by overriding it, or extends `MagicActiveRecord` and
+     * writes a `get<Name>Query()` method for each.
+     *
+     * @throws InvalidArgumentError when the model has no such relation
+     */
+    relationQuery(name: string): ActiveQuery {
+        throw new InvalidArgumentError(`${this.constructor.name} has no relation named "${name}".`);
+    }
+
+    /**
+     * Forget the models of a relation.
+     */
+    resetRelation(name: string): void {
+        this.releaseRelation(name);
+        delete this[RECORD].related[name];
     }
 
     /**
@@ -341,6 +431,9 @@ export abstract class AbstractActiveRecord {
             this[RECORD].oldValues = oldValues;
         }
 
+        this[RECORD].related = {};
+        this[RECORD].relationsDependencies = {};
+
         return this;
     }
 
@@ -423,9 +516,13 @@ export abstract class AbstractActiveRecord {
     }
 
     /**
-     * Set the value of a property.
+     * Set the value of a property. The relations linked by the property are forgotten when its value changes.
      */
     set(propertyName: string, value: unknown): void {
+        if (this.hasDependentRelations(propertyName) === true && (value === null || this.get(propertyName) !== value)) {
+            this.resetDependentRelations(propertyName);
+        }
+
         this.populateProperty(propertyName, value);
     }
 
@@ -614,9 +711,93 @@ export abstract class AbstractActiveRecord {
             }
 
             this[RECORD].oldValues = record.oldValues();
+            this[RECORD].related = {};
+            this[RECORD].relationsDependencies = {};
         }
 
         return isRefreshed;
+    }
+
+    /**
+     * The query of a relation to one or several models of a class.
+     */
+    protected createRelationQuery<TModel extends AbstractActiveRecord>(modelClass: IModelSource<TModel>, link: ILink, multiple: boolean): ActiveQuery<TModel> {
+        return this.createQuery(modelClass).primaryModel(this).link(link).multiple(multiple);
+    }
+
+    /**
+     * Whether a relation that holds its models is linked by a property.
+     */
+    protected hasDependentRelations(propertyName: string): boolean {
+        return Object.hasOwn(this[RECORD].relationsDependencies, propertyName) === true;
+    }
+
+    /**
+     * Take a relation out of the ones to forget when a property changes.
+     */
+    protected releaseRelation(name: string): void {
+        const dependencies = this[RECORD].relationsDependencies;
+
+        for (const [propertyName, relations] of Object.entries(dependencies)) {
+            dependencies[propertyName] = relations.filter(([relationName]) => relationName !== name);
+        }
+    }
+
+    /**
+     * Forget the models of the relations linked by a property.
+     */
+    protected resetDependentRelations(propertyName: string): void {
+        for (const [, relation] of this[RECORD].relationsDependencies[propertyName]) {
+            delete this[RECORD].related[relation];
+        }
+
+        delete this[RECORD].relationsDependencies[propertyName];
+    }
+
+    /**
+     * Read the models of a relation and keep them.
+     */
+    protected async retrieveRelation(name: string): Promise<IRelatedRecords> {
+        const query = this.relationQuery(name);
+
+        this.setRelationDependencies(name, query);
+
+        const records = await query.relatedRecords();
+
+        this[RECORD].related[name] = records;
+
+        return records;
+    }
+
+    /**
+     * Note the properties a relation is linked by: the relation is forgotten when one of them changes.
+     *
+     * @param viaRelationName the relation it goes through, forgotten with it
+     */
+    protected setRelationDependencies(name: string, relation: ActiveQuery, viaRelationName: string | null = null): void {
+        const via = relation.getVia();
+        const dependencies = this[RECORD].relationsDependencies;
+
+        if (via === null) {
+            for (const propertyName of Object.values(relation.getLink())) {
+                const relations = (dependencies[propertyName] ?? []).filter(([relationName]) => relationName !== name);
+                const position = (dependencies[propertyName] ?? []).findIndex(([relationName]) => relationName === name);
+
+                relations.splice(position === -1 ? relations.length : position, 0, [name, name]);
+
+                if (viaRelationName !== null) {
+                    relations.push([null, viaRelationName]);
+                }
+
+                dependencies[propertyName] = relations;
+            }
+        } else if (Array.isArray(via) === true) {
+            const [viaName, viaQuery] = via as [string, ActiveQuery, boolean];
+
+            this.setRelationDependencies(name, viaQuery, viaName);
+        } else {
+            this.setRelationDependencies(name, via as ActiveQuery);
+        }
     }
 
     /**
