@@ -1,0 +1,1897 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArRelCustomers}}",
+        "CREATE TABLE {{%nodeArRelCustomers}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL, [[profileId]] INT NULL)",
+        "INSERT INTO {{%nodeArRelCustomers}} ([[id]], [[name]], [[profileId]]) VALUES (1, 'Alpha', 1), (2, 'Beta', NULL), (3, 'Gamma', 2)",
+        "DROP TABLE IF EXISTS {{%nodeArRelProfiles}}",
+        "CREATE TABLE {{%nodeArRelProfiles}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[description]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArRelProfiles}} ([[id]], [[description]]) VALUES (1, 'first'), (2, 'second')",
+        "DROP TABLE IF EXISTS {{%nodeArRelOrders}}",
+        "CREATE TABLE {{%nodeArRelOrders}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[customerId]] INT NULL, [[total]] DECIMAL(10,2) NULL)",
+        "INSERT INTO {{%nodeArRelOrders}} ([[id]], [[customerId]], [[total]]) VALUES (1, 1, '10.00'), (2, 1, '20.00'), (3, 2, '30.00')",
+        "DROP TABLE IF EXISTS {{%nodeArRelItems}}",
+        "CREATE TABLE {{%nodeArRelItems}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArRelItems}} ([[id]], [[name]]) VALUES (1, 'one'), (2, 'two'), (3, 'three')",
+        "DROP TABLE IF EXISTS {{%nodeArRelOrderItems}}",
+        "CREATE TABLE {{%nodeArRelOrderItems}} ([[orderId]] INT NOT NULL, [[itemId]] INT NOT NULL, [[quantity]] INT NOT NULL DEFAULT 1, PRIMARY KEY ([[orderId]], [[itemId]]))",
+        "INSERT INTO {{%nodeArRelOrderItems}} ([[orderId]], [[itemId]], [[quantity]]) VALUES (1, 1, 1), (1, 2, 2), (2, 2, 3), (3, 3, 4)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArRelCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArRelProfiles}}",
+        "DROP TABLE IF EXISTS {{%nodeArRelOrders}}",
+        "DROP TABLE IF EXISTS {{%nodeArRelItems}}",
+        "DROP TABLE IF EXISTS {{%nodeArRelOrderItems}}"
+    ],
+    "steps": {
+        "lazy": {
+            "profile": {
+                "class": "Profile",
+                "values": {
+                    "id": 1,
+                    "description": "first"
+                },
+                "related": []
+            },
+            "orders": [
+                [
+                    "0",
+                    {
+                        "class": "Order",
+                        "values": {
+                            "id": 1,
+                            "customerId": 1,
+                            "total": "10.00"
+                        },
+                        "related": [
+                            [
+                                "customer",
+                                {
+                                    "class": "Customer",
+                                    "values": {
+                                        "id": 1,
+                                        "name": "Alpha",
+                                        "profileId": 1
+                                    }
+                                }
+                            ]
+                        ]
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Order",
+                        "values": {
+                            "id": 2,
+                            "customerId": 1,
+                            "total": "20.00"
+                        },
+                        "related": [
+                            [
+                                "customer",
+                                {
+                                    "class": "Customer",
+                                    "values": {
+                                        "id": 1,
+                                        "name": "Alpha",
+                                        "profileId": 1
+                                    }
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            ],
+            "inverseIsThePrimaryModel": true,
+            "populated": [
+                "profile",
+                "orders"
+            ],
+            "isPopulated": true,
+            "isNotPopulated": false,
+            "customer": {
+                "class": "Customer",
+                "values": {
+                    "id": 1,
+                    "name": "Alpha",
+                    "profileId": 1
+                },
+                "related": [
+                    [
+                        "profile",
+                        {
+                            "class": "Profile",
+                            "values": {
+                                "id": 1,
+                                "description": "first"
+                            },
+                            "related": []
+                        }
+                    ],
+                    [
+                        "orders",
+                        [
+                            [
+                                "0",
+                                {
+                                    "class": "Order",
+                                    "values": {
+                                        "id": 1,
+                                        "customerId": 1,
+                                        "total": "10.00"
+                                    },
+                                    "related": [
+                                        [
+                                            "customer",
+                                            {
+                                                "class": "Customer",
+                                                "values": {
+                                                    "id": 1,
+                                                    "name": "Alpha",
+                                                    "profileId": 1
+                                                }
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ],
+                            [
+                                "1",
+                                {
+                                    "class": "Order",
+                                    "values": {
+                                        "id": 2,
+                                        "customerId": 1,
+                                        "total": "20.00"
+                                    },
+                                    "related": [
+                                        [
+                                            "customer",
+                                            {
+                                                "class": "Customer",
+                                                "values": {
+                                                    "id": 1,
+                                                    "name": "Alpha",
+                                                    "profileId": 1
+                                                }
+                                            }
+                                        ]
+                                    ]
+                                }
+                            ]
+                        ]
+                    ]
+                ]
+            }
+        },
+        "lazyNone": {
+            "profile": null,
+            "items": []
+        },
+        "sql": {
+            "hasMany": "SELECT * FROM `nodeArRelOrders` WHERE `customerId`=1 ORDER BY `id`",
+            "hasOne": "SELECT * FROM `nodeArRelProfiles` WHERE `id`=1",
+            "hasOneNull": "SELECT * FROM `nodeArRelProfiles` WHERE 1=0",
+            "via": "SELECT * FROM `nodeArRelItems` WHERE `id` IN (1, 2) ORDER BY `id`",
+            "viaTable": "SELECT * FROM `nodeArRelItems` WHERE `id` IN ('1', '2') ORDER BY `id` DESC",
+            "deepVia": "SELECT * FROM `nodeArRelItems` WHERE `id` IN (1, 2) ORDER BY `id`",
+            "on": "SELECT * FROM `nodeArRelOrders` WHERE (`customerId`=1) AND (((`total` > 15) AND (`total` < 100)) OR (1=0)) ORDER BY `id`"
+        },
+        "dependent": {
+            "profile": false,
+            "orders": true,
+            "again": {
+                "class": "Profile",
+                "values": {
+                    "id": 2,
+                    "description": "second"
+                },
+                "related": []
+            }
+        },
+        "populated": null,
+        "reset": false,
+        "with": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 1,
+                                                        "name": "Alpha",
+                                                        "profileId": 1
+                                                    }
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 1,
+                                                        "name": "Alpha",
+                                                        "profileId": 1
+                                                    }
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 1,
+                                    "description": "first"
+                                },
+                                "related": []
+                            }
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 2,
+                                                        "name": "Beta",
+                                                        "profileId": null
+                                                    }
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "profile",
+                            null
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            []
+                        ],
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 2,
+                                    "description": "second"
+                                },
+                                "related": []
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withNested": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "orderItems",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "OrderItem",
+                                                            "values": {
+                                                                "orderId": 1,
+                                                                "itemId": 1,
+                                                                "quantity": 1
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ],
+                                                    [
+                                                        "1",
+                                                        {
+                                                            "class": "OrderItem",
+                                                            "values": {
+                                                                "orderId": 1,
+                                                                "itemId": 2,
+                                                                "quantity": 2
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "items",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "Item",
+                                                            "values": {
+                                                                "id": 1,
+                                                                "name": "one"
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ],
+                                                    [
+                                                        "1",
+                                                        {
+                                                            "class": "Item",
+                                                            "values": {
+                                                                "id": 2,
+                                                                "name": "two"
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 1,
+                                                        "name": "Alpha",
+                                                        "profileId": 1
+                                                    },
+                                                    "related": [
+                                                        [
+                                                            "orders",
+                                                            [
+                                                                [
+                                                                    "0",
+                                                                    {
+                                                                        "class": "Order",
+                                                                        "values": {
+                                                                            "id": 1,
+                                                                            "customerId": 1,
+                                                                            "total": "10.00"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    "1",
+                                                                    {
+                                                                        "class": "Order",
+                                                                        "values": {
+                                                                            "id": 2,
+                                                                            "customerId": 1,
+                                                                            "total": "20.00"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "orderItems",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "OrderItem",
+                                                            "values": {
+                                                                "orderId": 2,
+                                                                "itemId": 2,
+                                                                "quantity": 3
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "items",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "Item",
+                                                            "values": {
+                                                                "id": 2,
+                                                                "name": "two"
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 1,
+                                                        "name": "Alpha",
+                                                        "profileId": 1
+                                                    },
+                                                    "related": [
+                                                        [
+                                                            "orders",
+                                                            [
+                                                                [
+                                                                    "0",
+                                                                    {
+                                                                        "class": "Order",
+                                                                        "values": {
+                                                                            "id": 1,
+                                                                            "customerId": 1,
+                                                                            "total": "10.00"
+                                                                        }
+                                                                    }
+                                                                ],
+                                                                [
+                                                                    "1",
+                                                                    {
+                                                                        "class": "Order",
+                                                                        "values": {
+                                                                            "id": 2,
+                                                                            "customerId": 1,
+                                                                            "total": "20.00"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        },
+                                        "related": [
+                                            [
+                                                "orderItems",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "OrderItem",
+                                                            "values": {
+                                                                "orderId": 3,
+                                                                "itemId": 3,
+                                                                "quantity": 4
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "items",
+                                                [
+                                                    [
+                                                        "0",
+                                                        {
+                                                            "class": "Item",
+                                                            "values": {
+                                                                "id": 3,
+                                                                "name": "three"
+                                                            },
+                                                            "related": []
+                                                        }
+                                                    ]
+                                                ]
+                                            ],
+                                            [
+                                                "customer",
+                                                {
+                                                    "class": "Customer",
+                                                    "values": {
+                                                        "id": 2,
+                                                        "name": "Beta",
+                                                        "profileId": null
+                                                    },
+                                                    "related": [
+                                                        [
+                                                            "orders",
+                                                            [
+                                                                [
+                                                                    "0",
+                                                                    {
+                                                                        "class": "Order",
+                                                                        "values": {
+                                                                            "id": 3,
+                                                                            "customerId": 2,
+                                                                            "total": "30.00"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            ]
+                                                        ]
+                                                    ]
+                                                }
+                                            ]
+                                        ]
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            []
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withCallback": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 1,
+                                    "description": "first"
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "profile",
+                            null
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            []
+                        ],
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 2,
+                                    "description": "second"
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withIndexed": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "ordersIndexed",
+                            [
+                                [
+                                    "20.00",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "10.00",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "ordersIndexed",
+                            [
+                                [
+                                    "30.00",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "ordersIndexed",
+                            []
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withOne": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 1,
+                                    "description": "first"
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withOneNone": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "profile",
+                            null
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withTwice": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "profile",
+                            {
+                                "class": "Profile",
+                                "values": {
+                                    "id": 1,
+                                    "description": "first"
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "asArray": [
+            [
+                "0",
+                [
+                    [
+                        "id",
+                        1
+                    ],
+                    [
+                        "name",
+                        "Alpha"
+                    ],
+                    [
+                        "profileId",
+                        1
+                    ],
+                    [
+                        "orders",
+                        [
+                            [
+                                "0",
+                                [
+                                    [
+                                        "id",
+                                        1
+                                    ],
+                                    [
+                                        "customerId",
+                                        1
+                                    ],
+                                    [
+                                        "total",
+                                        "10.00"
+                                    ],
+                                    [
+                                        "customer",
+                                        [
+                                            [
+                                                "id",
+                                                1
+                                            ],
+                                            [
+                                                "name",
+                                                "Alpha"
+                                            ],
+                                            [
+                                                "profileId",
+                                                1
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ],
+                            [
+                                "1",
+                                [
+                                    [
+                                        "id",
+                                        2
+                                    ],
+                                    [
+                                        "customerId",
+                                        1
+                                    ],
+                                    [
+                                        "total",
+                                        "20.00"
+                                    ],
+                                    [
+                                        "customer",
+                                        [
+                                            [
+                                                "id",
+                                                1
+                                            ],
+                                            [
+                                                "name",
+                                                "Alpha"
+                                            ],
+                                            [
+                                                "profileId",
+                                                1
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "profile",
+                        [
+                            [
+                                "id",
+                                1
+                            ],
+                            [
+                                "description",
+                                "first"
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "1",
+                [
+                    [
+                        "id",
+                        2
+                    ],
+                    [
+                        "name",
+                        "Beta"
+                    ],
+                    [
+                        "profileId",
+                        null
+                    ],
+                    [
+                        "orders",
+                        [
+                            [
+                                "0",
+                                [
+                                    [
+                                        "id",
+                                        3
+                                    ],
+                                    [
+                                        "customerId",
+                                        2
+                                    ],
+                                    [
+                                        "total",
+                                        "30.00"
+                                    ],
+                                    [
+                                        "customer",
+                                        [
+                                            [
+                                                "id",
+                                                2
+                                            ],
+                                            [
+                                                "name",
+                                                "Beta"
+                                            ],
+                                            [
+                                                "profileId",
+                                                null
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "profile",
+                        null
+                    ]
+                ]
+            ],
+            [
+                "2",
+                [
+                    [
+                        "id",
+                        3
+                    ],
+                    [
+                        "name",
+                        "Gamma"
+                    ],
+                    [
+                        "profileId",
+                        2
+                    ],
+                    [
+                        "orders",
+                        []
+                    ],
+                    [
+                        "profile",
+                        [
+                            [
+                                "id",
+                                2
+                            ],
+                            [
+                                "description",
+                                "second"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ],
+        "asArrayOrders": [
+            [
+                "0",
+                [
+                    [
+                        "id",
+                        1
+                    ],
+                    [
+                        "customerId",
+                        1
+                    ],
+                    [
+                        "total",
+                        "10.00"
+                    ],
+                    [
+                        "customer",
+                        [
+                            [
+                                "id",
+                                1
+                            ],
+                            [
+                                "name",
+                                "Alpha"
+                            ],
+                            [
+                                "profileId",
+                                1
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "1",
+                [
+                    [
+                        "id",
+                        2
+                    ],
+                    [
+                        "customerId",
+                        1
+                    ],
+                    [
+                        "total",
+                        "20.00"
+                    ],
+                    [
+                        "customer",
+                        [
+                            [
+                                "id",
+                                1
+                            ],
+                            [
+                                "name",
+                                "Alpha"
+                            ],
+                            [
+                                "profileId",
+                                1
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            [
+                "2",
+                [
+                    [
+                        "id",
+                        3
+                    ],
+                    [
+                        "customerId",
+                        2
+                    ],
+                    [
+                        "total",
+                        "30.00"
+                    ],
+                    [
+                        "customer",
+                        [
+                            [
+                                "id",
+                                2
+                            ],
+                            [
+                                "name",
+                                "Beta"
+                            ],
+                            [
+                                "profileId",
+                                null
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ],
+        "each": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            []
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "via": {
+            "items": [
+                [
+                    "0",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 1,
+                            "name": "one"
+                        }
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 2,
+                            "name": "two"
+                        }
+                    }
+                ]
+            ],
+            "populated": [
+                "orderItems",
+                "items"
+            ],
+            "viaTable": [
+                [
+                    "0",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 2,
+                            "name": "two"
+                        }
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 1,
+                            "name": "one"
+                        }
+                    }
+                ]
+            ],
+            "deep": [
+                [
+                    "0",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 1,
+                            "name": "one"
+                        }
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Item",
+                        "values": {
+                            "id": 2,
+                            "name": "two"
+                        }
+                    }
+                ]
+            ],
+            "deepNone": []
+        },
+        "withVia": [
+            [
+                "0",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 1,
+                        "customerId": 1,
+                        "total": "10.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 1,
+                                            "quantity": 1
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 2,
+                                            "quantity": 2
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 1,
+                                            "name": "one"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 2,
+                        "customerId": 1,
+                        "total": "20.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 2,
+                                            "itemId": 2,
+                                            "quantity": 3
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 3,
+                        "customerId": 2,
+                        "total": "30.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 3,
+                                            "itemId": 3,
+                                            "quantity": 4
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 3,
+                                            "name": "three"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withViaTable": [
+            [
+                "0",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 1,
+                        "customerId": 1,
+                        "total": "10.00"
+                    },
+                    "related": [
+                        [
+                            "itemsViaTable",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 1,
+                                            "name": "one"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 2,
+                        "customerId": 1,
+                        "total": "20.00"
+                    },
+                    "related": [
+                        [
+                            "itemsViaTable",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 3,
+                        "customerId": 2,
+                        "total": "30.00"
+                    },
+                    "related": [
+                        [
+                            "itemsViaTable",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 3,
+                                            "name": "three"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "withDeepVia": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 1,
+                                            "quantity": 1
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 2,
+                                            "quantity": 2
+                                        }
+                                    }
+                                ],
+                                [
+                                    "2",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 2,
+                                            "itemId": 2,
+                                            "quantity": 3
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 1,
+                                            "name": "one"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 3,
+                                            "itemId": 3,
+                                            "quantity": 4
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 3,
+                                            "name": "three"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "profileId": 2
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            []
+                        ],
+                        [
+                            "orderItems",
+                            []
+                        ],
+                        [
+                            "items",
+                            []
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "viaCallback": [
+            [
+                "0",
+                {
+                    "class": "Item",
+                    "values": {
+                        "id": 2,
+                        "name": "two"
+                    }
+                }
+            ]
+        ],
+        "errors": {
+            "none": [
+                "InvalidArgumentException",
+                "Customer has no relation named \"none\"."
+            ],
+            "case": [
+                "InvalidArgumentException",
+                "Relation names are case sensitive. Customer has a relation named \"orders\" instead of \"Orders\"."
+            ],
+            "via": [
+                "InvalidConfigException",
+                "Setting via is only supported for relational queries."
+            ]
+        },
+        "relationNames": [
+            "profile",
+            "orders",
+            "ordersIndexed",
+            "orderItems",
+            "items"
+        ]
+    }
+}

@@ -8,20 +8,29 @@ import {
     type BatchQueryResult,
     type Command,
     DataReader,
+    type ICondition,
     type IExpression,
     type IKeyedList,
+    type IParams,
     type IResultCallback,
     type IRow,
     InvalidArgumentError,
+    keyedList,
     Query,
     type QueryBuilder,
 } from '@blackcube/query';
-import type { AbstractActiveRecord } from './active-record';
-import { InvalidConfigError } from './active-record.errors';
+import type { AbstractActiveRecord, IRelatedRecords } from './active-record';
+import { InvalidCallError, InvalidConfigError } from './active-record.errors';
+import type { ILink } from './active-record.interfaces';
 import { ArArrayHelper } from './internal/ar-array-helper';
-import { isActiveRecord } from './is-active-record';
+import { JunctionRowsFinder } from './internal/junction-rows-finder';
+import { ModelRelationFilter } from './internal/model-relation-filter';
+import { RelationPopulator } from './internal/relation-populator';
 import { tableNameAndAlias } from './internal/table-name-and-alias';
 import { Typecaster } from './internal/typecaster';
+import { isActiveRecord } from './is-active-record';
+import { JoinWith } from './join-with';
+import { JoinsWithBuilder } from './internal/joins-with-builder';
 
 /**
  * What a query of models is created for: a class of models, or a model.
@@ -29,13 +38,45 @@ import { Typecaster } from './internal/typecaster';
 export type IModelSource<TModel extends AbstractActiveRecord = AbstractActiveRecord> = TModel | (new () => TModel);
 
 /**
+ * What sets the query of a relation before it is run.
+ */
+export type IRelationSetter = (query: ActiveQuery) => void;
+
+/**
+ * The relations to load with the models of a query, in the one array of the PHP (`['orders' => $callback,
+ * 'country']`): a name under an index, what sets the query of a relation under its name.
+ */
+export type IWithRelations = IKeyedList<string | IRelationSetter | null>;
+
+/**
+ * The relation a relation goes through: its name, its query and whether a function has set that query; or the query
+ * of a junction table.
+ */
+export type IViaRelation = [name: string, query: ActiveQuery, isSet: boolean] | ActiveQuery;
+
+/**
  * What a query of models keeps beside the parts of its SQL.
  */
 interface IActiveQueryState {
     /** Whether the query gives rows instead of models; `null` when it was not said. */
     asArray: boolean | null;
+    /** The name of the relation of the related models that goes back to the primary model. */
+    inverseOf: string | null;
+    joinsWith: JoinWith[];
+    /** The properties of the related model, each with the property of the primary model it equals. */
+    link: ILink;
+    /** Whether the relation holds several models. */
+    multiple: boolean;
+    /** The condition of the relation: the `ON` of its join, a condition of its `WHERE` otherwise. */
+    on: ICondition | null;
+    /** The model the relation starts from; `null` for a query that is not a relation. */
+    primaryModel: AbstractActiveRecord | null;
     /** The SQL the query runs in place of the one it builds. */
     sql: string | null;
+    via: IViaRelation | null;
+    /** The models of the relation in between, read before the query is built. */
+    viaModels: Array<AbstractActiveRecord | IRow> | null;
+    with: IWithRelations;
 }
 
 /**
@@ -45,14 +86,17 @@ interface IActiveQueryState {
  *     const customers = await Customer.query().andWhere({ active: 1 }).orderBy('name').all();
  *     const customer = await Customer.query().findByPk(12);
  *
- *     for await (const customer of Customer.query().each()) { … }
+ *     for await (const customer of Customer.query().with('orders').each()) { … }
  *
- * Before it runs, the query reads the schema of the table of its model, which the connection keeps.
+ * It is also the query of a relation: the models a model is linked to, declared by `hasOne()` and `hasMany()`.
+ *
+ * Before it runs, the query reads the schema of the table of its model, which the connection keeps, and the models
+ * of the relation it goes through.
  */
 export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRecord> extends Query {
     private readonly model: TModel;
 
-    private state: IActiveQueryState = { asArray: null, sql: null };
+    private state: IActiveQueryState = ActiveQuery.initialState();
 
     /**
      * @param modelClass the class of the models the query gives, or a model of that class
@@ -62,6 +106,25 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
 
         super(model.db());
         this.model = model;
+    }
+
+    /**
+     * The state of a query that is not a relation and builds its own SQL.
+     */
+    protected static initialState(): IActiveQueryState {
+        return {
+            asArray: null,
+            inverseOf: null,
+            joinsWith: [],
+            link: {},
+            multiple: false,
+            on: null,
+            primaryModel: null,
+            sql: null,
+            via: null,
+            viaModels: null,
+            with: new Map(),
+        };
     }
 
     /**
@@ -91,6 +154,17 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
     }
 
     /**
+     * Add a condition to the one of the relation, with `AND`.
+     */
+    andOn(condition: ICondition, params: IParams = {}): this {
+        const on = this.state.on;
+
+        this.state = { ...this.state, on: on === null ? condition : ['and', on, condition] };
+
+        return this.addParams(params);
+    }
+
+    /**
      * Give rows instead of models: the values of each row, converted by their columns.
      */
     asArray(value: boolean | null = true): this {
@@ -109,10 +183,17 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
     }
 
     /**
-     * Read the schema of the table of the model: the rows are converted by its columns.
+     * Read what the query needs before it is built: the schema of the table of the model, by whose columns the rows
+     * are converted, and the models of the relation in between for a relation that goes through another.
      */
     override async beforeExecution(): Promise<void> {
+        const { primaryModel, via } = this.state;
+
         await this.model.readTableSchema();
+
+        if (primaryModel !== null && via !== null) {
+            this.state = { ...this.state, viaModels: await this.readViaModels(primaryModel, via) };
+        }
     }
 
     override createCommand(): Command {
@@ -154,9 +235,22 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         }
 
         const tableName = model.tableName();
-        const names = this.getJoins().length === 0 ? primaryKey : primaryKey.map((name) => `${tableName}.${name}`);
+        const isJoined = this.getJoins().length > 0 || this.state.joinsWith.length > 0;
+        const names = isJoined === false ? primaryKey : primaryKey.map((name) => `${tableName}.${name}`);
 
         return await this.clone().andWhere(Object.fromEntries(names.map((name, position) => [name, given[position]]))).one<TModel | IRow>();
+    }
+
+    getInverseOf(): string | null {
+        return this.state.inverseOf;
+    }
+
+    getJoinsWith(): JoinWith[] {
+        return this.state.joinsWith;
+    }
+
+    getLink(): ILink {
+        return this.state.link;
     }
 
     /**
@@ -164,6 +258,17 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
      */
     getModel(): TModel {
         return this.model.clone();
+    }
+
+    getOn(): ICondition | null {
+        return this.state.on;
+    }
+
+    /**
+     * The model the relation starts from.
+     */
+    getPrimaryModel(): AbstractActiveRecord | null {
+        return this.state.primaryModel;
     }
 
     getSql(): string | null {
@@ -176,8 +281,109 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
             : super.getTablesUsedInFrom();
     }
 
+    getVia(): IViaRelation | null {
+        return this.state.via;
+    }
+
+    getWith(): IWithRelations {
+        return this.state.with;
+    }
+
+    /**
+     * The relation of the related models that goes back to the primary model: it is given the primary model,
+     * without a query.
+     */
+    inverseOf(relationName: string): this {
+        this.state = { ...this.state, inverseOf: relationName };
+
+        return this;
+    }
+
     isAsArray(): boolean | null {
         return this.state.asArray;
+    }
+
+    /**
+     * Whether the relation holds several models.
+     */
+    isMultiple(): boolean {
+        return this.state.multiple;
+    }
+
+    /**
+     * Join relations with `INNER JOIN`.
+     *
+     * @param eagerLoading whether the relations are loaded with the models, or the names of the ones that are
+     */
+    innerJoinWith(relations: unknown, eagerLoading: string[] | boolean = true): this {
+        return this.joinWith(relations, eagerLoading, 'INNER JOIN');
+    }
+
+    /**
+     * Join relations: the table of each is joined by its link, with its condition, its `WHERE` and its sorts.
+     *
+     *     Order.query().joinWith('customer').andWhere({ 'customer.name': 'Alpha' })
+     *     Order.query().innerJoinWith('items i', false).andWhere({ 'i.name': 'one' })
+     *     Order.query().joinWith({ items: (query) => query.andWhere({ active: 1 }) })
+     *
+     * @param relations a name — with an alias after it when the table needs one, `items i` or `items AS i` —,
+     * what sets the query of a relation under its name, or a list of both
+     * @param eagerLoading whether the relations are loaded with the models, or the names of the ones that are
+     * @param joinType the join of all the relations, or the join of each by its name
+     */
+    joinWith(relations: unknown, eagerLoading: string[] | boolean = true, joinType: Record<string, string> | string = 'LEFT JOIN'): this {
+        const joined: IWithRelations = new Map();
+        let position = 0;
+
+        for (const [key, value] of keyedList<string | IRelationSetter | null>(relations)) {
+            const given = typeof key === 'number' ? null : value as IRelationSetter | null;
+            const aliased = /^(.*?)(?:\s+AS\s+|\s+)(\w+)$/i.exec(typeof key === 'number' ? value as string : key);
+            const name = aliased === null ? (typeof key === 'number' ? value as string : key) : aliased[1];
+            const callback = aliased === null ? given : (query: ActiveQuery): void => {
+                query.alias(aliased[2]);
+
+                if (given !== null) {
+                    given(query);
+                }
+            };
+
+            if (callback === null) {
+                joined.set(position, name);
+                position += 1;
+            } else {
+                joined.set(name, callback);
+            }
+        }
+
+        this.state = { ...this.state, joinsWith: [...this.state.joinsWith, new JoinWith(joined, eagerLoading, joinType)] };
+
+        return this;
+    }
+
+    /**
+     * Set the link of the relation: the properties of the related model, each with the property of the primary
+     * model it equals.
+     */
+    link(value: ILink): this {
+        this.state = { ...this.state, link: value };
+
+        return this;
+    }
+
+    multiple(value: boolean): this {
+        this.state = { ...this.state, multiple: value };
+
+        return this;
+    }
+
+    /**
+     * Set the condition of the relation: the `ON` of its join when the relation is joined, a condition of its
+     * `WHERE` otherwise.
+     */
+    on(condition: ICondition, params: IParams = {}): this {
+        this.state = { ...this.state, on: condition };
+
+        return this.addParams(params);
     }
 
     override async one<T = TModel>(): Promise<T | null> {
@@ -193,8 +399,19 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
     }
 
     /**
-     * Turn the rows read from the table into what the query gives: models, or rows converted by their columns. With
-     * joins and without an index, a row that comes several times is kept once.
+     * Add a condition to the one of the relation, with `OR`.
+     */
+    orOn(condition: ICondition, params: IParams = {}): this {
+        const on = this.state.on;
+
+        this.state = { ...this.state, on: on === null ? condition : ['or', on, condition] };
+
+        return this.addParams(params);
+    }
+
+    /**
+     * Turn the rows read from the table into what the query gives: models, or rows converted by their columns, with
+     * the relations asked by `with()`. With joins and without an index, a row that comes several times is kept once.
      */
     async populate(rows: IRow[]): Promise<Array<TModel | IRow>> {
         let models: Array<TModel | IRow> = [];
@@ -203,16 +420,42 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
             const isJoined = this.getJoins().length > 0 && this.getIndexBy() === null;
 
             models = await this.createModels(isJoined === true ? this.removeDuplicatedRows(rows) : rows);
+
+            if (this.state.with.size > 0) {
+                await this.findWith(this.state.with, models);
+            }
+
+            this.addInverseRelations(models);
         }
 
         return models;
     }
 
     /**
+     * Read the models of the relation for a set of models, in one query, and give each of them its own.
+     *
+     * @returns the related models
+     */
+    async populateRelation(name: string, primaryModels: Array<AbstractActiveRecord | IRow>): Promise<Array<AbstractActiveRecord | IRow>> {
+        return await RelationPopulator.populate(this as unknown as ActiveQuery, name, primaryModels);
+    }
+
+    /**
      * The query as the builder is to write it: on the table of the model when it has none, with the columns of that
-     * table when it joins others and selects nothing.
+     * table when it joins others and selects nothing, and for a relation with the condition of its link.
+     *
+     * @throws InvalidCallError for a relation that goes through another, when the models in between were not read
      */
     override prepare(builder: QueryBuilder): Query {
+        const { on, primaryModel, via, viaModels } = this.state;
+        let query: this;
+
+        // The same query builds several SQL — its rows, its count: its relations are joined once.
+        if (this.state.joinsWith.length > 0) {
+            JoinsWithBuilder.build(this as unknown as ActiveQuery);
+            this.state = { ...this.state, joinsWith: [] };
+        }
+
         if (this.getFrom().size === 0) {
             this.from([this.getPrimaryTableName()]);
         }
@@ -223,7 +466,60 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
             this.select([`${alias}.*`]);
         }
 
-        return this.createInstance();
+        if (primaryModel === null) {
+            query = this.createInstance();
+        } else {
+            const where = this.getWhere();
+
+            if (via !== null && viaModels === null) {
+                throw new InvalidCallError('The models the relation goes through were not read: await beforeExecution() before the query is built.');
+            }
+
+            ModelRelationFilter.apply(this as unknown as ActiveQuery, via === null ? [primaryModel] : viaModels ?? []);
+            query = this.createInstance();
+            this.setWhere(where);
+        }
+
+        if (on !== null && on !== '' && (Array.isArray(on) === false || on.length > 0)) {
+            query.andWhere(on);
+        }
+
+        return query;
+    }
+
+    /**
+     * Set the model the relation starts from.
+     */
+    primaryModel(value: AbstractActiveRecord | null): this {
+        this.state = { ...this.state, primaryModel: value };
+
+        return this;
+    }
+
+    /**
+     * The models of the relation, for its primary model: all of them for a relation to several models, one otherwise.
+     */
+    async relatedRecords(): Promise<IRelatedRecords> {
+        return this.state.multiple === true ? await this.all<TModel | IRow>() : await this.one<TModel | IRow>();
+    }
+
+    resetVia(): this {
+        this.state = { ...this.state, via: null, viaModels: null };
+
+        return this;
+    }
+
+    resetJoinsWith(): void {
+        this.state = { ...this.state, joinsWith: [] };
+    }
+
+    /**
+     * Forget the relations to load; the relations the query is joined with stay joined, without being loaded.
+     */
+    resetWith(): this {
+        this.state = { ...this.state, joinsWith: this.state.joinsWith.map((joinWith) => joinWith.withoutEagerLoading()), with: new Map() };
+
+        return this;
     }
 
     /**
@@ -236,12 +532,130 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
     }
 
     /**
-     * The query the builder writes: the parts of the SQL, without what belongs to the models.
+     * Go through another relation of the primary model.
+     *
+     *     getItemsQuery(): ActiveQuery<Item> {
+     *         return this.hasMany(Item, { id: 'itemId' }).via('orderItems');
+     *     }
+     *
+     * @param callable sets the query of that relation
+     * @throws InvalidConfigError when the query is not a relation
+     */
+    via(relationName: string, callable: IRelationSetter | null = null): this {
+        const primaryModel = this.state.primaryModel;
+
+        if (primaryModel === null) {
+            throw new InvalidConfigError('Setting via is only supported for relational queries.');
+        }
+
+        const relation = primaryModel.relationQuery(relationName);
+
+        this.state = { ...this.state, via: [relationName, relation, callable !== null], viaModels: null };
+
+        if (callable !== null) {
+            callable(relation);
+        }
+
+        return this;
+    }
+
+    /**
+     * Go through a junction table.
+     *
+     *     getItemsQuery(): ActiveQuery<Item> {
+     *         return this.hasMany(Item, { id: 'itemId' }).viaTable('{{%order_item}}', { orderId: 'id' });
+     *     }
+     *
+     * @param link the columns of the junction table, each with the property of the primary model it equals
+     * @param callable sets the query of the junction table
+     */
+    viaTable(tableName: string, link: ILink, callable: IRelationSetter | null = null): this {
+        const model = this.state.primaryModel ?? this.model;
+        const relation = new ActiveQuery(model).from([tableName]).link(link).multiple(true).asArray();
+
+        this.state = { ...this.state, via: relation, viaModels: null };
+
+        if (callable !== null) {
+            callable(relation);
+        }
+
+        return this;
+    }
+
+    /**
+     * The relations to load with the models: one query for each relation, for all the models read together.
+     *
+     *     Customer.query().with('orders', 'country')
+     *     Customer.query().with('orders.address')
+     *     Customer.query().with({ orders: (query) => query.andWhere({ status: 1 }) }, 'country')
+     *
+     * Each call adds its relations to the ones the query has.
+     */
+    with(...relations: unknown[]): this {
+        const given = keyedList<string | IRelationSetter | null>(relations.length === 1 && Array.isArray(relations[0]) === true ? relations[0] : relations);
+        const loaded: IWithRelations = new Map(this.state.with);
+        let position = [...loaded.keys()].filter((key) => typeof key === 'number').length;
+
+        for (const [key, relation] of given) {
+            if (typeof key === 'number') {
+                loaded.set(position, relation);
+                position += 1;
+            } else {
+                loaded.set(key, relation);
+            }
+        }
+
+        this.state = { ...this.state, with: loaded };
+
+        return this;
+    }
+
+    /**
+     * Give the related models the primary model of the relation, in the relation that goes back to it.
+     */
+    protected addInverseRelations(result: Array<TModel | IRow>): void {
+        const { inverseOf, primaryModel } = this.state;
+
+        if (inverseOf !== null) {
+            const [first] = result;
+            const inverseRelation = isActiveRecord(first) === true ? first.relationQuery(inverseOf) : this.getModel().relationQuery(inverseOf);
+            const related: IRelatedRecords = inverseRelation.isMultiple() === true && primaryModel !== null ? [primaryModel] : primaryModel;
+
+            for (const model of result) {
+                if (isActiveRecord(model) === true) {
+                    model.populateRelation(inverseOf, related);
+                } else {
+                    (model as IRow)[inverseOf] = related;
+                }
+            }
+        }
+    }
+
+    /**
+     * A copy of the query, with a copy of the relation it goes through: the same relation serves several readings.
+     */
+    protected override clone(): this {
+        const clone = super.clone();
+        const via = this.state.via;
+
+        if (Array.isArray(via) === true) {
+            const [name, query, isSet] = via as [string, ActiveQuery, boolean];
+
+            clone.state = { ...this.state, via: [name, query.clone(), isSet] };
+        } else if (via !== null) {
+            clone.state = { ...this.state, via: (via as ActiveQuery).clone() };
+        }
+
+        return clone;
+    }
+
+    /**
+     * The query the builder writes: the parts of the SQL, without what belongs to the models and to the relation.
      */
     protected createInstance(): this {
-        const query = this.clone();
+        const query = super.clone();
 
-        query.state = { asArray: null, sql: null };
+        query.state = ActiveQuery.initialState();
 
         return query;
     }
@@ -269,6 +683,22 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         return models;
     }
 
+    /**
+     * Read the relations asked by `with()` for the models, and give each model its own.
+     */
+    protected async findWith(relations: IWithRelations, models: Array<TModel | IRow>): Promise<void> {
+        const [first] = models;
+        const primaryModel = isActiveRecord(first) === true ? first : this.getModel();
+
+        for (const [name, relation] of this.normalizeRelations(primaryModel, relations)) {
+            if (relation.isAsArray() === null) {
+                relation.asArray(this.state.asArray);
+            }
+
+            await relation.populateRelation(name, models);
+        }
+    }
+
     protected getPrimaryTableName(): string {
         return this.getModel().tableName();
     }
@@ -278,6 +708,37 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
      */
     protected override async index<T>(rows: IRow[]): Promise<T[] | IKeyedList<T>> {
         return ArArrayHelper.index(await this.populate(rows), this.getIndexBy()) as unknown as T[] | IKeyedList<T>;
+    }
+
+    /**
+     * The queries of the relations to load, by name: a name written `a.b` gives `b` to the query of `a` to load in
+     * its turn, and what sets a relation is called with its query.
+     */
+    protected normalizeRelations(model: AbstractActiveRecord, relations: IWithRelations): Map<string, ActiveQuery> {
+        const queries = new Map<string, ActiveQuery>();
+
+        for (const [key, value] of relations) {
+            const path = typeof key === 'number' ? value as string : key;
+            const callback = typeof key === 'number' ? null : value as IRelationSetter | null;
+            const position = path.indexOf('.');
+            const name = position === -1 ? path : path.slice(0, position);
+            const childName = position === -1 ? null : path.slice(position + 1);
+            let relation = queries.get(name);
+
+            if (relation === undefined) {
+                relation = model.relationQuery(name);
+                relation.primaryModel(null);
+                queries.set(name, relation);
+            }
+
+            if (childName !== null) {
+                relation.with({ [childName]: callback });
+            } else if (callback !== null) {
+                callback(relation);
+            }
+        }
+
+        return queries;
     }
 
     protected override async queryScalar(selectExpression: string | IExpression): Promise<unknown> {
@@ -296,6 +757,41 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         }
 
         return scalar;
+    }
+
+    /**
+     * The models of the relation in between, for the primary model: the rows of a junction table, or the models of
+     * the other relation — the ones the primary model holds, unless a function has set the query of that relation.
+     */
+    protected async readViaModels(primaryModel: AbstractActiveRecord, via: IViaRelation): Promise<Array<AbstractActiveRecord | IRow>> {
+        let viaModels: Array<AbstractActiveRecord | IRow>;
+
+        if (Array.isArray(via) === true) {
+            const [viaName, viaQuery, isSet] = via as [string, ActiveQuery, boolean];
+            let related: IRelatedRecords;
+
+            if (isSet === false && primaryModel.isRelationPopulated(viaName) === true) {
+                related = primaryModel.relatedRecords()[viaName];
+            } else {
+                related = await viaQuery.relatedRecords();
+
+                if (isSet === false) {
+                    primaryModel.populateRelation(viaName, related);
+                }
+            }
+
+            if (related === null) {
+                viaModels = [];
+            } else if (related instanceof Map) {
+                viaModels = [...related.values()];
+            } else {
+                viaModels = Array.isArray(related) === true ? related as Array<AbstractActiveRecord | IRow> : [related as AbstractActiveRecord | IRow];
+            }
+        } else {
+            viaModels = await JunctionRowsFinder.find(via as ActiveQuery, [primaryModel]);
+        }
+
+        return viaModels;
     }
 
     /**

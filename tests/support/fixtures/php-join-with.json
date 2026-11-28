@@ -1,0 +1,431 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArJoinCustomers}}",
+        "CREATE TABLE {{%nodeArJoinCustomers}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL, [[profileId]] INT NULL)",
+        "INSERT INTO {{%nodeArJoinCustomers}} ([[id]], [[name]], [[profileId]]) VALUES (1, 'Alpha', 1), (2, 'Beta', NULL), (3, 'Gamma', 2)",
+        "DROP TABLE IF EXISTS {{%nodeArJoinProfiles}}",
+        "CREATE TABLE {{%nodeArJoinProfiles}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[description]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArJoinProfiles}} ([[id]], [[description]]) VALUES (1, 'first'), (2, 'second')",
+        "DROP TABLE IF EXISTS {{%nodeArJoinOrders}}",
+        "CREATE TABLE {{%nodeArJoinOrders}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[customerId]] INT NULL, [[total]] DECIMAL(10,2) NULL)",
+        "INSERT INTO {{%nodeArJoinOrders}} ([[id]], [[customerId]], [[total]]) VALUES (1, 1, '10.00'), (2, 1, '20.00'), (3, 2, '30.00')",
+        "DROP TABLE IF EXISTS {{%nodeArJoinItems}}",
+        "CREATE TABLE {{%nodeArJoinItems}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArJoinItems}} ([[id]], [[name]]) VALUES (1, 'one'), (2, 'two'), (3, 'three')",
+        "DROP TABLE IF EXISTS {{%nodeArJoinOrderItems}}",
+        "CREATE TABLE {{%nodeArJoinOrderItems}} ([[orderId]] INT NOT NULL, [[itemId]] INT NOT NULL, [[quantity]] INT NOT NULL DEFAULT 1, PRIMARY KEY ([[orderId]], [[itemId]]))",
+        "INSERT INTO {{%nodeArJoinOrderItems}} ([[orderId]], [[itemId]], [[quantity]]) VALUES (1, 1, 1), (1, 2, 2), (2, 2, 3), (3, 3, 4)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArJoinCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArJoinProfiles}}",
+        "DROP TABLE IF EXISTS {{%nodeArJoinOrders}}",
+        "DROP TABLE IF EXISTS {{%nodeArJoinItems}}",
+        "DROP TABLE IF EXISTS {{%nodeArJoinOrderItems}}"
+    ],
+    "steps": {
+        "sql": {
+            "joinWith": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id`",
+            "innerJoinWith": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` INNER JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id`",
+            "alias": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` INNER JOIN `nodeArJoinCustomers` `c` ON `nodeArJoinOrders`.`customerId` = `c`.`id` WHERE `c`.`name` = 'Alpha'",
+            "aliasAs": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` `c` ON `nodeArJoinOrders`.`customerId` = `c`.`id`",
+            "callback": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id` WHERE `nodeArJoinCustomers`.`name` = 'Alpha'",
+            "aliasCallback": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` `c` ON `nodeArJoinOrders`.`customerId` = `c`.`id` WHERE `c`.`name` = 'Alpha'",
+            "nested": "SELECT `nodeArJoinCustomers`.* FROM `nodeArJoinCustomers` LEFT JOIN `nodeArJoinOrders` ON `nodeArJoinCustomers`.`id` = `nodeArJoinOrders`.`customerId` LEFT JOIN `nodeArJoinOrderItems` ON `nodeArJoinOrders`.`id` = `nodeArJoinOrderItems`.`orderId` LEFT JOIN `nodeArJoinItems` ON `nodeArJoinOrderItems`.`itemId` = `nodeArJoinItems`.`id`",
+            "via": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinOrderItems` ON `nodeArJoinOrders`.`id` = `nodeArJoinOrderItems`.`orderId` LEFT JOIN `nodeArJoinItems` ON `nodeArJoinOrderItems`.`itemId` = `nodeArJoinItems`.`id`",
+            "viaTable": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinOrderItems` ON `nodeArJoinOrders`.`id` = `nodeArJoinOrderItems`.`orderId` LEFT JOIN `nodeArJoinItems` ON `nodeArJoinOrderItems`.`itemId` = `nodeArJoinItems`.`id`",
+            "on": "SELECT `nodeArJoinCustomers`.* FROM `nodeArJoinCustomers` LEFT JOIN `nodeArJoinOrders` ON (`nodeArJoinCustomers`.`id` = `nodeArJoinOrders`.`customerId`) AND (`nodeArJoinOrders`.`total` > 15)",
+            "whereAndSorts": "SELECT `nodeArJoinCustomers`.* FROM `nodeArJoinCustomers` LEFT JOIN `nodeArJoinOrders` ON `nodeArJoinCustomers`.`id` = `nodeArJoinOrders`.`customerId` WHERE `nodeArJoinOrders`.`total` > 5 ORDER BY `nodeArJoinOrders`.`id` DESC",
+            "joinTypes": "SELECT `nodeArJoinCustomers`.* FROM `nodeArJoinCustomers` INNER JOIN `nodeArJoinOrders` ON `nodeArJoinCustomers`.`id` = `nodeArJoinOrders`.`customerId` LEFT JOIN `nodeArJoinProfiles` ON `nodeArJoinCustomers`.`profileId` = `nodeArJoinProfiles`.`id`",
+            "joinTypeLeftOut": "SELECT `nodeArJoinCustomers`.* FROM `nodeArJoinCustomers` INNER JOIN `nodeArJoinOrders` ON `nodeArJoinCustomers`.`id` = `nodeArJoinOrders`.`customerId` RIGHT JOIN `nodeArJoinProfiles` ON `nodeArJoinCustomers`.`profileId` = `nodeArJoinProfiles`.`id`",
+            "twice": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id` LEFT JOIN `nodeArJoinOrderItems` ON `nodeArJoinOrders`.`id` = `nodeArJoinOrderItems`.`orderId` LEFT JOIN `nodeArJoinItems` ON `nodeArJoinOrderItems`.`itemId` = `nodeArJoinItems`.`id`",
+            "explicitJoin": "SELECT `nodeArJoinOrders`.* FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id` INNER JOIN `nodeArJoinItems` `x` ON 1=1",
+            "withSelect": "SELECT `nodeArJoinOrders`.`id` FROM `nodeArJoinOrders` LEFT JOIN `nodeArJoinCustomers` ON `nodeArJoinOrders`.`customerId` = `nodeArJoinCustomers`.`id`"
+        },
+        "loaded": [
+            [
+                "0",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 1,
+                        "customerId": 1,
+                        "total": "10.00"
+                    },
+                    "related": [
+                        [
+                            "customer",
+                            {
+                                "class": "Customer",
+                                "values": {
+                                    "id": 1,
+                                    "name": "Alpha",
+                                    "profileId": 1
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 2,
+                        "customerId": 1,
+                        "total": "20.00"
+                    },
+                    "related": [
+                        [
+                            "customer",
+                            {
+                                "class": "Customer",
+                                "values": {
+                                    "id": 1,
+                                    "name": "Alpha",
+                                    "profileId": 1
+                                }
+                            }
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "notLoaded": [
+            [
+                "0",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 1,
+                        "customerId": 1,
+                        "total": "10.00"
+                    },
+                    "related": []
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 2,
+                        "customerId": 1,
+                        "total": "20.00"
+                    },
+                    "related": []
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 3,
+                        "customerId": 2,
+                        "total": "30.00"
+                    },
+                    "related": []
+                }
+            ]
+        ],
+        "loadedByName": [
+            [
+                "0",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 1,
+                        "customerId": 1,
+                        "total": "10.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 1,
+                                            "quantity": 1
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 1,
+                                            "itemId": 2,
+                                            "quantity": 2
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 1,
+                                            "name": "one"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 2,
+                        "customerId": 1,
+                        "total": "20.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 2,
+                                            "itemId": 2,
+                                            "quantity": 3
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 2,
+                                            "name": "two"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Order",
+                    "values": {
+                        "id": 3,
+                        "customerId": 2,
+                        "total": "30.00"
+                    },
+                    "related": [
+                        [
+                            "orderItems",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "OrderItem",
+                                        "values": {
+                                            "orderId": 3,
+                                            "itemId": 3,
+                                            "quantity": 4
+                                        }
+                                    }
+                                ]
+                            ]
+                        ],
+                        [
+                            "items",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Item",
+                                        "values": {
+                                            "id": 3,
+                                            "name": "three"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "once": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "profileId": 1
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 1,
+                                            "customerId": 1,
+                                            "total": "10.00"
+                                        }
+                                    }
+                                ],
+                                [
+                                    "1",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 2,
+                                            "customerId": 1,
+                                            "total": "20.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "profileId": null
+                    },
+                    "related": [
+                        [
+                            "orders",
+                            [
+                                [
+                                    "0",
+                                    {
+                                        "class": "Order",
+                                        "values": {
+                                            "id": 3,
+                                            "customerId": 2,
+                                            "total": "30.00"
+                                        }
+                                    }
+                                ]
+                            ]
+                        ]
+                    ]
+                }
+            ]
+        ],
+        "count": 3,
+        "findByPk": {
+            "class": "Order",
+            "values": {
+                "id": 2,
+                "customerId": 1,
+                "total": "20.00"
+            },
+            "related": [
+                [
+                    "customer",
+                    {
+                        "class": "Customer",
+                        "values": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "profileId": 1
+                        }
+                    }
+                ]
+            ]
+        },
+        "resetWith": {
+            "with": [],
+            "joinsWith": 1,
+            "models": [
+                [
+                    "0",
+                    {
+                        "class": "Order",
+                        "values": {
+                            "id": 1,
+                            "customerId": 1,
+                            "total": "10.00"
+                        },
+                        "related": []
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Order",
+                        "values": {
+                            "id": 2,
+                            "customerId": 1,
+                            "total": "20.00"
+                        },
+                        "related": []
+                    }
+                ],
+                [
+                    "2",
+                    {
+                        "class": "Order",
+                        "values": {
+                            "id": 3,
+                            "customerId": 2,
+                            "total": "30.00"
+                        },
+                        "related": []
+                    }
+                ]
+            ]
+        },
+        "resetJoinsWith": "SELECT * FROM `nodeArJoinOrders`",
+        "errors": {
+            "groupBy": [
+                "LogicException",
+                "Joining with a relation that has GROUP BY, HAVING, or UNION is not supported."
+            ]
+        }
+    }
+}
