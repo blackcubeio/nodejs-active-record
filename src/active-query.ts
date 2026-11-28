@@ -21,7 +21,7 @@ import {
 } from '@blackcube/query';
 import type { AbstractActiveRecord, IRelatedRecords } from './active-record';
 import { InvalidCallError, InvalidConfigError } from './active-record.errors';
-import type { IJoinWith, ILink } from './active-record.interfaces';
+import type { ILink } from './active-record.interfaces';
 import { ArArrayHelper } from './internal/ar-array-helper';
 import { JunctionRowsFinder } from './internal/junction-rows-finder';
 import { ModelRelationFilter } from './internal/model-relation-filter';
@@ -29,6 +29,8 @@ import { RelationPopulator } from './internal/relation-populator';
 import { tableNameAndAlias } from './internal/table-name-and-alias';
 import { Typecaster } from './internal/typecaster';
 import { isActiveRecord } from './is-active-record';
+import { JoinWith } from './join-with';
+import { JoinsWithBuilder } from './internal/joins-with-builder';
 
 /**
  * What a query of models is created for: a class of models, or a model.
@@ -60,7 +62,7 @@ interface IActiveQueryState {
     asArray: boolean | null;
     /** The name of the relation of the related models that goes back to the primary model. */
     inverseOf: string | null;
-    joinsWith: IJoinWith[];
+    joinsWith: JoinWith[];
     /** The properties of the related model, each with the property of the primary model it equals. */
     link: ILink;
     /** Whether the relation holds several models. */
@@ -243,7 +245,7 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         return this.state.inverseOf;
     }
 
-    getJoinsWith(): IJoinWith[] {
+    getJoinsWith(): JoinWith[] {
         return this.state.joinsWith;
     }
 
@@ -306,6 +308,56 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
      */
     isMultiple(): boolean {
         return this.state.multiple;
+    }
+
+    /**
+     * Join relations with `INNER JOIN`.
+     *
+     * @param eagerLoading whether the relations are loaded with the models, or the names of the ones that are
+     */
+    innerJoinWith(relations: unknown, eagerLoading: string[] | boolean = true): this {
+        return this.joinWith(relations, eagerLoading, 'INNER JOIN');
+    }
+
+    /**
+     * Join relations: the table of each is joined by its link, with its condition, its `WHERE` and its sorts.
+     *
+     *     Order.query().joinWith('customer').andWhere({ 'customer.name': 'Alpha' })
+     *     Order.query().innerJoinWith('items i', false).andWhere({ 'i.name': 'one' })
+     *     Order.query().joinWith({ items: (query) => query.andWhere({ active: 1 }) })
+     *
+     * @param relations a name — with an alias after it when the table needs one, `items i` or `items AS i` —,
+     * what sets the query of a relation under its name, or a list of both
+     * @param eagerLoading whether the relations are loaded with the models, or the names of the ones that are
+     * @param joinType the join of all the relations, or the join of each by its name
+     */
+    joinWith(relations: unknown, eagerLoading: string[] | boolean = true, joinType: Record<string, string> | string = 'LEFT JOIN'): this {
+        const joined: IWithRelations = new Map();
+        let position = 0;
+
+        for (const [key, value] of keyedList<string | IRelationSetter | null>(relations)) {
+            const given = typeof key === 'number' ? null : value as IRelationSetter | null;
+            const aliased = /^(.*?)(?:\s+AS\s+|\s+)(\w+)$/i.exec(typeof key === 'number' ? value as string : key);
+            const name = aliased === null ? (typeof key === 'number' ? value as string : key) : aliased[1];
+            const callback = aliased === null ? given : (query: ActiveQuery): void => {
+                query.alias(aliased[2]);
+
+                if (given !== null) {
+                    given(query);
+                }
+            };
+
+            if (callback === null) {
+                joined.set(position, name);
+                position += 1;
+            } else {
+                joined.set(name, callback);
+            }
+        }
+
+        this.state = { ...this.state, joinsWith: [...this.state.joinsWith, new JoinWith(joined, eagerLoading, joinType)] };
+
+        return this;
     }
 
     /**
@@ -398,6 +450,12 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         const { on, primaryModel, via, viaModels } = this.state;
         let query: this;
 
+        // The same query builds several SQL — its rows, its count: its relations are joined once.
+        if (this.state.joinsWith.length > 0) {
+            JoinsWithBuilder.build(this as unknown as ActiveQuery);
+            this.state = { ...this.state, joinsWith: [] };
+        }
+
         if (this.getFrom().size === 0) {
             this.from([this.getPrimaryTableName()]);
         }
@@ -451,11 +509,15 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
         return this;
     }
 
+    resetJoinsWith(): void {
+        this.state = { ...this.state, joinsWith: [] };
+    }
+
     /**
-     * Forget the relations to load.
+     * Forget the relations to load; the relations the query is joined with stay joined, without being loaded.
      */
     resetWith(): this {
-        this.state = { ...this.state, with: new Map() };
+        this.state = { ...this.state, joinsWith: this.state.joinsWith.map((joinWith) => joinWith.withoutEagerLoading()), with: new Map() };
 
         return this;
     }

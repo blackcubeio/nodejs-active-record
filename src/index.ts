@@ -55,6 +55,7 @@ export {
 export { Matrix } from './hazeltree/helpers/matrix';
 export { TreeHelper } from './hazeltree/helpers/tree-helper';
 export { ACTIVE_RECORD, isActiveRecord } from './is-active-record';
+export { JoinWith } from './join-with';
 export { MagicActiveRecord } from './magic-active-record';
 export {
     isOptimisticLock,
