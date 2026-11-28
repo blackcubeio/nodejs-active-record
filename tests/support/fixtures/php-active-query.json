@@ -1,0 +1,1286 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArQueryCustomers}}",
+        "CREATE TABLE {{%nodeArQueryCustomers}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL, [[email]] VARCHAR(128) NULL, [[age]] INT NOT NULL DEFAULT 18, [[active]] TINYINT(1) NOT NULL DEFAULT 1, [[dateCreate]] DATETIME NULL)",
+        "INSERT INTO {{%nodeArQueryCustomers}} ([[id]], [[name]], [[email]], [[age]], [[active]], [[dateCreate]]) VALUES (1, 'Alpha', 'a@example.com', 30, 1, '2026-01-02 03:04:05'), (2, 'Beta', 'b@example.com', 25, 0, NULL), (3, 'Gamma', 'g@example.com', 25, 1, NULL), (4, 'Delta', NULL, 40, 1, NULL)",
+        "DROP TABLE IF EXISTS {{%nodeArQueryPairs}}",
+        "CREATE TABLE {{%nodeArQueryPairs}} ([[leftId]] INT NOT NULL, [[rightId]] INT NOT NULL, [[label]] VARCHAR(16) NULL, PRIMARY KEY ([[leftId]], [[rightId]]))",
+        "INSERT INTO {{%nodeArQueryPairs}} ([[leftId]], [[rightId]], [[label]]) VALUES (1, 1, 'a'), (1, 2, 'b'), (3, 1, 'c')"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArQueryCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArQueryPairs}}"
+    ],
+    "steps": {
+        "sql": {
+            "default": "SELECT * FROM `nodeArQueryCustomers`",
+            "where": "SELECT * FROM `nodeArQueryCustomers` WHERE `active` = 1 ORDER BY `name` LIMIT 2",
+            "alias": "SELECT * FROM `nodeArQueryCustomers` `c` WHERE `c`.`age` = 25",
+            "aliasJoin": "SELECT `c`.* FROM `nodeArQueryCustomers` `c` INNER JOIN `nodeArQueryPairs` `p` ON p.`leftId` = c.`id`",
+            "aliasOverWritten": "SELECT * FROM `nodeArQueryCustomers` x `y`",
+            "aliasAmongTables": "SELECT * FROM `nodeArQueryPairs` `p`, `nodeArQueryCustomers` `c`",
+            "aliasNotAmongTables": "SELECT * FROM `nodeArQueryPairs` `a`, `nodeArQueryPairs` `b`",
+            "joinSelect": "SELECT `nodeArQueryCustomers`.* FROM `nodeArQueryCustomers` INNER JOIN `nodeArQueryPairs` `p` ON p.`leftId` = `nodeArQueryCustomers`.`id`",
+            "tables": {
+                "{{%nodeArQueryCustomers}}": "{{%nodeArQueryCustomers}}"
+            },
+            "tablesAlias": {
+                "{{c}}": "{{%nodeArQueryCustomers}}"
+            }
+        },
+        "all": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "3",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "allIndexed": [
+            [
+                "Delta",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "Gamma",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "Beta",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "Alpha",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ]
+        ],
+        "allIndexedCallback": [
+            [
+                "10",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "20",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "30",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "40",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "one": {
+            "class": "Customer",
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 2,
+                "name": "Beta",
+                "email": "b@example.com",
+                "age": 25,
+                "active": 0,
+                "dateCreate": null
+            },
+            "oldValues": {
+                "id": 2,
+                "name": "Beta",
+                "email": "b@example.com",
+                "age": 25,
+                "active": 0,
+                "dateCreate": null
+            }
+        },
+        "oneNone": null,
+        "asArray": [
+            [
+                "0",
+                {
+                    "row": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "1",
+                {
+                    "row": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "2",
+                {
+                    "row": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "3",
+                {
+                    "row": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "asArrayOne": {
+            "row": {
+                "id": 1,
+                "name": "Alpha",
+                "email": "a@example.com",
+                "age": 30,
+                "active": 1,
+                "dateCreate": {
+                    "date": "2026-01-02T03:04:05.000Z"
+                }
+            }
+        },
+        "asArrayIndexed": [
+            [
+                "a@example.com",
+                {
+                    "row": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "b@example.com",
+                {
+                    "row": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "each": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "2",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "3",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "eachIndexed": [
+            [
+                "Alpha",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "Beta",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "Beta",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "Gamma",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ],
+            [
+                "Delta",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 4,
+                        "name": "Delta",
+                        "email": null,
+                        "age": 40,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "batch": [
+            [
+                [
+                    "0",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        },
+                        "oldValues": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        }
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 2,
+                            "name": "Beta",
+                            "email": "b@example.com",
+                            "age": 25,
+                            "active": 0,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 2,
+                            "name": "Beta",
+                            "email": "b@example.com",
+                            "age": 25,
+                            "active": 0,
+                            "dateCreate": null
+                        }
+                    }
+                ],
+                [
+                    "2",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 3,
+                            "name": "Gamma",
+                            "email": "g@example.com",
+                            "age": 25,
+                            "active": 1,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 3,
+                            "name": "Gamma",
+                            "email": "g@example.com",
+                            "age": 25,
+                            "active": 1,
+                            "dateCreate": null
+                        }
+                    }
+                ]
+            ],
+            [
+                [
+                    "3",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        }
+                    }
+                ]
+            ]
+        ],
+        "batchIndexed": [
+            [
+                [
+                    "Alpha",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        },
+                        "oldValues": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        }
+                    }
+                ],
+                [
+                    "Beta",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 2,
+                            "name": "Beta",
+                            "email": "b@example.com",
+                            "age": 25,
+                            "active": 0,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 2,
+                            "name": "Beta",
+                            "email": "b@example.com",
+                            "age": 25,
+                            "active": 0,
+                            "dateCreate": null
+                        }
+                    }
+                ],
+                [
+                    "Gamma",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 3,
+                            "name": "Gamma",
+                            "email": "g@example.com",
+                            "age": 25,
+                            "active": 1,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 3,
+                            "name": "Gamma",
+                            "email": "g@example.com",
+                            "age": 25,
+                            "active": 1,
+                            "dateCreate": null
+                        }
+                    }
+                ]
+            ],
+            [
+                [
+                    "Delta",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        }
+                    }
+                ]
+            ]
+        ],
+        "findByPk": {
+            "integer": {
+                "class": "Customer",
+                "isNew": false,
+                "isChanged": false,
+                "values": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                },
+                "oldValues": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                }
+            },
+            "list": {
+                "class": "Customer",
+                "isNew": false,
+                "isChanged": false,
+                "values": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                },
+                "oldValues": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                }
+            },
+            "string": {
+                "class": "Customer",
+                "isNew": false,
+                "isChanged": false,
+                "values": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                },
+                "oldValues": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                }
+            },
+            "none": null,
+            "pair": {
+                "class": "Pair",
+                "isNew": false,
+                "isChanged": false,
+                "values": {
+                    "leftId": 1,
+                    "rightId": 2,
+                    "label": "b"
+                },
+                "oldValues": {
+                    "leftId": 1,
+                    "rightId": 2,
+                    "label": "b"
+                }
+            },
+            "asArray": {
+                "row": {
+                    "id": 4,
+                    "name": "Delta",
+                    "email": null,
+                    "age": 40,
+                    "active": 1,
+                    "dateCreate": null
+                }
+            },
+            "joined": {
+                "class": "Customer",
+                "isNew": false,
+                "isChanged": false,
+                "values": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                },
+                "oldValues": {
+                    "id": 3,
+                    "name": "Gamma",
+                    "email": "g@example.com",
+                    "age": 25,
+                    "active": 1,
+                    "dateCreate": null
+                }
+            },
+            "tooMany": [
+                "InvalidArgumentException",
+                "The primary key has 1 columns, but 2 values are passed."
+            ],
+            "tooFew": [
+                "InvalidArgumentException",
+                "The primary key has 2 columns, but 1 values are passed."
+            ]
+        },
+        "joined": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "joinedCount": 3,
+        "joinedIndexed": [
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "Alpha",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "3",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 3,
+                        "name": "Gamma",
+                        "email": "g@example.com",
+                        "age": 25,
+                        "active": 1,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "scalars": {
+            "count": 4,
+            "countWhere": 2,
+            "column": [
+                "Alpha",
+                "Beta",
+                "Gamma",
+                "Delta"
+            ],
+            "exists": true,
+            "existsNone": false,
+            "max": "40",
+            "fromInstance": 4
+        },
+        "sqlWritten": {
+            "sql": "SELECT * FROM {{%nodeArQueryCustomers}} WHERE [[age]] > :age ORDER BY [[id]]",
+            "rawSql": "SELECT * FROM `nodeArQueryCustomers` WHERE `age` > 26 ORDER BY `id`",
+            "all": [
+                [
+                    "0",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        },
+                        "oldValues": {
+                            "id": 1,
+                            "name": "Alpha",
+                            "email": "a@example.com",
+                            "age": 30,
+                            "active": 1,
+                            "dateCreate": {
+                                "date": "2026-01-02T03:04:05.000Z"
+                            }
+                        }
+                    }
+                ],
+                [
+                    "1",
+                    {
+                        "class": "Customer",
+                        "isNew": false,
+                        "isChanged": false,
+                        "values": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        },
+                        "oldValues": {
+                            "id": 4,
+                            "name": "Delta",
+                            "email": null,
+                            "age": 40,
+                            "active": 1,
+                            "dateCreate": null
+                        }
+                    }
+                ]
+            ],
+            "count": 2
+        },
+        "emulated": {
+            "one": null,
+            "all": []
+        },
+        "resultCallback": [
+            [
+                "0",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 1,
+                        "name": "ALPHA",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    },
+                    "oldValues": {
+                        "id": 1,
+                        "name": "ALPHA",
+                        "email": "a@example.com",
+                        "age": 30,
+                        "active": 1,
+                        "dateCreate": {
+                            "date": "2026-01-02T03:04:05.000Z"
+                        }
+                    }
+                }
+            ],
+            [
+                "1",
+                {
+                    "class": "Customer",
+                    "isNew": false,
+                    "isChanged": false,
+                    "values": {
+                        "id": 2,
+                        "name": "BETA",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    },
+                    "oldValues": {
+                        "id": 2,
+                        "name": "BETA",
+                        "email": "b@example.com",
+                        "age": 25,
+                        "active": 0,
+                        "dateCreate": null
+                    }
+                }
+            ]
+        ],
+        "refresh": true,
+        "refreshed": {
+            "class": "Customer",
+            "isNew": false,
+            "isChanged": false,
+            "values": {
+                "id": 1,
+                "name": "Changed",
+                "email": "a@example.com",
+                "age": 31,
+                "active": 1,
+                "dateCreate": {
+                    "date": "2026-01-02T03:04:05.000Z"
+                }
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Changed",
+                "email": "a@example.com",
+                "age": 31,
+                "active": 1,
+                "dateCreate": {
+                    "date": "2026-01-02T03:04:05.000Z"
+                }
+            }
+        },
+        "refreshGone": false,
+        "refreshedGone": {
+            "class": "Customer",
+            "isNew": false,
+            "isChanged": true,
+            "values": {
+                "id": 1,
+                "name": "kept",
+                "email": "a@example.com",
+                "age": 31,
+                "active": 1,
+                "dateCreate": {
+                    "date": "2026-01-02T03:04:05.000Z"
+                }
+            },
+            "oldValues": {
+                "id": 1,
+                "name": "Changed",
+                "email": "a@example.com",
+                "age": 31,
+                "active": 1,
+                "dateCreate": {
+                    "date": "2026-01-02T03:04:05.000Z"
+                }
+            }
+        }
+    }
+}

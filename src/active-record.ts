@@ -17,6 +17,7 @@ import {
     LogicError,
     type TableSchema,
 } from '@blackcube/query';
+import { ActiveQuery, type IModelSource } from './active-query';
 import { InvalidCallError, InvalidConfigError } from './active-record.errors';
 import type {
     IPrimaryKeyValue,
@@ -27,6 +28,7 @@ import type {
 } from './active-record.interfaces';
 import { ConnectionProvider } from './connection-provider';
 import { Typecaster } from './internal/typecaster';
+import { ACTIVE_RECORD } from './is-active-record';
 import { isOptimisticLock, OptimisticLockError } from './optimistic-lock';
 
 /**
@@ -47,7 +49,20 @@ interface IRecordState {
  * (`Yiisoft\ActiveRecord\AbstractActiveRecord`). See `ActiveRecord` for the class a model extends.
  */
 export abstract class AbstractActiveRecord {
-    private readonly [RECORD]: IRecordState = { oldValues: null };
+    readonly [ACTIVE_RECORD] = true;
+
+    private [RECORD]: IRecordState = { oldValues: null };
+
+    /**
+     * A query of the models of the class.
+     *
+     *     const customer = await Customer.query().andWhere({ email }).one();
+     *
+     * @param modelClass the class or the model the query is for, the class itself when `null`
+     */
+    static query<TModel extends AbstractActiveRecord>(this: new () => TModel, modelClass: IModelSource<TModel> | null = null): ActiveQuery<TModel> {
+        return new ActiveQuery<TModel>(modelClass ?? this);
+    }
 
     /**
      * The column of a property.
@@ -108,6 +123,32 @@ export abstract class AbstractActiveRecord {
      */
     assignOldValues(propertyValues: IPropertyValues | null = null): void {
         this[RECORD].oldValues = propertyValues;
+    }
+
+    /**
+     * A copy of the model, as `clone` gives it in the PHP: its properties, and old values of its own.
+     */
+    clone(): this {
+        const clone = Object.assign(Object.create(Object.getPrototypeOf(this) as object) as this, this);
+        const oldValues = this[RECORD].oldValues;
+
+        clone[RECORD] = { oldValues: oldValues === null ? null : { ...oldValues } };
+
+        return clone;
+    }
+
+    /**
+     * A query of models.
+     *
+     * @param modelClass the class or the model the query is for, this model when `null`
+     */
+    createQuery<TModel extends AbstractActiveRecord = this>(modelClass: IModelSource<TModel> | null = null): ActiveQuery<TModel> {
+        const source = (modelClass ?? this) as IModelSource<TModel>;
+        const modelConstructor = (typeof source === 'function' ? source : source.constructor) as unknown as {
+            query(modelClass: IModelSource<TModel>): ActiveQuery<TModel>;
+        };
+
+        return modelConstructor.query(source);
     }
 
     /**
@@ -358,6 +399,17 @@ export abstract class AbstractActiveRecord {
     }
 
     /**
+     * Fill the model again with its row, as the table holds it now.
+     *
+     * @returns whether the row still exists; the model is left as it is when it does not
+     */
+    async refresh(): Promise<boolean> {
+        await this.readTableSchema();
+
+        return this.refreshInternal(await this.createQuery().findByPk(this.primaryKeyOldValues()));
+    }
+
+    /**
      * Insert the model when it is new, update it otherwise.
      *
      * @param properties what is saved — names, or values by name — the changed properties when `null`
@@ -545,6 +597,26 @@ export abstract class AbstractActiveRecord {
         }
 
         return this.newValues(properties === null ? null : names);
+    }
+
+    /**
+     * Take the properties and the old values of a model read again from the table.
+     *
+     * @param record the model read again; a row or `null` leaves the model as it is
+     * @returns whether the model was filled
+     */
+    protected refreshInternal(record: AbstractActiveRecord | IRow | null = null): boolean {
+        const isRefreshed = record instanceof AbstractActiveRecord;
+
+        if (record instanceof AbstractActiveRecord) {
+            for (const name of this.propertyNames()) {
+                this.populateProperty(name, record.get(name));
+            }
+
+            this[RECORD].oldValues = record.oldValues();
+        }
+
+        return isRefreshed;
     }
 
     /**

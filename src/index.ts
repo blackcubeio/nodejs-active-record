@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { ActiveQuery, type IModelSource } from './active-query';
 export { AbstractActiveRecord, ActiveRecord } from './active-record';
 export {
     InvalidCallError,
@@ -47,6 +48,7 @@ export {
 } from './hazeltree/hazeltree.interfaces';
 export { Matrix } from './hazeltree/helpers/matrix';
 export { TreeHelper } from './hazeltree/helpers/tree-helper';
+export { ACTIVE_RECORD, isActiveRecord } from './is-active-record';
 export {
     isOptimisticLock,
     OptimisticLockError,
