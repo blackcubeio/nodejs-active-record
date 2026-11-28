@@ -1,0 +1,870 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArLinkCustomers}}",
+        "CREATE TABLE {{%nodeArLinkCustomers}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArLinkCustomers}} ([[id]], [[name]]) VALUES (1, 'Alpha'), (2, 'Beta'), (3, 'Gamma')",
+        "DROP TABLE IF EXISTS {{%nodeArLinkOrders}}",
+        "CREATE TABLE {{%nodeArLinkOrders}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[customerId]] INT NULL, [[total]] DECIMAL(10,2) NULL)",
+        "INSERT INTO {{%nodeArLinkOrders}} ([[id]], [[customerId]], [[total]]) VALUES (1, 1, '10.00'), (2, 1, '20.00'), (3, 2, '30.00'), (4, 2, '40.00')",
+        "DROP TABLE IF EXISTS {{%nodeArLinkItems}}",
+        "CREATE TABLE {{%nodeArLinkItems}} ([[id]] INT NOT NULL AUTO_INCREMENT PRIMARY KEY, [[name]] VARCHAR(64) NULL)",
+        "INSERT INTO {{%nodeArLinkItems}} ([[id]], [[name]]) VALUES (1, 'one'), (2, 'two'), (3, 'three')",
+        "DROP TABLE IF EXISTS {{%nodeArLinkOrderItems}}",
+        "CREATE TABLE {{%nodeArLinkOrderItems}} ([[orderId]] INT NOT NULL, [[itemId]] INT NOT NULL, [[quantity]] INT NOT NULL DEFAULT 1, PRIMARY KEY ([[orderId]], [[itemId]]))",
+        "INSERT INTO {{%nodeArLinkOrderItems}} ([[orderId]], [[itemId]], [[quantity]]) VALUES (1, 1, 1), (1, 2, 2), (2, 2, 3), (3, 3, 4), (4, 1, 5), (4, 2, 6)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArLinkCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArLinkOrders}}",
+        "DROP TABLE IF EXISTS {{%nodeArLinkItems}}",
+        "DROP TABLE IF EXISTS {{%nodeArLinkOrderItems}}"
+    ],
+    "steps": {
+        "linkHasMany": {
+            "order": {
+                "id": 5,
+                "customerId": 3,
+                "total": "5.00"
+            },
+            "isNew": false,
+            "populated": [],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "1",
+                        "customerId": "1",
+                        "total": "10.00"
+                    },
+                    {
+                        "id": "2",
+                        "customerId": "1",
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "2",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "linkPopulated": {
+            "orders": [
+                1,
+                2,
+                6
+            ],
+            "indexed": [
+                "10.00",
+                "20.00",
+                "7.00"
+            ],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "1",
+                        "customerId": "1",
+                        "total": "10.00"
+                    },
+                    {
+                        "id": "2",
+                        "customerId": "1",
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "2",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "linkHasOne": {
+            "order": {
+                "id": 3,
+                "customerId": 3,
+                "total": "30.00"
+            },
+            "customer": true,
+            "tables": {
+                "orders": [
+                    {
+                        "id": "1",
+                        "customerId": "1",
+                        "total": "10.00"
+                    },
+                    {
+                        "id": "2",
+                        "customerId": "1",
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "3",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "linkVia": {
+            "populated": [],
+            "items": [
+                1,
+                2,
+                3
+            ],
+            "viaTable": [
+                1,
+                2
+            ],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "1",
+                        "customerId": "1",
+                        "total": "10.00"
+                    },
+                    {
+                        "id": "2",
+                        "customerId": "1",
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "3",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "linkErrors": {
+            "newVia": [
+                "InvalidCallException",
+                "Unable to link models: the models being linked cannot be newly created."
+            ],
+            "nullKey": [
+                "InvalidCallException",
+                "Unable to link active record: the primary key of Customer is null."
+            ]
+        },
+        "unlink": {
+            "orders": [
+                1,
+                6,
+                7
+            ],
+            "unlinked": {
+                "id": 2,
+                "customerId": null,
+                "total": "20.00"
+            },
+            "tables": {
+                "orders": [
+                    {
+                        "id": "1",
+                        "customerId": "1",
+                        "total": "10.00"
+                    },
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "3",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "unlinkDelete": {
+            "orders": [
+                6,
+                7
+            ],
+            "isNew": true,
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": "3",
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "unlinkHasOne": {
+            "order": {
+                "id": 3,
+                "customerId": null,
+                "total": "30.00"
+            },
+            "populated": [],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": null,
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "1",
+                        "quantity": "5"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "2",
+                        "quantity": "6"
+                    }
+                ]
+            }
+        },
+        "unlinkVia": {
+            "populated": [
+                "items"
+            ],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": null,
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": "2",
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    }
+                ]
+            }
+        },
+        "unlinkAll": {
+            "populated": [],
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": null,
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": null,
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "5",
+                        "customerId": "3",
+                        "total": "5.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "1",
+                        "quantity": "7"
+                    },
+                    {
+                        "orderId": "2",
+                        "itemId": "2",
+                        "quantity": "3"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    }
+                ]
+            }
+        },
+        "unlinkAllDelete": {
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": null,
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": null,
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    }
+                ]
+            }
+        },
+        "unlinkAllViaTable": {
+            "tables": {
+                "orders": [
+                    {
+                        "id": "2",
+                        "customerId": null,
+                        "total": "20.00"
+                    },
+                    {
+                        "id": "3",
+                        "customerId": null,
+                        "total": "30.00"
+                    },
+                    {
+                        "id": "4",
+                        "customerId": null,
+                        "total": "40.00"
+                    },
+                    {
+                        "id": "6",
+                        "customerId": "1",
+                        "total": "6.00"
+                    },
+                    {
+                        "id": "7",
+                        "customerId": "1",
+                        "total": "7.00"
+                    }
+                ],
+                "orderItems": [
+                    {
+                        "orderId": "1",
+                        "itemId": "1",
+                        "quantity": "1"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "2",
+                        "quantity": "2"
+                    },
+                    {
+                        "orderId": "1",
+                        "itemId": "3",
+                        "quantity": "9"
+                    },
+                    {
+                        "orderId": "3",
+                        "itemId": "3",
+                        "quantity": "4"
+                    },
+                    {
+                        "orderId": "4",
+                        "itemId": "3",
+                        "quantity": "1"
+                    }
+                ]
+            }
+        }
+    }
+}

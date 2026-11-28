@@ -186,6 +186,232 @@ export abstract class AbstractActiveRecord {
     }
 
     /**
+     * Link a model to this one through a relation: the foreign key is set and its model saved, or a row is inserted
+     * into the junction table, or into the table of the relation in between.
+     *
+     * @param extraColumns more values for the row of the junction table
+     * @throws InvalidCallError when the models cannot be linked: new models, a link without a primary key
+     */
+    async link(relationName: string, linkModel: AbstractActiveRecord, extraColumns: IPropertyValues = {}): Promise<void> {
+        await this.readTableSchema();
+        await linkModel.readTableSchema();
+
+        const relation = this.relationQuery(relationName);
+        const via = relation.getVia();
+        const related = this[RECORD].related;
+
+        if (via !== null) {
+            if (this.isNew() === true || linkModel.isNew() === true) {
+                throw new InvalidCallError('Unable to link models: the models being linked cannot be newly created.');
+            }
+
+            const viaRelation = Array.isArray(via) === true ? (via as [string, ActiveQuery, boolean])[1] : via as ActiveQuery;
+            const columns: IPropertyValues = {};
+
+            for (const [viaProperty, property] of Object.entries(viaRelation.getLink())) {
+                columns[viaProperty] = this.get(property);
+            }
+            for (const [relatedProperty, viaProperty] of Object.entries(relation.getLink())) {
+                columns[viaProperty] = linkModel.get(relatedProperty);
+            }
+            Object.assign(columns, extraColumns);
+
+            if (Array.isArray(via) === true) {
+                const viaModel = viaRelation.getModel();
+
+                // The relation in between is read again the next time, with the new row.
+                delete related[(via as [string, ActiveQuery, boolean])[0]];
+
+                for (const [column, value] of Object.entries(columns)) {
+                    viaModel.set(column, value);
+                }
+
+                await viaModel.insert();
+            } else {
+                const [viaTable] = viaRelation.getFrom().values();
+
+                if (typeof viaTable === 'string') {
+                    await (await this.db().createCommand().insert(viaTable, columns)).execute();
+                }
+            }
+        } else {
+            const link = relation.getLink();
+            const flipped = Object.fromEntries(Object.entries(link).map(([relatedProperty, property]) => [property, relatedProperty]));
+            const isRelatedKey = linkModel.isPrimaryKey(Object.keys(link));
+            const isOwnKey = this.isPrimaryKey(Object.values(link));
+
+            if (isRelatedKey === true && isOwnKey === true && this.isNew() === true && linkModel.isNew() === true) {
+                throw new InvalidCallError('Unable to link models: at most one model can be newly created.');
+            }
+            if (isRelatedKey === false && isOwnKey === false) {
+                throw new InvalidCallError('Unable to link models: the link defining the relation does not involve any primary key.');
+            }
+
+            if ((isRelatedKey === true && isOwnKey === true && this.isNew() === true) || (isRelatedKey === true && isOwnKey === false)) {
+                await this.bindModels(flipped, this, linkModel);
+            } else {
+                await this.bindModels(link, linkModel, this);
+            }
+        }
+
+        const held = related[relationName];
+
+        if (relation.isMultiple() === false) {
+            related[relationName] = linkModel;
+        } else if (held instanceof Map) {
+            const indexBy = relation.getIndexBy();
+            const index = typeof indexBy === 'function' ? indexBy(linkModel as unknown as IRow) : linkModel.get(indexBy as string);
+
+            if (index !== null) {
+                held.set(index as string | number, linkModel);
+            }
+        } else if (Array.isArray(held) === true) {
+            (held as Array<AbstractActiveRecord | IRow>).push(linkModel);
+        }
+    }
+
+    /**
+     * Unlink a model from this one: the foreign key is set to `null` and its model saved, or the row that holds it
+     * is deleted — the row of the junction table, or of the relation in between, for a relation that goes through
+     * one.
+     *
+     * @param remove delete the row that holds the foreign key
+     * @throws InvalidCallError when the link has no primary key
+     */
+    async unlink(relationName: string, linkedModel: AbstractActiveRecord, remove = false): Promise<void> {
+        await this.readTableSchema();
+        await linkedModel.readTableSchema();
+
+        const relation = this.relationQuery(relationName);
+        const via = relation.getVia();
+        const related = this[RECORD].related;
+        const link = relation.getLink();
+
+        if (via !== null) {
+            const viaRelation = Array.isArray(via) === true ? (via as [string, ActiveQuery, boolean])[1] : via as ActiveQuery;
+            const columns: IPropertyValues = {};
+
+            for (const [viaProperty, property] of Object.entries(viaRelation.getLink())) {
+                columns[viaProperty] = this.get(property);
+            }
+            for (const [relatedProperty, viaProperty] of Object.entries(link)) {
+                columns[viaProperty] = linkedModel.get(relatedProperty);
+            }
+
+            const nulls = Object.fromEntries(Object.keys(columns).map((name) => [name, null]));
+            const on = viaRelation.getOn();
+            const condition: ICondition = on === null ? columns : ['and', columns, on];
+
+            if (Array.isArray(via) === true) {
+                delete related[(via as [string, ActiveQuery, boolean])[0]];
+                await this.writeUnlinked(viaRelation.getModel(), null, nulls, condition, remove);
+            } else {
+                const [viaTable] = viaRelation.getFrom().values();
+
+                await this.writeUnlinked(null, typeof viaTable === 'string' ? viaTable : null, nulls, condition, remove);
+            }
+        } else if (this.isPrimaryKey(Object.values(link)) === true) {
+            if (remove === true) {
+                await linkedModel.delete();
+            } else {
+                for (const relatedProperty of Object.keys(link)) {
+                    linkedModel.set(relatedProperty, null);
+                }
+
+                await linkedModel.save();
+            }
+        } else if (linkedModel.isPrimaryKey(Object.keys(link)) === true) {
+            for (const [relatedProperty, property] of Object.entries(link)) {
+                const values = this.get(property);
+                const position = Array.isArray(values) === true ? (values as unknown[]).indexOf(linkedModel.get(relatedProperty)) : -1;
+
+                // A relation by a property that holds a list: the value of the linked model leaves the list.
+                this.set(property, Array.isArray(values) === true ? (values as unknown[]).filter((value, index) => index !== position) : null);
+            }
+
+            if (remove === true) {
+                await this.delete();
+            } else {
+                await this.save();
+            }
+        } else {
+            throw new InvalidCallError('Unable to unlink models: the link does not involve any primary key.');
+        }
+
+        const held = related[relationName];
+        const linkedKey = JSON.stringify(Object.entries(linkedModel.primaryKeyValues()));
+        const isLinked = (model: AbstractActiveRecord | IRow): boolean => model instanceof AbstractActiveRecord
+            && JSON.stringify(Object.entries(model.primaryKeyValues())) === linkedKey;
+
+        if (relation.isMultiple() === false) {
+            delete related[relationName];
+        } else if (held instanceof Map) {
+            for (const [key, model] of held) {
+                if (isLinked(model) === true) {
+                    held.delete(key);
+                }
+            }
+        } else if (Array.isArray(held) === true) {
+            related[relationName] = (held as Array<AbstractActiveRecord | IRow>).filter((model) => isLinked(model) === false);
+        }
+    }
+
+    /**
+     * Unlink every model of a relation: their foreign keys are set to `null`, or their rows deleted — the rows of
+     * the junction table, or of the relation in between, for a relation that goes through one.
+     *
+     * @param remove delete the rows that hold the foreign key
+     */
+    async unlinkAll(relationName: string, remove = false): Promise<void> {
+        await this.readTableSchema();
+
+        const relation = this.relationQuery(relationName);
+        const via = relation.getVia();
+        const related = this[RECORD].related;
+        const isSet = (condition: ICondition | null): condition is ICondition => condition !== null
+            && condition !== ''
+            && (typeof condition !== 'object' || Object.keys(condition).length > 0);
+        const linked = via === null ? relation : Array.isArray(via) === true ? (via as [string, ActiveQuery, boolean])[1] : via as ActiveQuery;
+        const [property] = Object.values(relation.getLink());
+
+        if (via === null && remove === false && Object.keys(relation.getLink()).length === 1 && Array.isArray(this.get(property)) === true) {
+            // A relation by a property that holds a list.
+            this.set(property, []);
+            await this.save();
+        } else {
+            const nulls: IPropertyValues = {};
+            const values: IPropertyValues = {};
+
+            for (const [linkedProperty, ownProperty] of Object.entries(linked.getLink())) {
+                nulls[linkedProperty] = null;
+                values[linkedProperty] = this.get(ownProperty);
+            }
+
+            let condition: ICondition = values;
+
+            if (isSet(linked.getWhere()) === true) {
+                condition = ['and', condition, linked.getWhere()];
+            }
+            if (isSet(linked.getOn()) === true) {
+                condition = ['and', condition, linked.getOn()];
+            }
+
+            if (via === null) {
+                await this.writeUnlinked(relation.getModel(), null, nulls, condition, remove);
+            } else if (Array.isArray(via) === true) {
+                delete related[(via as [string, ActiveQuery, boolean])[0]];
+                await this.writeUnlinked(linked.getModel(), null, nulls, condition, remove);
+            } else {
+                const [viaTable] = linked.getFrom().values();
+
+                await this.writeUnlinked(null, typeof viaTable === 'string' ? viaTable : null, nulls, condition, remove);
+            }
+        }
+
+        delete related[relationName];
+    }
+
+    /**
      * Give a relation its models, without checking the relation exists.
      */
     populateRelation(name: string, records: IRelatedRecords): void {
@@ -716,6 +942,44 @@ export abstract class AbstractActiveRecord {
         }
 
         return isRefreshed;
+    }
+
+    /**
+     * Set the foreign key of a model to the primary key of another, and save it. A foreign key that holds a list
+     * takes one more value.
+     *
+     * @param link the properties of the foreign key, each with the property of the primary key it takes
+     * @throws InvalidCallError when the primary key has no value
+     */
+    protected async bindModels(link: ILink, foreignModel: AbstractActiveRecord, primaryModel: AbstractActiveRecord): Promise<void> {
+        for (const [foreignKey, primaryKey] of Object.entries(link)) {
+            const value = primaryModel.get(primaryKey);
+            const held = foreignModel.get(foreignKey);
+
+            if (value === null) {
+                throw new InvalidCallError(`Unable to link active record: the primary key of ${primaryModel.constructor.name} is null.`);
+            }
+
+            foreignModel.set(foreignKey, Array.isArray(held) === true ? [...held as unknown[], value] : value);
+        }
+
+        await foreignModel.save();
+    }
+
+    /**
+     * Write what unlinks models: the rows a condition matches are deleted, or their link is set to `null` — in the
+     * table of a model, or in a junction table.
+     */
+    protected async writeUnlinked(model: AbstractActiveRecord | null, table: string | null, nulls: IPropertyValues, condition: ICondition, remove: boolean): Promise<void> {
+        if (model !== null && remove === true) {
+            await model.deleteAll(condition);
+        } else if (model !== null) {
+            await model.updateAll(nulls, condition);
+        } else if (table !== null && remove === true) {
+            await this.db().createCommand().delete(table, condition).execute();
+        } else if (table !== null) {
+            await (await this.db().createCommand().update(table, nulls, condition)).execute();
+        }
     }
 
     /**
