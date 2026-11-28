@@ -24,40 +24,40 @@ export interface IElastic {
     /**
      * The names of the dynamic properties.
      */
-    getElasticAttributes(): Promise<string[]>;
+    getElasticAttributes(): string[];
 
     /**
      * The hints of the dynamic properties, by name.
      */
-    getElasticHints(): Promise<Record<string, string>>;
+    getElasticHints(): Record<string, string>;
 
     /**
      * The labels of the dynamic properties, by name.
      */
-    getElasticLabels(): Promise<Record<string, string>>;
+    getElasticLabels(): Record<string, string>;
 
     /**
      * The placeholders of the dynamic properties, by name.
      */
-    getElasticPlaceholders(): Promise<Record<string, string>>;
+    getElasticPlaceholders(): Record<string, string>;
 
     /**
      * The values of the dynamic properties, by name.
      */
-    getElasticValues(): Promise<Record<string, unknown>>;
+    getElasticValues(): Record<string, unknown>;
 
-    getPropertyHint(property: string): Promise<string>;
+    getPropertyHint(property: string): string;
 
-    getPropertyLabel(property: string): Promise<string>;
+    getPropertyLabel(property: string): string;
 
-    getPropertyPlaceholder(property: string): Promise<string>;
+    getPropertyPlaceholder(property: string): string;
 
     /**
      * The JSON Schema of the model as ajv has read it, `null` when the model has none.
      */
-    getSchema(): Promise<ValidateFunction | null>;
+    getSchema(): ValidateFunction | null;
 
-    populateRecord(row: IRow): Promise<this>;
+    populateRecord(row: IRow): this;
 }
 
 /**
@@ -67,5 +67,5 @@ export interface IElasticQuery {
     /**
      * The names of the columns of the table of the model: any other name is a dynamic property.
      */
-    getRealAttributes(): Promise<string[]>;
+    getRealAttributes(): string[];
 }
