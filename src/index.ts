@@ -6,6 +6,8 @@
 
 export { AbstractElasticActiveRecord } from './abstract-elastic-active-record';
 export { AbstractElasticQuery } from './abstract-elastic-query';
+export { AbstractHazeltreeActiveRecord } from './abstract-hazeltree-active-record';
+export { AbstractHazeltreeQuery } from './abstract-hazeltree-query';
 export { AbstractScopableQuery } from './abstract-scopable-query';
 export {
     ActiveQuery,
@@ -105,18 +107,25 @@ export { EventHandlers } from './events/handlers/event-handlers.decorator';
 export { SetDateTimeOnUpdate, SetDateTimeOnUpdateHandler } from './events/handlers/set-date-time-on-update';
 export { SetValueOnUpdate, SetValueOnUpdateHandler } from './events/handlers/set-value-on-update';
 export { SoftDelete, SoftDeleteHandler } from './events/handlers/soft-delete';
+export { Hazeltree, type IHazeltreeMethod } from './hazeltree/hazeltree';
+export { HazeltreeQuery, type IHazeltreeNavigable } from './hazeltree/hazeltree-query';
+export { HazeltreeDirection, HazeltreeScope } from './hazeltree/hazeltree.enums';
 export {
     InvalidItemConfigurationError,
     InvalidSegmentError,
 } from './hazeltree/hazeltree.errors';
 export {
     type IHazeltree,
+    type IHazeltreeColumns,
+    type IHazeltreeNavigation,
+    type IHazeltreeNode,
     type IHazeltreeQuery,
     type IMatrixData,
     type IMatrixValue,
 } from './hazeltree/hazeltree.interfaces';
 export { Matrix } from './hazeltree/helpers/matrix';
 export { TreeHelper } from './hazeltree/helpers/tree-helper';
+export { HAZELTREE, isHazeltree } from './hazeltree/is-hazeltree';
 export { ACTIVE_RECORD, isActiveRecord } from './is-active-record';
 export { JoinWith } from './join-with';
 export { MagicActiveRecord } from './magic-active-record';
