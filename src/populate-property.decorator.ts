@@ -26,7 +26,7 @@ type IPopulateProperty = (this: ActiveRecord, name: string, value: unknown) => v
  *     }
  */
 export function PopulateProperty() {
-    return <TClass extends abstract new (...args: never[]) => ActiveRecord>(modelClass: TClass, _context: ClassDecoratorContext<TClass>): void => {
+    return (modelClass: abstract new (...values: never[]) => ActiveRecord): void => {
         const prototype = modelClass.prototype as unknown as { populateProperty: IPopulateProperty };
         const inherited = prototype.populateProperty;
 

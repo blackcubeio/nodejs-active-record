@@ -42,6 +42,39 @@ export {
     type IElastic,
     type IElasticQuery,
 } from './elastic/elastic.interfaces';
+export { AbstractEvent } from './events/abstract-event';
+export { AfterCreateQuery } from './events/after-create-query';
+export { AfterDelete } from './events/after-delete';
+export { AfterInsert } from './events/after-insert';
+export { AfterPopulate } from './events/after-populate';
+export { AfterSave } from './events/after-save';
+export { AfterUpdate } from './events/after-update';
+export { AfterUpsert } from './events/after-upsert';
+export { BeforeCreateQuery } from './events/before-create-query';
+export { BeforeDelete } from './events/before-delete';
+export { BeforeInsert } from './events/before-insert';
+export { BeforePopulate } from './events/before-populate';
+export { BeforeSave } from './events/before-save';
+export { BeforeUpdate } from './events/before-update';
+export { BeforeUpsert } from './events/before-upsert';
+export { EventDispatcher } from './events/event-dispatcher';
+export { EventDispatcherProvider } from './events/event-dispatcher-provider';
+export {
+    type IEventClass,
+    type IEventDispatcher,
+    type IEventHandler,
+    type IEventHandlersDecorator,
+    type IEventListener,
+    type IEventValue,
+} from './events/events.interfaces';
+export { AttributeHandlerProvider } from './events/handlers/attribute-handler-provider';
+export { DefaultDateTimeOnInsert, DefaultDateTimeOnInsertHandler } from './events/handlers/default-date-time-on-insert';
+export { DefaultValue, DefaultValueHandler } from './events/handlers/default-value';
+export { DefaultValueOnInsert, DefaultValueOnInsertHandler } from './events/handlers/default-value-on-insert';
+export { EventHandlers } from './events/handlers/event-handlers.decorator';
+export { SetDateTimeOnUpdate, SetDateTimeOnUpdateHandler } from './events/handlers/set-date-time-on-update';
+export { SetValueOnUpdate, SetValueOnUpdateHandler } from './events/handlers/set-value-on-update';
+export { SoftDelete, SoftDeleteHandler } from './events/handlers/soft-delete';
 export {
     InvalidItemConfigurationError,
     InvalidSegmentError,
