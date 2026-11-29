@@ -40,6 +40,7 @@ export {
 } from './active-record.interfaces';
 export { BatchedDataReader } from './batched-data-reader';
 export { ConnectionProvider } from './connection-provider';
+export { ElasticSchema } from './elastic/elastic-schema';
 export {
     type IElastic,
     type IElasticQuery,
