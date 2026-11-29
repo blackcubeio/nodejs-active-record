@@ -5,6 +5,8 @@
  */
 
 import { AbstractElasticActiveRecord } from '../../../src/abstract-elastic-active-record';
+import { AbstractElasticQuery } from '../../../src/abstract-elastic-query';
+import type { IModelSource } from '../../../src/active-query';
 
 /**
  * The properties of a model that TypeScript does not know: its elastic properties, read and written by their name.
@@ -21,6 +23,16 @@ export function methods(model: object): Record<string, (...values: unknown[]) =>
 }
 
 /**
+ * Test query of the elastic test models: scopes, qualified columns, formulae, and elastic properties where a column
+ * is expected.
+ */
+export class TestModelQuery<TModel extends AbstractElasticActiveRecord = AbstractElasticActiveRecord> extends AbstractElasticQuery<TModel> {
+    static create<TModel extends AbstractElasticActiveRecord>(modelClass: IModelSource<TModel>): TestModelQuery<TModel> {
+        return new this<TModel>(modelClass);
+    }
+}
+
+/**
  * Test model with elastic properties. Each suite gives it a table of its own.
  */
 export class TestModel extends AbstractElasticActiveRecord {
@@ -29,6 +41,10 @@ export class TestModel extends AbstractElasticActiveRecord {
     protected id?: number;
 
     protected title = '';
+
+    static override query<TModel extends AbstractElasticActiveRecord>(this: new () => TModel, modelClass: IModelSource<TModel> | null = null): TestModelQuery<TModel> {
+        return TestModelQuery.create(modelClass ?? this);
+    }
 
     getId(): number | null {
         return this.id ?? null;
@@ -81,6 +97,111 @@ export class TestModelWithMagicParent extends TestModel {
 
     setUnknownProperty(value: unknown): void {
         this.kept = value;
+    }
+}
+
+/**
+ * Article model, with a JSON column of its own name: `_data`.
+ */
+export class Article extends AbstractElasticActiveRecord {
+    static table = '{{%articles}}';
+
+    protected id?: number;
+
+    protected title = '';
+
+    static override query<TModel extends AbstractElasticActiveRecord>(this: new () => TModel, modelClass: IModelSource<TModel> | null = null): TestModelQuery<TModel> {
+        return TestModelQuery.create(modelClass ?? this);
+    }
+
+    override elasticColumn(): string {
+        return '_data';
+    }
+
+    getId(): number | null {
+        return this.id ?? null;
+    }
+
+    getTitle(): string {
+        return this.title;
+    }
+
+    setTitle(title: string): void {
+        this.title = title;
+    }
+
+    override tableName(): string {
+        return (this.constructor as typeof Article).table;
+    }
+}
+
+/**
+ * Product model, with a JSON column and a schema column of their own names: `data` and `sid`.
+ */
+export class Product extends AbstractElasticActiveRecord {
+    static table = '{{%products}}';
+
+    protected id?: number;
+
+    protected name = '';
+
+    static override query<TModel extends AbstractElasticActiveRecord>(this: new () => TModel, modelClass: IModelSource<TModel> | null = null): TestModelQuery<TModel> {
+        return TestModelQuery.create(modelClass ?? this);
+    }
+
+    override elasticColumn(): string {
+        return 'data';
+    }
+
+    override elasticSchemaColumn(): string {
+        return 'sid';
+    }
+
+    getId(): number | null {
+        return this.id ?? null;
+    }
+
+    getName(): string {
+        return this.name;
+    }
+
+    setName(name: string): void {
+        this.name = name;
+    }
+
+    override tableName(): string {
+        return (this.constructor as typeof Product).table;
+    }
+}
+
+/**
+ * Tag model, with the default names of the two columns.
+ */
+export class Tag extends AbstractElasticActiveRecord {
+    static table = '{{%tags}}';
+
+    protected id?: number;
+
+    protected name = '';
+
+    static override query<TModel extends AbstractElasticActiveRecord>(this: new () => TModel, modelClass: IModelSource<TModel> | null = null): TestModelQuery<TModel> {
+        return TestModelQuery.create(modelClass ?? this);
+    }
+
+    getId(): number | null {
+        return this.id ?? null;
+    }
+
+    getName(): string {
+        return this.name;
+    }
+
+    setName(name: string): void {
+        this.name = name;
+    }
+
+    override tableName(): string {
+        return (this.constructor as typeof Tag).table;
     }
 }
 

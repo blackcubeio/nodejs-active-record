@@ -5,6 +5,7 @@
  */
 
 export { AbstractElasticActiveRecord } from './abstract-elastic-active-record';
+export { AbstractElasticQuery } from './abstract-elastic-query';
 export { AbstractScopableQuery } from './abstract-scopable-query';
 export {
     ActiveQuery,

@@ -653,9 +653,17 @@ export class ActiveQuery<TModel extends AbstractActiveRecord = AbstractActiveRec
      * The query the builder writes: the parts of the SQL, without what belongs to the models and to the relation.
      */
     protected createInstance(): this {
+        const sorts = (query: this): unknown[] => [...query.getOrderBy()].map(([column, direction]) => (typeof column === 'number' ? direction : { [column]: direction }));
+        const fresh = new (this.constructor as new (model: TModel) => this)(this.model);
         const query = super.clone();
 
+        // The condition and the sorts are given again to a new query, as the PHP does: a class of queries that
+        // rewrites them in `where()` and `orderBy()` rewrites here what did not go through these methods.
+        fresh.where(this.getWhere());
+        fresh.orderBy(sorts(this));
         query.state = ActiveQuery.initialState();
+        query.setWhere(fresh.getWhere());
+        query.orderBy(sorts(fresh));
 
         return query;
     }
