@@ -17,20 +17,28 @@ export const hasDatabase = (process.env.DB_URL ?? '') !== '';
 export const dbDescribe = hasDatabase === true ? describe : describe.skip;
 
 /**
- * A connection that counts the statements it sends to the server: a case checks with it that nothing was sent.
+ * A connection that keeps the statements it sends to the server: a case checks with it that nothing was sent, or
+ * what was.
  */
 export class TestConnection extends Connection {
-    private sent = 0;
+    private sent: string[] = [];
 
     /**
      * The number of statements sent since the connection was created.
      */
     getStatementCount(): number {
-        return this.sent;
+        return this.sent.length;
+    }
+
+    /**
+     * The statements sent since the connection was created, each with its values in it.
+     */
+    getStatements(): string[] {
+        return [...this.sent];
     }
 
     override async send(sql: string, params: Record<string, Param> = {}): Promise<IStatementResult> {
-        this.sent += 1;
+        this.sent.push(this.createCommand(sql, params).getRawSql());
 
         return await super.send(sql, params);
     }
