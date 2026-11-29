@@ -534,6 +534,16 @@
                         }
                     }
                 }
+            },
+            "magicUnknownMember": {
+                "failure": "UnknownPropertyException",
+                "message": "Getting unknown property or relation: UnknownFieldCustomer::nothing"
+            },
+            "unknownMember": {
+                "value": {
+                    "name": null,
+                    "missing": null
+                }
             }
         },
         "withConnectionName": {
@@ -552,6 +562,9 @@
             "missing": {
                 "failure": "InvalidArgumentException",
                 "message": "Connection with name 'missing' does not exist."
+            },
+            "zero": {
+                "value": true
             }
         },
         "db": {

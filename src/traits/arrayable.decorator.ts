@@ -5,7 +5,9 @@
  */
 
 import type { AbstractActiveRecord } from '../active-record';
+import { UnknownPropertyError } from '../active-record.errors';
 import { composeMethods, isArrayValue } from '../internal/traits';
+import { MagicActiveRecord } from '../magic-active-record';
 import { ARRAYABLE, isArrayable } from './is-arrayable';
 import type { IArrayable, IFields } from './traits.interfaces';
 
@@ -29,6 +31,22 @@ function items(value: IArrayValue): Map<string, unknown> {
     }
 
     return new Map(pairs);
+}
+
+/**
+ * A member of a model by its name, `null` when it holds no value. A name a `MagicActiveRecord` does not know gives
+ * the error its properties give in the PHP.
+ *
+ * @throws UnknownPropertyError for a name a `MagicActiveRecord` does not know
+ */
+function member(model: AbstractActiveRecord, name: string): unknown {
+    const value = (model as unknown as Record<string, unknown>)[name];
+
+    if (value === undefined && model instanceof MagicActiveRecord && (name in model) === false) {
+        throw new UnknownPropertyError(`Getting unknown property or relation: ${model.constructor.name}::${name}`);
+    }
+
+    return value ?? null;
 }
 
 /**
@@ -155,13 +173,13 @@ const methods = {
      * what a field holds
      * @param expand the fields of `extraFields()` to add, written the same way
      * @param recursive whether what the fields hold is converted too
+     * @throws UnknownPropertyError when a field names a member a `MagicActiveRecord` does not know
      */
     toArray(this: AbstractActiveRecord & IArrayable, fields: string[] = [], expand: string[] = [], recursive = true): Record<string, unknown> {
-        const held = this as unknown as Record<string, unknown>;
         const data: Record<string, unknown> = {};
 
         for (const [field, definition] of Object.entries(selectedFields(this, fields, expand))) {
-            const value = typeof definition === 'string' ? held[definition] ?? null : definition(this, field);
+            const value = typeof definition === 'string' ? member(this, definition) : definition(this, field);
 
             data[field] = recursive === true ? narrowed(value, fields, expand, field) : value;
         }
@@ -183,7 +201,8 @@ const methods = {
  *     customer.toArray(['name', 'profile.city'], ['profile']); // with a relation that holds its model
  *
  * A class writes its own `fields()` and `extraFields()` to give other fields: a name, or a function for each.
- * A field named by a string is read as a member of the model: a relation is one on a `MagicActiveRecord` only.
+ * A field named by a string is read as a member of the model: a relation is one on a `MagicActiveRecord` only, and
+ * it has to hold its models already (`await relation(name)`).
  */
 export function Arrayable() {
     return (modelClass: abstract new (...values: never[]) => AbstractActiveRecord): void => {
