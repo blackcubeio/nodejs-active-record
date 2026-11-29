@@ -1,0 +1,677 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArTraitOrders}}",
+        "DROP TABLE IF EXISTS {{%nodeArTraitArchivedCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArTraitCustomers}}",
+        "CREATE TABLE {{%nodeArTraitCustomers}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NULL, [[email]] VARCHAR(255) NULL, [[status]] INT NULL, [[createdAt]] DATETIME NULL)",
+        "CREATE TABLE {{%nodeArTraitArchivedCustomers}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NULL, [[email]] VARCHAR(255) NULL, [[status]] INT NULL, [[createdAt]] DATETIME NULL)",
+        "CREATE TABLE {{%nodeArTraitOrders}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[customerId]] BIGINT NOT NULL, [[amount]] INT NOT NULL, [[label]] VARCHAR(255) NOT NULL)",
+        "INSERT INTO {{%nodeArTraitCustomers}} ([[id]], [[name]], [[email]], [[status]], [[createdAt]]) VALUES (1, 'Ada', 'ada@example.com', 1, '2024-01-02 03:04:05'), (2, 'Bob', NULL, 2, NULL)",
+        "INSERT INTO {{%nodeArTraitArchivedCustomers}} ([[id]], [[name]], [[email]], [[status]], [[createdAt]]) VALUES (1, 'Old Ada', 'old@example.com', 0, NULL)",
+        "INSERT INTO {{%nodeArTraitOrders}} ([[id]], [[customerId]], [[amount]], [[label]]) VALUES (1, 1, 10, 'first'), (2, 1, 20, 'second'), (3, 2, 5, 'third')"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArTraitOrders}}",
+        "DROP TABLE IF EXISTS {{%nodeArTraitArchivedCustomers}}",
+        "DROP TABLE IF EXISTS {{%nodeArTraitCustomers}}"
+    ],
+    "steps": {
+        "offsetExists": {
+            "column": {
+                "value": true
+            },
+            "nullColumn": {
+                "value": false
+            },
+            "classProperty": {
+                "value": true
+            },
+            "nullClassProperty": {
+                "value": false
+            },
+            "unreadRelation": {
+                "value": false
+            },
+            "readRelation": {
+                "value": true
+            },
+            "nullRelation": {
+                "value": false
+            },
+            "unknown": {
+                "value": false
+            },
+            "magic": {
+                "value": [
+                    true,
+                    false,
+                    false,
+                    false
+                ]
+            }
+        },
+        "offsetGet": {
+            "column": {
+                "value": "Ada"
+            },
+            "nullColumn": {
+                "value": null
+            },
+            "date": {
+                "value": {
+                    "@date": 1704164645
+                }
+            },
+            "classProperty": {
+                "value": "memo"
+            },
+            "nullClassProperty": {
+                "value": null
+            },
+            "unreadRelation": {
+                "value": [
+                    {
+                        "@model": "Order",
+                        "values": {
+                            "id": 1,
+                            "customerId": 1,
+                            "amount": 10,
+                            "label": "first"
+                        }
+                    },
+                    {
+                        "@model": "Order",
+                        "values": {
+                            "id": 2,
+                            "customerId": 1,
+                            "amount": 20,
+                            "label": "second"
+                        }
+                    }
+                ]
+            },
+            "oneRelation": {
+                "value": {
+                    "@model": "ArchivedCustomer",
+                    "values": {
+                        "id": 1,
+                        "name": "Old Ada",
+                        "email": "old@example.com",
+                        "status": 0,
+                        "createdAt": null
+                    }
+                }
+            },
+            "missingOneRelation": {
+                "value": null
+            },
+            "unknown": {
+                "failure": "InvalidArgumentException",
+                "message": "Customer has no relation named \"nothing\"."
+            },
+            "magicColumn": {
+                "value": "Ada"
+            },
+            "magicRelation": {
+                "value": [
+                    {
+                        "@model": "Order",
+                        "values": {
+                            "id": 3,
+                            "customerId": 2,
+                            "amount": 5,
+                            "label": "third"
+                        }
+                    }
+                ]
+            },
+            "magicGetter": {
+                "failure": "InvalidArgumentException",
+                "message": "MagicCustomer has no relation named \"displayName\"."
+            }
+        },
+        "offsetSet": {
+            "column": {
+                "value": [
+                    "Zed",
+                    "Zed",
+                    {
+                        "name": "Zed"
+                    }
+                ]
+            },
+            "classProperty": {
+                "value": [
+                    "changed",
+                    []
+                ]
+            },
+            "relationModel": {
+                "value": [
+                    true,
+                    {
+                        "@model": "ArchivedCustomer",
+                        "values": {
+                            "id": null,
+                            "name": null,
+                            "email": null,
+                            "status": 1,
+                            "createdAt": null
+                        }
+                    }
+                ]
+            },
+            "relationList": {
+                "value": [
+                    true,
+                    []
+                ]
+            },
+            "relationNull": {
+                "value": [
+                    true,
+                    null
+                ]
+            },
+            "unknownNull": {
+                "value": [
+                    true,
+                    [
+                        "nothing"
+                    ]
+                ]
+            },
+            "unknownNumber": {
+                "failure": "InvalidArgumentException",
+                "message": "Setting unknown property: Customer::nothing"
+            },
+            "unknownText": {
+                "failure": "InvalidArgumentException",
+                "message": "Setting unknown property: Customer::nothing"
+            },
+            "magicColumn": {
+                "value": [
+                    "Zed",
+                    "Zed"
+                ]
+            },
+            "magicUnknown": {
+                "failure": "InvalidArgumentException",
+                "message": "Setting unknown property: MagicCustomer::nothing"
+            },
+            "relationRow": {
+                "value": [
+                    true,
+                    {
+                        "id": 9,
+                        "name": "Row"
+                    }
+                ]
+            }
+        },
+        "offsetUnset": {
+            "column": {
+                "value": [
+                    false,
+                    null,
+                    [
+                        "id",
+                        "email",
+                        "status",
+                        "createdAt"
+                    ]
+                ]
+            },
+            "columnSetAgain": {
+                "value": [
+                    "Back",
+                    [
+                        "id",
+                        "name",
+                        "email",
+                        "status",
+                        "createdAt"
+                    ]
+                ]
+            },
+            "classProperty": {
+                "value": [
+                    false,
+                    null
+                ]
+            },
+            "relation": {
+                "value": false
+            },
+            "unknown": {
+                "value": [
+                    "id",
+                    "name",
+                    "email",
+                    "status",
+                    "createdAt"
+                ]
+            },
+            "magicColumn": {
+                "value": [
+                    false,
+                    null,
+                    [
+                        "id",
+                        "email",
+                        "status",
+                        "createdAt"
+                    ]
+                ]
+            }
+        },
+        "getIterator": {
+            "read": {
+                "value": {
+                    "id": 1,
+                    "name": "Ada",
+                    "email": "ada@example.com",
+                    "status": 1,
+                    "createdAt": {
+                        "@date": 1704164645
+                    }
+                }
+            },
+            "foreach": {
+                "value": [
+                    "id",
+                    "name",
+                    "email",
+                    "status",
+                    "createdAt"
+                ]
+            },
+            "new": {
+                "value": {
+                    "id": null,
+                    "name": null,
+                    "email": null,
+                    "status": 1,
+                    "createdAt": null
+                }
+            },
+            "magic": {
+                "value": {
+                    "id": 2,
+                    "name": "Bob",
+                    "email": null,
+                    "status": 2,
+                    "createdAt": null
+                }
+            }
+        },
+        "fields": {
+            "read": {
+                "value": {
+                    "id": "id",
+                    "name": "name",
+                    "email": "email",
+                    "status": "status",
+                    "createdAt": "createdAt"
+                }
+            },
+            "magic": {
+                "value": {
+                    "id": "id",
+                    "name": "name",
+                    "email": "email",
+                    "status": "status",
+                    "createdAt": "createdAt"
+                }
+            }
+        },
+        "extraFields": {
+            "none": {
+                "value": []
+            },
+            "read": {
+                "value": {
+                    "orders": "orders",
+                    "archive": "archive"
+                }
+            }
+        },
+        "toArray": {
+            "all": {
+                "value": {
+                    "id": 2,
+                    "name": "Bob",
+                    "email": null,
+                    "status": 2,
+                    "createdAt": null
+                }
+            },
+            "date": {
+                "value": {
+                    "id": 1,
+                    "name": "Ada",
+                    "email": "ada@example.com",
+                    "status": 1,
+                    "createdAt": []
+                }
+            },
+            "flat": {
+                "value": {
+                    "id": 1,
+                    "name": "Ada",
+                    "email": "ada@example.com",
+                    "status": 1,
+                    "createdAt": {
+                        "@date": 1704164645
+                    }
+                }
+            },
+            "fields": {
+                "value": {
+                    "name": "Ada",
+                    "email": "ada@example.com"
+                }
+            },
+            "star": {
+                "value": {
+                    "id": 2,
+                    "name": "Bob",
+                    "email": null,
+                    "status": 2,
+                    "createdAt": null
+                }
+            },
+            "unknownField": {
+                "value": []
+            },
+            "expandUnread": {
+                "value": {
+                    "name": "Bob"
+                }
+            },
+            "expandRead": {
+                "value": {
+                    "name": "Bob",
+                    "orders": null
+                }
+            },
+            "custom": {
+                "value": {
+                    "id": 1,
+                    "label": "Ada",
+                    "upper": "ADA:upper"
+                }
+            },
+            "customFields": {
+                "value": {
+                    "label": "Ada",
+                    "upper": "ADA:upper"
+                }
+            },
+            "customExpand": {
+                "value": {
+                    "id": 1,
+                    "tag": "tag#1",
+                    "status": 1
+                }
+            },
+            "magic": {
+                "value": {
+                    "id": 2,
+                    "name": "Bob",
+                    "email": null,
+                    "status": 2,
+                    "createdAt": null
+                }
+            },
+            "magicExpandMany": {
+                "value": {
+                    "name": "Ada",
+                    "orders": [
+                        {
+                            "id": 1,
+                            "customerId": 1,
+                            "amount": 10,
+                            "label": "first"
+                        },
+                        {
+                            "id": 2,
+                            "customerId": 1,
+                            "amount": 20,
+                            "label": "second"
+                        }
+                    ]
+                }
+            },
+            "magicExpandOne": {
+                "value": {
+                    "name": "Ada",
+                    "firstOrder": {
+                        "id": 1,
+                        "customerId": 1,
+                        "amount": 10,
+                        "label": "first"
+                    }
+                }
+            },
+            "magicNestedOne": {
+                "value": {
+                    "name": "Ada",
+                    "firstOrder": {
+                        "label": "first"
+                    }
+                }
+            },
+            "magicNestedMany": {
+                "value": {
+                    "name": "Ada",
+                    "orders": []
+                }
+            },
+            "magicNestedExpand": {
+                "value": {
+                    "name": "Ada",
+                    "firstOrder": {
+                        "id": 1,
+                        "customerId": 1,
+                        "amount": 10,
+                        "label": "first"
+                    }
+                }
+            },
+            "magicPlainRelated": {
+                "value": {
+                    "name": "Ada",
+                    "archive": {
+                        "id": 1,
+                        "name": "Old Ada",
+                        "email": "old@example.com",
+                        "status": 0,
+                        "createdAt": null,
+                        "origin": "new"
+                    }
+                }
+            },
+            "magicFlat": {
+                "value": {
+                    "name": "Ada",
+                    "firstOrder": {
+                        "@model": "Order",
+                        "values": {
+                            "id": 1,
+                            "customerId": 1,
+                            "amount": 10,
+                            "label": "first"
+                        }
+                    }
+                }
+            },
+            "magicExpandIndexed": {
+                "value": {
+                    "name": "Ada",
+                    "ordersByLabel": {
+                        "first": {
+                            "id": 1,
+                            "customerId": 1,
+                            "amount": 10,
+                            "label": "first"
+                        },
+                        "second": {
+                            "id": 2,
+                            "customerId": 1,
+                            "amount": 20,
+                            "label": "second"
+                        }
+                    }
+                }
+            },
+            "magicNestedIndexed": {
+                "value": {
+                    "name": "Ada",
+                    "ordersByLabel": {
+                        "second": {
+                            "amount": 20
+                        }
+                    }
+                }
+            }
+        },
+        "withConnectionName": {
+            "named": {
+                "value": [
+                    true,
+                    true,
+                    true,
+                    "Ada",
+                    "Customer"
+                ]
+            },
+            "empty": {
+                "value": true
+            },
+            "missing": {
+                "failure": "InvalidArgumentException",
+                "message": "Connection with name 'missing' does not exist."
+            }
+        },
+        "db": {
+            "default": {
+                "value": true
+            },
+            "query": {
+                "value": [
+                    true,
+                    "Bob"
+                ]
+            },
+            "classQuery": {
+                "value": true
+            }
+        },
+        "withTableName": {
+            "named": {
+                "value": [
+                    "{{%nodeArTraitArchivedCustomers}}",
+                    "{{%nodeArTraitCustomers}}",
+                    true,
+                    "Ada",
+                    "Customer"
+                ]
+            },
+            "afterFirstRead": {
+                "value": [
+                    "{{%nodeArTraitCustomers}}",
+                    "{{%other}}",
+                    "{{%nodeArTraitCustomers}}"
+                ]
+            }
+        },
+        "tableName": {
+            "default": {
+                "value": "{{%nodeArTraitCustomers}}"
+            },
+            "query": {
+                "value": [
+                    "SELECT * FROM `nodeArTraitArchivedCustomers` WHERE `id` = 1",
+                    "Old Ada",
+                    "{{%nodeArTraitArchivedCustomers}}"
+                ]
+            },
+            "save": {
+                "value": [
+                    2,
+                    2,
+                    2
+                ]
+            }
+        },
+        "withFactory": {
+            "clone": {
+                "value": [
+                    true,
+                    "Ada",
+                    "Customer",
+                    [
+                        "new",
+                        "new"
+                    ],
+                    [
+                        "factory",
+                        "factory"
+                    ]
+                ]
+            }
+        },
+        "createQuery": {
+            "withoutFactory": {
+                "value": [
+                    "Order",
+                    "new"
+                ]
+            },
+            "class": {
+                "value": [
+                    "Order",
+                    "factory"
+                ]
+            },
+            "self": {
+                "value": [
+                    "Customer",
+                    "new",
+                    "Ada"
+                ]
+            },
+            "instance": {
+                "value": [
+                    "Order",
+                    "new"
+                ]
+            },
+            "passedOn": {
+                "value": [
+                    "factory",
+                    "new"
+                ]
+            },
+            "relation": {
+                "value": [
+                    "factory",
+                    "factory"
+                ]
+            },
+            "plainRelated": {
+                "value": "factory"
+            },
+            "read": {
+                "value": [
+                    "new",
+                    "Bob",
+                    [
+                        "factory"
+                    ]
+                ]
+            }
+        }
+    }
+}

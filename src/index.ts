@@ -150,3 +150,21 @@ export {
     type IScopeConstructor,
     type IScopeParameters,
 } from './scope.interfaces';
+export { ArrayAccess } from './traits/array-access.decorator';
+export { ArrayIterator } from './traits/array-iterator.decorator';
+export { Arrayable } from './traits/arrayable.decorator';
+export { CustomConnection } from './traits/custom-connection.decorator';
+export { CustomTableName } from './traits/custom-table-name.decorator';
+export { Factory } from './traits/factory.decorator';
+export { ARRAYABLE, isArrayable } from './traits/is-arrayable';
+export {
+    type IArrayAccess,
+    type IArrayIterator,
+    type IArrayable,
+    type ICustomConnection,
+    type ICustomTableName,
+    type IFactory,
+    type IFieldDefinition,
+    type IFields,
+    type IModelFactory,
+} from './traits/traits.interfaces';
