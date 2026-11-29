@@ -8,6 +8,9 @@ import { SortDirection } from '@blackcube/query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';
 import { ElasticSchemaCache } from '../src/elastic/elastic-schema-cache';
+import { ElasticRulesManager } from '../src/elastic/validator/elastic-rules-manager';
+import { RuleType } from '../src/elastic/validator/rule.enums';
+import type { IRule } from '../src/elastic/validator/rule.interfaces';
 import { dbDescribe, testConnection, type TestConnection } from './support/database-helper';
 import { methods, Product, properties } from './support/elastic/elastic-models';
 import { integrationTable, schemasTable } from './support/elastic/elastic-tables';
@@ -17,9 +20,21 @@ const SCHEMAS = '{{%nodeArElasticProductSchemas}}';
 const PRODUCTS = '{{%nodeArElasticProducts}}';
 
 /**
+ * The rules of the schema of the products, as the PHP gives them (`php-elastic-rules.json`, `product`).
+ */
+const RULES: IRule[] = [
+    { property: 'sku', rule: RuleType.REQUIRED },
+    { property: 'sku', rule: RuleType.STRING, skipOnEmpty: false },
+    { property: 'sku', rule: RuleType.LENGTH, min: 3, max: 20, skipOnEmpty: false },
+    { property: 'price', rule: RuleType.NUMBER, min: 0, max: null, skipOnEmpty: true },
+    { property: 'inStock', rule: RuleType.BOOLEAN, skipOnEmpty: true },
+];
+
+/**
  * `ElasticIntegration/ProductElasticCest` of blackcube/active-record, case for case, on a real database: a model
- * whose JSON column is named `data` and whose schema column is named `sid`. Its four cases of validation come with
- * the validation of the elastic properties. The tables are created again and the schemas dropped before each case.
+ * whose JSON column is named `data` and whose schema column is named `sid`. A case that validates the values of a
+ * model in the PHP holds here what the validation is given: the rules of the model and its values. The tables are
+ * created again and the schemas dropped before each case.
  */
 dbDescribe('ProductElasticCest', () => {
     let connection: TestConnection;
@@ -185,6 +200,54 @@ dbDescribe('ProductElasticCest', () => {
         methods(created).setSid(schemaId);
 
         expect(properties(created).sid).toBe(schemaId);
+    });
+
+    it('testValidationPassesWithValidData', async () => {
+        await ensureTestData();
+        const created = product('Valid Product', { sku: 'VAL-001', price: 49.99, inStock: true });
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ sku: 'VAL-001', price: 49.99, inStock: true });
+    });
+
+    it('testValidationFailsWithSkuTooShort', async () => {
+        await ensureTestData();
+        const created = product('Invalid SKU Product', { sku: 'AB' });
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ sku: 'AB', price: null, inStock: null });
+    });
+
+    it('testValidationFailsWithNegativePrice', async () => {
+        await ensureTestData();
+        const created = product('Negative Price Product', { sku: 'NEG-001', price: -10.00 });
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ sku: 'NEG-001', price: -10, inStock: null });
+    });
+
+    it('testValidationFailsWithMissingRequiredSku', async () => {
+        await ensureTestData();
+        const created = product('No SKU Product');
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ sku: null, price: null, inStock: null });
     });
 
     it('testQueryWhereOnVirtualColumn', async () => {

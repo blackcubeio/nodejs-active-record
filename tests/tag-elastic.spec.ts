@@ -8,6 +8,9 @@ import { SortDirection } from '@blackcube/query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';
 import { ElasticSchemaCache } from '../src/elastic/elastic-schema-cache';
+import { ElasticRulesManager } from '../src/elastic/validator/elastic-rules-manager';
+import { RuleType } from '../src/elastic/validator/rule.enums';
+import type { IRule } from '../src/elastic/validator/rule.interfaces';
 import { dbDescribe, testConnection, type TestConnection } from './support/database-helper';
 import { properties, Tag } from './support/elastic/elastic-models';
 import { integrationTable, schemasTable } from './support/elastic/elastic-tables';
@@ -17,9 +20,20 @@ const SCHEMAS = '{{%nodeArElasticTagSchemas}}';
 const TAGS = '{{%nodeArElasticTags}}';
 
 /**
+ * The rules of the schema of the tags, as the PHP gives them (`php-elastic-rules.json`, `tag`).
+ */
+const RULES: IRule[] = [
+    { property: 'color', rule: RuleType.REQUIRED },
+    { property: 'color', rule: RuleType.STRING, skipOnEmpty: false },
+    { property: 'color', rule: RuleType.REGEX, pattern: '^#[0-9a-fA-F]{6}$', skipOnEmpty: false },
+    { property: 'description', rule: RuleType.STRING, skipOnEmpty: true },
+];
+
+/**
  * `ElasticIntegration/TagElasticCest` of blackcube/active-record, case for case, on a real database: a model with
- * the default names of its two columns. Its six cases of validation come with the validation of the elastic
- * properties. The tables are created again and the schemas dropped before each case.
+ * the default names of its two columns. A case that validates the values of a model in the PHP holds here what the
+ * validation is given: the rules of the model and its values. The tables are created again and the schemas dropped
+ * before each case.
  */
 dbDescribe('TagElasticCest', () => {
     let connection: TestConnection;
@@ -135,6 +149,47 @@ dbDescribe('TagElasticCest', () => {
         expect(properties(loaded).description).toBeNull();
     });
 
+    it('testValidationPassesWithValidColor', async () => {
+        await ensureTestData();
+        const created = await tag('Valid Tag', '#abc123');
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ color: '#abc123', description: null });
+    });
+
+    it('testValidationFailsWithInvalidColorFormat', async () => {
+        await ensureTestData();
+        const created = await tag('Invalid Color Tag', 'not-a-color');
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ color: 'not-a-color', description: null });
+    });
+
+    it('testValidationFailsWithMissingRequiredColor', async () => {
+        await ensureTestData();
+        const created = new Tag();
+
+        created.setName('No Color Tag');
+        properties(created).elasticSchemaId = schemaId;
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ color: null, description: null });
+    });
+
+    it('testValidationFailsWithEmptyColor', async () => {
+        await ensureTestData();
+        const created = await tag('Empty Color Tag', '');
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ color: '', description: null });
+    });
+
     it('testUpdateElasticProperty', async () => {
         await ensureTestData();
         const created = await tag('Updatable Tag', '#111111');
@@ -148,6 +203,20 @@ dbDescribe('TagElasticCest', () => {
 
         expect(properties(reloaded).color).toBe('#222222');
         expect(properties(reloaded).description).toBe('Updated description');
+    });
+
+    it('testUpdateElasticPropertyToInvalidValueFailsValidation', async () => {
+        await ensureTestData();
+        const created = await tag('Will Be Invalid', '#ffffff');
+        const loaded = await one(created.getId());
+
+        properties(loaded).color = 'invalid';
+        await loaded.update();
+
+        const reloaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(reloaded)).toEqual(RULES);
+        expect(reloaded.getElasticValues()).toEqual({ color: 'invalid', description: null });
     });
 
     it('testQueryAllTags', async () => {
@@ -266,5 +335,23 @@ dbDescribe('TagElasticCest', () => {
 
         expect(tags).toHaveLength(2);
         expect(colors(tags)).toEqual(expect.arrayContaining(['#bb0000', '#cc0000']));
+    });
+
+    it('testColorPatternValidation', async () => {
+        await ensureTestData();
+        const manager = new ElasticRulesManager();
+        const created = new Tag();
+        const validColors = ['#000000', '#ffffff', '#AABBCC', '#123abc', '#AbCdEf'];
+        const invalidColors = ['#fff', '#gggggg', 'ffffff', '#1234567', 'red', '#12345'];
+
+        created.setName('Pattern Test');
+        properties(created).elasticSchemaId = schemaId;
+
+        for (const color of [...validColors, ...invalidColors]) {
+            properties(created).color = color;
+
+            expect(manager.getRules(created)).toEqual(RULES);
+            expect(created.getElasticValues()).toEqual({ color, description: null });
+        }
     });
 });

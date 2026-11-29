@@ -55,6 +55,23 @@ export {
     type IElastic,
     type IElasticQuery,
 } from './elastic/elastic.interfaces';
+export { ElasticRulesManager } from './elastic/validator/elastic-rules-manager';
+export { JsonSchemaRuleMapper } from './elastic/validator/json-schema-rule-mapper';
+export { RuleType } from './elastic/validator/rule.enums';
+export {
+    type IBooleanRule,
+    type IEmailRule,
+    type IInRule,
+    type IIntegerRule,
+    type IIpRule,
+    type ILengthRule,
+    type INumberRule,
+    type IRegexRule,
+    type IRequiredRule,
+    type IRule,
+    type IStringRule,
+    type IUrlRule,
+} from './elastic/validator/rule.interfaces';
 export { AbstractEvent } from './events/abstract-event';
 export { AfterCreateQuery } from './events/after-create-query';
 export { AfterDelete } from './events/after-delete';

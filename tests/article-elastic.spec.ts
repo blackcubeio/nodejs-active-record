@@ -8,6 +8,9 @@ import { SortDirection } from '@blackcube/query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';
 import { ElasticSchemaCache } from '../src/elastic/elastic-schema-cache';
+import { ElasticRulesManager } from '../src/elastic/validator/elastic-rules-manager';
+import { RuleType } from '../src/elastic/validator/rule.enums';
+import type { IRule } from '../src/elastic/validator/rule.interfaces';
 import { dbDescribe, testConnection, type TestConnection } from './support/database-helper';
 import { Article, properties } from './support/elastic/elastic-models';
 import { integrationTable, schemasTable } from './support/elastic/elastic-tables';
@@ -17,9 +20,20 @@ const SCHEMAS = '{{%nodeArElasticArticleSchemas}}';
 const ARTICLES = '{{%nodeArElasticArticles}}';
 
 /**
+ * The rules of the schema of the articles, as the PHP gives them (`php-elastic-rules.json`, `article`).
+ */
+const RULES: IRule[] = [
+    { property: 'author', rule: RuleType.REQUIRED },
+    { property: 'author', rule: RuleType.STRING, skipOnEmpty: false },
+    { property: 'author', rule: RuleType.LENGTH, min: 2, max: null, skipOnEmpty: false },
+    { property: 'rating', rule: RuleType.INTEGER, min: 1, max: 5, skipOnEmpty: true },
+];
+
+/**
  * `ElasticIntegration/ArticleElasticCest` of blackcube/active-record, case for case, on a real database: a model
- * whose JSON column is named `_data`. Its three cases of validation come with the validation of the elastic
- * properties. The tables are created again and the schemas dropped before each case.
+ * whose JSON column is named `_data`. A case that validates the values of a model in the PHP holds here what the
+ * validation is given: the rules of the model and its values. The tables are created again and the schemas dropped
+ * before each case.
  */
 dbDescribe('ArticleElasticCest', () => {
     let connection: TestConnection;
@@ -126,6 +140,42 @@ dbDescribe('ArticleElasticCest', () => {
 
         expect(properties(reloaded).author).toBe('Updated Author');
         expect(properties(reloaded).rating).toBe(5);
+    });
+
+    it('testValidationPassesWithValidData', async () => {
+        await ensureTestData();
+        const created = article('Valid Article', 'Valid Author', 5);
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ author: 'Valid Author', rating: 5 });
+    });
+
+    it('testValidationFailsWithInvalidRating', async () => {
+        await ensureTestData();
+        const created = article('Invalid Rating Article', 'Author', 10);
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ author: 'Author', rating: 10 });
+    });
+
+    it('testValidationFailsWithMissingRequiredAuthor', async () => {
+        await ensureTestData();
+        const created = article('No Author Article');
+
+        await created.insert();
+
+        const loaded = await one(created.getId());
+
+        expect(new ElasticRulesManager().getRules(loaded)).toEqual(RULES);
+        expect(loaded.getElasticValues()).toEqual({ author: null, rating: null });
     });
 
     it('testQueryWhereOnVirtualColumn', async () => {
