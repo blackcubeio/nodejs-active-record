@@ -335,7 +335,8 @@ export class MagicActiveRecord extends ActiveRecord {
         if (getter !== null) {
             value = getter.call(this);
         } else if (this.isColumn(name) === true) {
-            value = this.get(name);
+            // The model holds no value under the name of this column: reading it again would come back here.
+            value = null;
         } else if (this.isRelationPopulated(name) === true) {
             value = this.relatedRecords()[name];
         } else if (this.hasRelationQuery(name) === true) {

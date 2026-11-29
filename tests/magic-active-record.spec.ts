@@ -154,6 +154,25 @@ dbDescribe('MagicActiveRecord', () => {
         expect((await Customer.query().findByPk(customer.id as number) as unknown as IDynamic).email).toBe('b@example.com');
     });
 
+    it('gives null for a column the model holds no value for, as the PHP does', async () => {
+        const customer = new Customer();
+        const dynamic = customer as unknown as IDynamic;
+
+        await customer.readTableSchema();
+
+        expect(dynamic.name).toBeNull();
+        expect(customer.get('name')).toBeNull();
+        expect('name' in customer).toBe(false);
+
+        dynamic.name = 'Qiang';
+        await customer.save(['name']);
+
+        expect(dynamic.email).toBeNull();
+        expect(customer.get('email')).toBeNull();
+        expect('email' in customer).toBe(false);
+        expect(customer.get('id')).not.toBeNull();
+    });
+
     it('forgets a loaded relation by its name, and keeps what reads the names on a copy', async () => {
         const customer = await Customer.query().findByPk(1) as Customer;
         const dynamic = customer as unknown as IDynamic;
