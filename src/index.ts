@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { AbstractScopableQuery } from './abstract-scopable-query';
 export {
     ActiveQuery,
     type IModelSource,
@@ -37,6 +38,7 @@ export {
     type IVia,
     type IWith,
 } from './active-record.interfaces';
+export { BatchedDataReader } from './batched-data-reader';
 export { ConnectionProvider } from './connection-provider';
 export {
     type IElastic,
@@ -96,6 +98,7 @@ export {
     type IOptimisticLock,
 } from './optimistic-lock';
 export { PopulateProperty } from './populate-property.decorator';
+export { ScopeParameters } from './scope-parameters';
 export {
     type IFormulaeExpression,
     type IScopableQuery,
