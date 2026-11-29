@@ -30,6 +30,23 @@ export function modelsTable(table: string, column = 'title'): string[] {
 }
 
 /**
+ * The statements that drop and create a table of the integration test models — articles, products, tags — as the
+ * migrations of the Cests create them: a name column, a schema column that follows the table of the schemas, a JSON
+ * column in a `TEXT`.
+ *
+ * @param columns the names of the name column, of the schema column and of the JSON column
+ */
+export function integrationTable(table: string, schemas: string, columns: [name: string, schema: string, json: string]): string[] {
+    const [name, schema, json] = columns;
+    const constraint = `fk-${table.replace(/[{}%]/g, '')}-${schema}`;
+
+    return [
+        `DROP TABLE IF EXISTS ${table}`,
+        `CREATE TABLE ${table} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[${name}]] VARCHAR(255) NOT NULL, [[${schema}]] BIGINT, [[${json}]] TEXT, CONSTRAINT [[${constraint}]] FOREIGN KEY ([[${schema}]]) REFERENCES ${schemas}([[id]]) ON DELETE SET NULL ON UPDATE CASCADE)`,
+    ];
+}
+
+/**
  * The statements that drop and create the table of the test models that combine the elastic properties with other
  * properties of their own: its JSON column is a `JSON`, and its schema a foreign key.
  */

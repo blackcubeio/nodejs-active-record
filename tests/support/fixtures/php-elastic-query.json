@@ -1,0 +1,206 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryModels}}",
+        "CREATE TABLE {{%nodeArElasticQueryModels}} ([[id]] INT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[elasticSchemaId]] BIGINT, [[_extras]] TEXT)",
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryArticles}}",
+        "CREATE TABLE {{%nodeArElasticQueryArticles}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[elasticSchemaId]] BIGINT, [[_data]] TEXT)",
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryProducts}}",
+        "CREATE TABLE {{%nodeArElasticQueryProducts}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[sid]] BIGINT, [[data]] TEXT)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryArticles}}",
+        "DROP TABLE IF EXISTS {{%nodeArElasticQueryProducts}}"
+    ],
+    "steps": {
+        "where": {
+            "real": "SELECT * FROM `nodeArElasticQueryModels` WHERE `nodeArElasticQueryModels`.`title` = 'Product A'",
+            "virtual": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books'",
+            "mixed": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (`nodeArElasticQueryModels`.`title` = 'Product A')",
+            "severalVirtual": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = TRUE)",
+            "andWhere": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = TRUE)",
+            "orWhere": "SELECT * FROM `nodeArElasticQueryModels` WHERE (`nodeArElasticQueryModels`.`title` = 'Product A') OR (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books')",
+            "setWhere": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = FALSE)",
+            "like": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description') LIKE '%First%'",
+            "notLike": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description') NOT LIKE '%First%'",
+            "orLike": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description') OR LIKE '[\\\"First\\\",\\\"Second\\\"]'",
+            "between": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.price') BETWEEN 10 AND 30",
+            "notBetween": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.price') NOT BETWEEN 10 AND 30",
+            "in": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') IN ('books', 'electronics')",
+            "notIn": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category')<>'books'",
+            "greater": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.price') > 20",
+            "lowerOrEqual": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.price') <= 20",
+            "different": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') <> 'books'",
+            "equalOperator": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books'",
+            "upperCaseOperator": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description') LIKE '%First%'",
+            "operatorOnReal": "SELECT * FROM `nodeArElasticQueryModels` WHERE `nodeArElasticQueryModels`.`title` LIKE '%Product%'",
+            "and": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = TRUE)",
+            "or": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books') OR (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = FALSE)",
+            "not": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') <> 'books'",
+            "nested": "SELECT * FROM `nodeArElasticQueryModels` WHERE ((JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books') OR (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.price') > 5)) AND (`nodeArElasticQueryModels`.`title` = 'Product A') AND (id > 0)",
+            "hashWithList": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') IN ('books', 'electronics')",
+            "hashWithNull": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') IS NULL",
+            "tableDotVirtual": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'books'",
+            "tableDotReal": "SELECT * FROM `nodeArElasticQueryModels` WHERE `nodeArElasticQueryModels`.`title` = 'Product A'",
+            "otherTable": "SELECT * FROM `nodeArElasticQueryModels` WHERE `otherTable`.`category` = 'books'",
+            "expression": "SELECT * FROM `nodeArElasticQueryModels` WHERE title = 'Product A'",
+            "string": "SELECT * FROM `nodeArElasticQueryModels` WHERE title = 'Product A'",
+            "null": "SELECT * FROM `nodeArElasticQueryModels`",
+            "aliased": "SELECT * FROM `nodeArElasticQueryModels` `t` WHERE (JSON_VALUE(t.`_extras`, '$.category') = 'books') AND (t.`title` = 'Product A')",
+            "aliasedOperator": "SELECT * FROM `nodeArElasticQueryModels` `t` WHERE JSON_VALUE(t.`_extras`, '$.price') > 20",
+            "scope": "SELECT * FROM `nodeArElasticQueryModels` WHERE JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = TRUE",
+            "article": "SELECT * FROM `nodeArElasticQueryArticles` WHERE JSON_VALUE(`nodeArElasticQueryArticles`.`_data`, '$.author') = 'Alice'",
+            "product": "SELECT * FROM `nodeArElasticQueryProducts` WHERE (JSON_VALUE(`nodeArElasticQueryProducts`.`data`, '$.sku') = 'SKU-AAA') AND (`nodeArElasticQueryProducts`.`sid` = 3)",
+            "boolean": "SELECT * FROM `nodeArElasticQueryProducts` WHERE JSON_VALUE(`nodeArElasticQueryProducts`.`data`, '$.inStock') = FALSE",
+            "findByPk": "SELECT * FROM `nodeArElasticQueryModels` WHERE `nodeArElasticQueryModels`.`id` = 5"
+        },
+        "orderBy": {
+            "virtualAsc": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category')",
+            "virtualDesc": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') DESC",
+            "mixed": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category'), `title` DESC",
+            "addOrderBy": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category'), JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description')",
+            "tableDot": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category')",
+            "string": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') DESC",
+            "expression": "SELECT * FROM `nodeArElasticQueryModels` ORDER BY LENGTH(`title`)",
+            "aliased": "SELECT * FROM `nodeArElasticQueryModels` `t` ORDER BY JSON_VALUE(t.`_extras`, '$.category'), `id` DESC",
+            "article": "SELECT * FROM `nodeArElasticQueryArticles` ORDER BY JSON_VALUE(`nodeArElasticQueryArticles`.`_data`, '$.rating') DESC",
+            "whereAndOrder": "SELECT * FROM `nodeArElasticQueryModels` WHERE (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.category') = 'electronics') AND (JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.active') = TRUE) ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description')"
+        },
+        "virtual": [
+            [
+                "category",
+                true
+            ],
+            [
+                "{{%nodeArElasticQueryModels}}.category",
+                true
+            ],
+            [
+                "nodeArElasticQueryModels.category",
+                false
+            ],
+            [
+                "otherTable.category",
+                false
+            ],
+            [
+                "{{%otherTable}}.category",
+                false
+            ],
+            [
+                "title",
+                false
+            ],
+            [
+                "{{%nodeArElasticQueryModels}}.title",
+                false
+            ],
+            [
+                "_extras",
+                false
+            ],
+            [
+                "elasticSchemaId",
+                false
+            ],
+            [
+                "id",
+                false
+            ],
+            [
+                " category ",
+                true
+            ],
+            [
+                "category DESC",
+                true
+            ],
+            [
+                "LOWER(category)",
+                false
+            ],
+            [
+                "[[category]]",
+                false
+            ],
+            [
+                "my-prop",
+                true
+            ],
+            [
+                "a.b.c",
+                true
+            ],
+            [
+                "",
+                false
+            ],
+            [
+                "été",
+                false
+            ],
+            [
+                "prop_1",
+                true
+            ],
+            [
+                "t.category",
+                false
+            ]
+        ],
+        "realAttributes": [
+            [
+                "id",
+                "title",
+                "elasticSchemaId",
+                "_extras"
+            ],
+            [
+                "id",
+                "title",
+                "elasticSchemaId",
+                "_data"
+            ],
+            [
+                "id",
+                "title",
+                "sid",
+                "data"
+            ]
+        ],
+        "formulae": {
+            "virtualOnly": [
+                "(CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.body'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.body'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)",
+                {
+                    ":search": "test"
+                }
+            ],
+            "mixed": [
+                "(CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.body'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.body'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE({{%nodeArElasticQueryModels}}.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE({{%nodeArElasticQueryModels}}.[[title]], '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)",
+                {
+                    ":search": "test"
+                }
+            ],
+            "realOnly": [
+                "(CHAR_LENGTH(LOWER(COALESCE({{%nodeArElasticQueryModels}}.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE({{%nodeArElasticQueryModels}}.[[title]], '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)",
+                {
+                    ":search": "test"
+                }
+            ],
+            "aliased": [
+                "(CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(t.[[_extras]], '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(t.[[_extras]], '$.description'), '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(t.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(t.[[title]], '')), LOWER(:search), ''))) / CHAR_LENGTH(:search)",
+                {}
+            ],
+            "none": [
+                "",
+                {}
+            ],
+            "capture": [
+                "JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.description')",
+                "JSON_VALUE({{%nodeArElasticQueryModels}}.[[_extras]], '$.body')",
+                "{{%nodeArElasticQueryModels}}.[[title]]"
+            ],
+            "sql": "SELECT `nodeArElasticQueryModels`.`title`, (CHAR_LENGTH(LOWER(COALESCE(JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description'), ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.description'), '')), LOWER('test'), ''))) / CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE(`nodeArElasticQueryModels`.`title`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`nodeArElasticQueryModels`.`title`, '')), LOWER(:search), ''))) / CHAR_LENGTH(:search) AS `relevance` FROM `nodeArElasticQueryModels` HAVING `relevance` > 0 ORDER BY JSON_VALUE(`nodeArElasticQueryModels`.`_extras`, '$.relevance') DESC"
+        }
+    }
+}
