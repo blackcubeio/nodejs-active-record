@@ -4,6 +4,7 @@
  * @link https://www.blackcube.io
  */
 
+export { AbstractElasticActiveRecord } from './abstract-elastic-active-record';
 export { AbstractScopableQuery } from './abstract-scopable-query';
 export {
     ActiveQuery,
@@ -39,8 +40,16 @@ export {
     type IWith,
 } from './active-record.interfaces';
 export { BatchedDataReader } from './batched-data-reader';
+export { type ICache } from './cache.interfaces';
 export { ConnectionProvider } from './connection-provider';
+export {
+    Elastic,
+    type IElasticLogger,
+    type IElasticMethod,
+    type IElasticModel,
+} from './elastic/elastic';
 export { ElasticSchema } from './elastic/elastic-schema';
+export { ElasticSchemaCache, type IElasticAttributeNames } from './elastic/elastic-schema-cache';
 export {
     type IElastic,
     type IElasticQuery,
@@ -93,6 +102,7 @@ export { TreeHelper } from './hazeltree/helpers/tree-helper';
 export { ACTIVE_RECORD, isActiveRecord } from './is-active-record';
 export { JoinWith } from './join-with';
 export { MagicActiveRecord } from './magic-active-record';
+export { MemoryCache } from './memory-cache';
 export {
     isOptimisticLock,
     OptimisticLockError,

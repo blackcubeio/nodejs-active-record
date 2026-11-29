@@ -5,7 +5,7 @@
  */
 
 import { access } from 'node:fs/promises';
-import { PHP_ASCII_SPACE } from '@blackcube/php-js-toolkit';
+import { PHP_ASCII_SPACE, phpStrtolower } from '@blackcube/php-js-toolkit';
 import { ActiveQuery, type IModelSource } from '../active-query';
 import type { AbstractActiveRecord } from '../active-record';
 import { DefaultDateTimeOnInsert } from '../events/handlers/default-date-time-on-insert';
@@ -141,6 +141,6 @@ export class ElasticSchema extends MagicActiveRecord {
      * A name in camel case, in snake case: an `_` before each capital of ASCII but the first, all in lower case.
      */
     protected toUnderscore(input: string): string {
-        return input.replace(/(?<!^)[A-Z]/g, '_$&').replace(/[A-Z]/g, (capital) => capital.toLowerCase());
+        return phpStrtolower(input.replace(/(?<!^)[A-Z]/g, '_$&'));
     }
 }

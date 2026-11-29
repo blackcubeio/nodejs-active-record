@@ -68,6 +68,11 @@ const PHP_ERRORS: Record<string, string> = {
  */
 const NOW_SPAN = 600_000;
 
+/**
+ * The time given to the replay of the measure, in milliseconds: 65 steps, each on tables set again.
+ */
+const REPLAY_TIMEOUT = 30_000;
+
 const EVENTS: IEventClass[] = [
     BeforeCreateQuery,
     AfterCreateQuery,
@@ -778,7 +783,7 @@ dbDescribe('events', () => {
         for (const [name, expected] of Object.entries(measured.steps)) {
             expect([name, JSON.stringify(steps[name])]).toEqual([name, JSON.stringify(expected)]);
         }
-    });
+    }, REPLAY_TIMEOUT);
 });
 
 /**

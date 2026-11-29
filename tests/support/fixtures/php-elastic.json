@@ -1,7 +1,7 @@
 {
     "setup": [
         "DROP TABLE IF EXISTS {{%nodeArElasticModels}}",
-        "CREATE TABLE {{%nodeArElasticModels}} ([[id]] INT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[elasticSchemaId]] BIGINT, [[_extras]] TEXT)"
+        "CREATE TABLE {{%nodeArElasticModels}} ([[id]] INT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL, [[elasticSchemaId]] BIGINT, [[_extras]] TEXT)"
     ],
     "teardown": [
         "DROP TABLE IF EXISTS {{%nodeArElasticModels}}"
@@ -198,6 +198,31 @@
                     "active": null
                 },
                 "loadedRaw": "{\"description\":\"Via set_extras\",\"price\":9.5}"
+            },
+            "othersWrittenBack": {
+                "serialized": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}",
+                "raw": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}",
+                "values": {
+                    "title": "b",
+                    "count": null,
+                    "ratio": 2.5,
+                    "flag": null,
+                    "tags": [
+                        "x",
+                        "y"
+                    ],
+                    "nested": {
+                        "empty": [],
+                        "2": "b",
+                        "1": "c",
+                        "big": 9007199254740993,
+                        "float": 1.0e+17,
+                        "zero": 0
+                    },
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}"
             },
             "nothingSet": {
                 "serialized": null,
