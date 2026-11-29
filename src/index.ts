@@ -107,7 +107,13 @@ export { EventHandlers } from './events/handlers/event-handlers.decorator';
 export { SetDateTimeOnUpdate, SetDateTimeOnUpdateHandler } from './events/handlers/set-date-time-on-update';
 export { SetValueOnUpdate, SetValueOnUpdateHandler } from './events/handlers/set-value-on-update';
 export { SoftDelete, SoftDeleteHandler } from './events/handlers/soft-delete';
-export { Hazeltree, type IHazeltreeMethod } from './hazeltree/hazeltree';
+export {
+    Hazeltree,
+    type IHazeltreeMethod,
+    type IHazeltreeRecord,
+    type IHazeltreeRecordQuery,
+    TREE,
+} from './hazeltree/hazeltree';
 export { HazeltreeQuery, type IHazeltreeNavigable } from './hazeltree/hazeltree-query';
 export { HazeltreeDirection, HazeltreeScope } from './hazeltree/hazeltree.enums';
 export {

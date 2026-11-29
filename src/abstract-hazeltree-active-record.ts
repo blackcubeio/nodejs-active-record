@@ -8,15 +8,11 @@ import { phpUcfirst } from '@blackcube/php-js-toolkit';
 import type { IRow } from '@blackcube/query';
 import type { ActiveQuery, IModelSource } from './active-query';
 import type { AbstractActiveRecord } from './active-record';
-import { Hazeltree } from './hazeltree/hazeltree';
-import type { IHazeltreeNode, IHazeltreeQuery } from './hazeltree/hazeltree.interfaces';
+import type { IProperties } from './active-record.interfaces';
+import { Hazeltree, TREE } from './hazeltree/hazeltree';
+import type { IHazeltree, IHazeltreeQuery } from './hazeltree/hazeltree.interfaces';
 import { HAZELTREE } from './hazeltree/is-hazeltree';
 import { MagicActiveRecord } from './magic-active-record';
-
-/**
- * Where a model keeps its place in the tree: a key no column of a table can have.
- */
-const TREE: unique symbol = Symbol('@blackcube/active-record.tree');
 
 /**
  * A model that is a node of a tree (`Blackcube\ActiveRecord\AbstractHazeltreeActiveRecord`, `HazeltreeTrait`). Its
@@ -31,6 +27,13 @@ const TREE: unique symbol = Symbol('@blackcube/active-record.tree');
  *         }
  *     }
  *
+ *     await home.save();                                // a new node without a path is the next root: '1'
+ *     await about.saveInto(home);                       // '1.1', the last child of the home page
+ *     await news.saveBefore(about);                     // '1.1', and about is '1.2'
+ *     await contact.saveAfter('1.2');                   // '1.3': a target is a node or a path
+ *     await about.saveInto(contact);                    // an existing node is moved with its subtree
+ *     await news.delete();                              // the node and its descendants; the next siblings move back
+ *
  *     page.getPath();                                   // '1.2', or page.path
  *     page.getLevel();                                  // 2
  *     page.isRoot();                                    // false
@@ -38,11 +41,14 @@ const TREE: unique symbol = Symbol('@blackcube/active-record.tree');
  *
  * The four properties are read-only from outside: writing one raises an error, unless `protectHazeltree(false)` was
  * called. The query of the model is to be a query of a tree, as `AbstractHazeltreeQuery`.
+ *
+ * Each write of the tree runs in a transaction. A node moved into itself or into its own subtree is saved, and not
+ * moved.
  */
-export abstract class AbstractHazeltreeActiveRecord extends MagicActiveRecord implements IHazeltreeNode {
+export abstract class AbstractHazeltreeActiveRecord extends MagicActiveRecord implements IHazeltree {
     readonly [HAZELTREE] = true;
 
-    private [TREE]: Hazeltree = new Hazeltree(this);
+    [TREE]: Hazeltree = new Hazeltree(this);
 
     canMove(targetPath: string): boolean {
         return this[TREE].canMove(targetPath);
@@ -64,12 +70,36 @@ export abstract class AbstractHazeltreeActiveRecord extends MagicActiveRecord im
         return this[TREE].getLevel();
     }
 
+    async getMaxLevelIfMoveAfter(target: IHazeltree): Promise<number> {
+        return await this[TREE].getMaxLevelIfMoveAfter(target);
+    }
+
+    async getMaxLevelIfMoveBefore(target: IHazeltree): Promise<number> {
+        return await this[TREE].getMaxLevelIfMoveBefore(target);
+    }
+
+    async getMaxLevelIfMoveInto(target: IHazeltree): Promise<number> {
+        return await this[TREE].getMaxLevelIfMoveInto(target);
+    }
+
     getPath(): string | null {
         return this[TREE].getPath();
     }
 
     getRight(): number | null {
         return this[TREE].getRight();
+    }
+
+    async getSubtreeDepth(): Promise<number> {
+        return await this[TREE].getSubtreeDepth();
+    }
+
+    /**
+     * Insert the model as a new row; a node without a path is the next root.
+     */
+    override async insert(properties: IProperties | null = null): Promise<void> {
+        await this[TREE].ensureRootPath();
+        await super.insert(properties);
     }
 
     isRoot(): boolean {
@@ -121,6 +151,45 @@ export abstract class AbstractHazeltreeActiveRecord extends MagicActiveRecord im
 
     rightColumn(): string {
         return 'right';
+    }
+
+    /**
+     * Insert the model when it is new, update it otherwise; a new node without a path is the next root.
+     */
+    override async save(properties: IProperties | null = null): Promise<void> {
+        await this[TREE].ensureRootPath();
+        await super.save(properties);
+    }
+
+    async saveAfter(target: IHazeltree | string, attributeNames: IProperties | null = null): Promise<boolean> {
+        return await this[TREE].saveAfter(target, attributeNames);
+    }
+
+    async saveBefore(target: IHazeltree | string, attributeNames: IProperties | null = null): Promise<boolean> {
+        return await this[TREE].saveBefore(target, attributeNames);
+    }
+
+    async saveInto(target: IHazeltree | string, attributeNames: IProperties | null = null): Promise<boolean> {
+        return await this[TREE].saveInto(target, attributeNames);
+    }
+
+    /**
+     * Insert the row of the model, or update it when it exists; a node without a path is the next root.
+     */
+    override async upsert(insertProperties: IProperties | null = null, updateProperties: IProperties | boolean = true): Promise<void> {
+        await this[TREE].ensureRootPath();
+        await super.upsert(insertProperties, updateProperties);
+    }
+
+    async wouldExceedMaxLevel(target: IHazeltree, mode: string, maxLevel: number): Promise<boolean> {
+        return await this[TREE].wouldExceedMaxLevel(target, mode, maxLevel);
+    }
+
+    /**
+     * Delete the node and its descendants; the next siblings move back by one.
+     */
+    protected override async deleteInternal(): Promise<number> {
+        return await this[TREE].deleteNode();
     }
 
     /**
