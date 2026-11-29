@@ -187,6 +187,24 @@ export interface MagicCustomer extends IArrayAccess, IArrayable, IArrayIterator 
 }
 
 /**
+ * Test model, without the properties read as members, with a field that names no member.
+ */
+export class UnknownFieldPlainCustomer extends Customer {
+    override fields(): IFields {
+        return { name: 'name', missing: 'nothing' };
+    }
+}
+
+/**
+ * Test model, with the properties read as members, with a field that names no member.
+ */
+export class UnknownFieldCustomer extends MagicCustomer {
+    override fields(): IFields {
+        return { name: 'name', missing: 'nothing' };
+    }
+}
+
+/**
  * Test model with a relation whose models are held by key.
  */
 export class IndexedCustomer extends MagicCustomer {

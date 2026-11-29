@@ -18,6 +18,8 @@ import {
     LabelledCustomer,
     MagicCustomer,
     Order,
+    UnknownFieldCustomer,
+    UnknownFieldPlainCustomer,
 } from './support/traits/trait-models';
 
 const REPLAY_TIMEOUT = 120_000;
@@ -481,6 +483,8 @@ dbDescribe('Traits', () => {
 
                 return model.toArray(['name', 'ordersByLabel.second.amount'], ['ordersByLabel']);
             },
+            magicUnknownMember: async () => (await UnknownFieldCustomer.query().where({ id: 1 }).one() as UnknownFieldCustomer).toArray(),
+            unknownMember: async () => new UnknownFieldPlainCustomer().toArray(),
         });
     }, REPLAY_TIMEOUT);
 
@@ -494,6 +498,11 @@ dbDescribe('Traits', () => {
             },
             empty: async () => (await customer(1)).withConnectionName('').db() === connection,
             missing: async () => (await customer(1)).withConnectionName('missing').db() === connection,
+            zero: async () => {
+                ConnectionProvider.set(second, '0');
+
+                return (await customer(1)).withConnectionName('0').db() === connection;
+            },
         });
     }, REPLAY_TIMEOUT);
 
