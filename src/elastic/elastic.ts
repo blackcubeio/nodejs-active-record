@@ -5,8 +5,9 @@
  */
 
 import { phpInteger, phpJsonEncode, phpJsonMembers, phpLcfirst, phpStrtolower, phpUcfirst } from '@blackcube/php-js-toolkit';
-import { Ajv, type ValidateFunction } from 'ajv';
+import type { ValidateFunction } from 'ajv';
 import { ElasticSchemaCache, type IElasticAttributeNames } from './elastic-schema-cache';
+import { createSchemaReader } from './schema-reader';
 
 /**
  * What an elastic lookup gives for a name that is not one of the elastic properties: the model looks further.
@@ -272,7 +273,7 @@ export class Elastic {
 
         if (typeof decoded === 'object' && decoded !== null && Array.isArray(decoded) === false) {
             try {
-                schema = new Ajv({ logger: false, strict: false }).compile(decoded);
+                schema = createSchemaReader().compile(decoded);
                 validators.set(jsonSchema, schema);
             } catch (error: unknown) {
                 Elastic.logger?.error('Elastic schema could not be parsed', { exception: error });

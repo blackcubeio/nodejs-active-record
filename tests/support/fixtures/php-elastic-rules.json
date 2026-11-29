@@ -1,0 +1,939 @@
+{
+    "required": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "required"
+                },
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "notRequired": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "integer": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "integerMinMax": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 150}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": 0,
+                    "max": 150,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "integerMin": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minimum\": 0}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": 0,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "integerMax": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"maximum\": 150}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": 150,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "integerRequired": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\"}}, \"required\": [\"age\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "required"
+                },
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "number": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"price\": {\"type\": \"number\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "price",
+                    "rule": "number",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "numberMinMax": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"price\": {\"type\": \"number\", \"minimum\": 0.01, \"maximum\": 9999.99}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "price",
+                    "rule": "number",
+                    "min": 0.01,
+                    "max": 9999.99,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "numberMin": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"price\": {\"type\": \"number\", \"minimum\": 0}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "price",
+                    "rule": "number",
+                    "min": 0,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "boolean": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"active\": {\"type\": \"boolean\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "active",
+                    "rule": "boolean",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "booleanRequired": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"active\": {\"type\": \"boolean\"}}, \"required\": [\"active\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "active",
+                    "rule": "required"
+                },
+                {
+                    "property": "active",
+                    "rule": "boolean",
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "enum": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"status\": {\"type\": \"string\", \"enum\": [\"draft\", \"published\", \"archived\"]}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "status",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "status",
+                    "rule": "in",
+                    "values": [
+                        "draft",
+                        "published",
+                        "archived"
+                    ],
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "enumWithoutType": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"status\": {\"enum\": [\"a\", 1, true, null]}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "status",
+                    "rule": "in",
+                    "values": [
+                        "a",
+                        1,
+                        true,
+                        null
+                    ],
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "enumOfIntegers": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"level\": {\"type\": \"integer\", \"enum\": [1, 2, 3]}}, \"required\": [\"level\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "level",
+                    "rule": "required"
+                },
+                {
+                    "property": "level",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "level",
+                    "rule": "in",
+                    "values": [
+                        1,
+                        2,
+                        3
+                    ],
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "email": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"email\": {\"type\": \"string\", \"format\": \"email\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "email",
+                    "rule": "email",
+                    "enableIdn": false,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "idnEmail": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"email\": {\"type\": \"string\", \"format\": \"idn-email\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "email",
+                    "rule": "email",
+                    "enableIdn": true,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "uri": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"website\": {\"type\": \"string\", \"format\": \"uri\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "website",
+                    "rule": "url",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "url": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"website\": {\"type\": \"string\", \"format\": \"url\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "website",
+                    "rule": "url",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "ipv4": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"ip\": {\"type\": \"string\", \"format\": \"ipv4\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "ip",
+                    "rule": "ip",
+                    "allowIpv4": true,
+                    "allowIpv6": false,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "ipv6": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"ip\": {\"type\": \"string\", \"format\": \"ipv6\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "ip",
+                    "rule": "ip",
+                    "allowIpv4": false,
+                    "allowIpv6": true,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "otherFormat": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"day\": {\"type\": \"string\", \"format\": \"date\"}, \"body\": {\"type\": \"string\", \"format\": \"wysiwyg\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "day",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ],
+            [
+                {
+                    "property": "body",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "minLength": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"minLength\": 3}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "name",
+                    "rule": "length",
+                    "min": 3,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "maxLength": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"maxLength\": 50}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "name",
+                    "rule": "length",
+                    "min": null,
+                    "max": 50,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "length": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 10}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "name",
+                    "rule": "length",
+                    "min": 3,
+                    "max": 10,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "pattern": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"pattern\": \"^[A-Z]{3}[0-9]{3}$\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "regex",
+                    "pattern": "/^[A-Z]{3}[0-9]{3}$/",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "patternWithSlash": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"pattern\": \"^/[a-z]+/[0-9]+$\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "path",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "path",
+                    "rule": "regex",
+                    "pattern": "/^\\/[a-z]+\\/[0-9]+$/",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "emptyPattern": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"code\": {\"type\": \"string\", \"pattern\": \"\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "regex",
+                    "pattern": "//",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "everything": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"contact\": {\"type\": \"string\", \"format\": \"email\", \"minLength\": 6, \"maxLength\": 80, \"pattern\": \"@example\\\\.com$\", \"enum\": [\"a@example.com\", \"b@example.com\"]}}, \"required\": [\"contact\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "contact",
+                    "rule": "required"
+                },
+                {
+                    "property": "contact",
+                    "rule": "email",
+                    "enableIdn": false,
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "contact",
+                    "rule": "length",
+                    "min": 6,
+                    "max": 80,
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "contact",
+                    "rule": "regex",
+                    "pattern": "/@example\\.com$/",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "contact",
+                    "rule": "in",
+                    "values": [
+                        "a@example.com",
+                        "b@example.com"
+                    ],
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "unknownType": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"tags\": {\"type\": \"array\"}, \"meta\": {\"type\": \"object\"}, \"nothing\": {\"type\": \"null\"}}}",
+        "read": true,
+        "rules": []
+    },
+    "severalTypes": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": [\"string\", \"null\"]}}}",
+        "read": true,
+        "rules": []
+    },
+    "withoutType": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"free\": {\"title\": \"Free\"}, \"sized\": {\"minLength\": 3}}}",
+        "read": true,
+        "rules": []
+    },
+    "requiredWithoutRule": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"tags\": {\"type\": \"array\"}}, \"required\": [\"tags\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "tags",
+                    "rule": "required"
+                }
+            ]
+        ]
+    },
+    "requiredUnknownProperty": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"other\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "withoutProperties": {
+        "schema": "{\"type\": \"object\"}",
+        "read": true,
+        "rules": []
+    },
+    "lengthOnInteger": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minLength\": 2, \"pattern\": \"^[0-9]+$\", \"format\": \"email\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "boundsOnString": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"minimum\": 2, \"maximum\": 5}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "fractionalBounds": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"minimum\": 1.5, \"maximum\": 2.5}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": 1.5,
+                    "max": 2.5,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "exclusiveBounds": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"age\": {\"type\": \"integer\", \"exclusiveMinimum\": 1, \"exclusiveMaximum\": 9, \"multipleOf\": 2}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "nested": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"address\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}",
+        "read": true,
+        "rules": []
+    },
+    "manager": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"email\": {\"type\": \"string\", \"format\": \"email\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"email\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "name",
+                    "rule": "required"
+                },
+                {
+                    "property": "name",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "email",
+                    "rule": "required"
+                },
+                {
+                    "property": "email",
+                    "rule": "email",
+                    "enableIdn": false,
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "age",
+                    "rule": "integer",
+                    "min": null,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "article": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"author\": {\"type\": \"string\", \"minLength\": 2}, \"rating\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 5}}, \"required\": [\"author\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "author",
+                    "rule": "required"
+                },
+                {
+                    "property": "author",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "author",
+                    "rule": "length",
+                    "min": 2,
+                    "max": null,
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "rating",
+                    "rule": "integer",
+                    "min": 1,
+                    "max": 5,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "product": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"minLength\": 3, \"maxLength\": 20}, \"price\": {\"type\": \"number\", \"minimum\": 0}, \"inStock\": {\"type\": \"boolean\"}}, \"required\": [\"sku\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "sku",
+                    "rule": "required"
+                },
+                {
+                    "property": "sku",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "sku",
+                    "rule": "length",
+                    "min": 3,
+                    "max": 20,
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "price",
+                    "rule": "number",
+                    "min": 0,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ],
+            [
+                {
+                    "property": "inStock",
+                    "rule": "boolean",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "tag": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"string\", \"pattern\": \"^#[0-9a-fA-F]{6}$\"}, \"description\": {\"type\": \"string\"}}, \"required\": [\"color\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "color",
+                    "rule": "required"
+                },
+                {
+                    "property": "color",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "color",
+                    "rule": "regex",
+                    "pattern": "/^#[0-9a-fA-F]{6}$/",
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "description",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "blocMetadata": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\", \"title\": \"Title\", \"placeholder\": \"A title\"}, \"image\": {\"type\": \"string\", \"format\": \"file\", \"fileType\": \"png,jpg,svg\"}, \"cta\": {\"type\": \"string\", \"minLength\": 0}}, \"required\": [\"title\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "title",
+                    "rule": "required"
+                },
+                {
+                    "property": "title",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                }
+            ],
+            [
+                {
+                    "property": "image",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                }
+            ],
+            [
+                {
+                    "property": "cta",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "cta",
+                    "rule": "length",
+                    "min": 0,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "reference": {
+        "schema": "{\"type\": \"object\", \"definitions\": {\"code\": {\"type\": \"string\", \"minLength\": 2}}, \"properties\": {\"code\": {\"$ref\": \"#/definitions/code\"}}, \"required\": [\"code\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "required"
+                },
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "code",
+                    "rule": "length",
+                    "min": 2,
+                    "max": null,
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "referenceChain": {
+        "schema": "{\"type\": \"object\", \"definitions\": {\"code\": {\"$ref\": \"#/definitions/text\"}, \"text\": {\"type\": \"string\", \"maxLength\": 9}}, \"properties\": {\"code\": {\"$ref\": \"#/definitions/code\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "length",
+                    "min": null,
+                    "max": 9,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "referenceWithSiblings": {
+        "schema": "{\"type\": \"object\", \"definitions\": {\"code\": {\"type\": \"string\", \"minLength\": 2}}, \"properties\": {\"code\": {\"$ref\": \"#/definitions/code\", \"maxLength\": 5, \"type\": \"integer\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "length",
+                    "min": 2,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "referenceWithId": {
+        "schema": "{\"$id\": \"https://www.blackcube.io/schemas/code.json\", \"type\": \"object\", \"definitions\": {\"code\": {\"type\": \"string\", \"minLength\": 2}}, \"properties\": {\"code\": {\"$ref\": \"#/definitions/code\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "length",
+                    "min": 2,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "referenceEscaped": {
+        "schema": "{\"type\": \"object\", \"definitions\": {\"a/b\": {\"type\": \"string\", \"minLength\": 4}}, \"properties\": {\"code\": {\"$ref\": \"#/definitions/a~1b\"}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "code",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "code",
+                    "rule": "length",
+                    "min": 4,
+                    "max": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "referenceUnknown": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"code\": {\"$ref\": \"#/definitions/unknown\"}}}",
+        "read": false,
+        "failure": "Swaggest\\JsonSchema\\InvalidRef"
+    },
+    "booleanSchema": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"free\": true, \"name\": {\"type\": \"string\"}}}",
+        "read": true,
+        "failure": "TypeError"
+    },
+    "emptyEnum": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"status\": {\"type\": \"string\", \"enum\": []}}}",
+        "read": false,
+        "failure": "Swaggest\\JsonSchema\\Exception\\ArrayException"
+    },
+    "requiredTwice": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}, \"required\": [\"name\", \"name\"]}",
+        "read": false,
+        "failure": "Swaggest\\JsonSchema\\Exception\\ArrayException"
+    },
+    "fractionalLength": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"size\": {\"type\": \"string\", \"minLength\": 2.5}}}",
+        "read": false,
+        "failure": "Swaggest\\JsonSchema\\Exception\\TypeException"
+    },
+    "unknownTypeName": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"size\": {\"type\": \"text\"}}}",
+        "read": false,
+        "failure": "Swaggest\\JsonSchema\\Exception\\LogicException"
+    }
+}
