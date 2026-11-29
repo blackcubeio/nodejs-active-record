@@ -911,7 +911,7 @@ dbDescribe('HazeltreeTraitCest', () => {
                 expect({ [name]: await playScenario(connection, scenario, rowsSql) }).toEqual({ [name]: measure.results[kind][name].map(expectedRecord) });
             }
 
-            expect(Object.keys(measure.scenarios)).toHaveLength(50);
+            expect(Object.keys(measure.scenarios)).toHaveLength(51);
         } finally {
             await connection.createCommand(treeNodesTable(table, bounds)[0]).execute();
         }
