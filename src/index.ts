@@ -7,6 +7,8 @@
 export { AbstractElasticActiveRecord } from './abstract-elastic-active-record';
 export { AbstractElasticQuery } from './abstract-elastic-query';
 export { AbstractHazeltreeActiveRecord } from './abstract-hazeltree-active-record';
+export { AbstractHazeltreeElasticActiveRecord } from './abstract-hazeltree-elastic-active-record';
+export { AbstractHazeltreeElasticQuery } from './abstract-hazeltree-elastic-query';
 export { AbstractHazeltreeQuery } from './abstract-hazeltree-query';
 export { AbstractScopableQuery } from './abstract-scopable-query';
 export {

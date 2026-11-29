@@ -1,0 +1,1140 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArHazeltreeElasticCategories}}",
+        "CREATE TABLE {{%nodeArHazeltreeElasticCategories}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL, [[path]] VARCHAR(255) NOT NULL UNIQUE, [[left]] DOUBLE NOT NULL, [[right]] DOUBLE NOT NULL, [[level]] INT NOT NULL, [[elasticSchemaId]] BIGINT NULL, [[_extras]] TEXT NULL)"
+    ],
+    "clear": "DELETE FROM {{%nodeArHazeltreeElasticCategories}}",
+    "rowsSql": "SELECT [[name]], [[path]], CAST([[left]] AS CHAR) AS [[left]], CAST([[right]] AS CHAR) AS [[right]], CAST([[level]] AS CHAR) AS [[level]], [[elasticSchemaId]], [[_extras]] FROM {{%nodeArHazeltreeElasticCategories}} ORDER BY [[left]], [[id]]",
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArHazeltreeElasticCategories}}"
+    ],
+    "schemas": {
+        "main": "{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"description\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"active\":{\"type\":\"boolean\"}}}",
+        "collision": "{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"level\":{\"type\":\"integer\"},\"path\":{\"type\":\"string\"}}}"
+    },
+    "steps": {
+        "root": {
+            "outcome": {
+                "value": {
+                    "path": "1",
+                    "left": 1.0,
+                    "right": 2.0,
+                    "level": 1,
+                    "title": "Root Category",
+                    "description": null,
+                    "price": 99.5,
+                    "active": true
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Root Category\",\"price\":99.5,\"active\":true}"
+                }
+            ]
+        },
+        "child": {
+            "outcome": {
+                "value": [
+                    true,
+                    {
+                        "path": "1",
+                        "left": 1.0,
+                        "right": 2.0,
+                        "level": 1,
+                        "title": "Root Category",
+                        "description": null,
+                        "price": null,
+                        "active": true
+                    },
+                    {
+                        "path": "1.1",
+                        "left": 1.5,
+                        "right": 1.6666666666666667,
+                        "level": 2,
+                        "title": "Child Category",
+                        "description": null,
+                        "price": 25.5,
+                        "active": null
+                    }
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Root Category\",\"active\":true}"
+                },
+                {
+                    "name": "Child",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Child Category\",\"price\":25.5}"
+                }
+            ]
+        },
+        "move": {
+            "outcome": {
+                "value": [
+                    {
+                        "path": "1.1",
+                        "left": 1.5,
+                        "right": 1.6666666666666667,
+                        "level": 2,
+                        "title": "Movable Child",
+                        "description": null,
+                        "price": 42.25,
+                        "active": null
+                    },
+                    {
+                        "path": "2.1",
+                        "left": 2.5,
+                        "right": 2.6666666666667,
+                        "level": 2,
+                        "title": "Movable Child",
+                        "description": null,
+                        "price": 42.25,
+                        "active": null
+                    }
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root 1",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": null
+                },
+                {
+                    "name": "Root 2",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": null
+                },
+                {
+                    "name": "Child",
+                    "path": "2.1",
+                    "left": "2.5",
+                    "right": "2.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Movable Child\",\"price\":42.25}"
+                }
+            ]
+        },
+        "reorder": {
+            "outcome": {
+                "value": {
+                    "path": "1.1",
+                    "left": 1.5,
+                    "right": 1.6666666666667,
+                    "level": 2,
+                    "title": "Title C",
+                    "description": null,
+                    "price": null,
+                    "active": null
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": null
+                },
+                {
+                    "name": "C",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Title C\"}"
+                },
+                {
+                    "name": "A",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Title A\"}"
+                },
+                {
+                    "name": "B",
+                    "path": "1.3",
+                    "left": "1.75",
+                    "right": "1.8",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Title B\"}"
+                }
+            ]
+        },
+        "delete": {
+            "outcome": {
+                "value": [
+                    1,
+                    {
+                        "path": "1.1",
+                        "left": 1.5,
+                        "right": 1.6666666666667,
+                        "level": 2,
+                        "title": "To Keep",
+                        "description": null,
+                        "price": null,
+                        "active": null
+                    },
+                    2
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": null
+                },
+                {
+                    "name": "Child 2",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"To Keep\"}"
+                }
+            ]
+        },
+        "read": {
+            "outcome": {
+                "value": [
+                    {
+                        "path": "1",
+                        "left": 1.0,
+                        "right": 2.0,
+                        "level": 1,
+                        "title": "Stored",
+                        "description": null,
+                        "price": 12.5,
+                        "active": false
+                    },
+                    {
+                        "title": "Stored",
+                        "description": null,
+                        "price": 12.5,
+                        "active": false
+                    },
+                    true
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Stored\",\"price\":12.5,\"active\":false}"
+                }
+            ]
+        },
+        "update": {
+            "outcome": {
+                "value": {
+                    "path": "1",
+                    "left": 1.0,
+                    "right": 2.0,
+                    "level": 1,
+                    "title": "After",
+                    "description": null,
+                    "price": 12.5,
+                    "active": null
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"After\",\"price\":12.5}"
+                }
+            ]
+        },
+        "saveUnchanged": {
+            "outcome": {
+                "value": {
+                    "path": "1",
+                    "left": 1.0,
+                    "right": 2.0,
+                    "level": 1,
+                    "title": "Same",
+                    "description": null,
+                    "price": null,
+                    "active": null
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Same\"}"
+                }
+            ]
+        },
+        "withoutSchema": {
+            "outcome": {
+                "value": {
+                    "path": "1",
+                    "left": 1.0,
+                    "right": 2.0,
+                    "level": 1
+                }
+            },
+            "rows": [
+                {
+                    "name": "Plain",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": null,
+                    "_extras": null
+                }
+            ]
+        },
+        "isset": {
+            "outcome": {
+                "value": [
+                    [
+                        false,
+                        false,
+                        false
+                    ],
+                    [
+                        true,
+                        true,
+                        true,
+                        true,
+                        true,
+                        false
+                    ]
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Set\"}"
+                }
+            ]
+        },
+        "calls": {
+            "outcome": {
+                "value": [
+                    "1",
+                    1,
+                    "Title via call",
+                    50.5,
+                    true
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": null
+                }
+            ]
+        },
+        "propertyValues": {
+            "outcome": {
+                "value": [
+                    [
+                        "_extras",
+                        "elasticSchemaId",
+                        "id",
+                        "left",
+                        "level",
+                        "name",
+                        "path",
+                        "right"
+                    ],
+                    {
+                        "path": "1",
+                        "level": 1,
+                        "name": "Root",
+                        "_extras": "{\"title\":\"Values\"}"
+                    }
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Values\"}"
+                }
+            ]
+        },
+        "clone": {
+            "outcome": {
+                "value": [
+                    {
+                        "path": "1",
+                        "left": 1.0,
+                        "right": 2.0,
+                        "level": 1,
+                        "title": "Original",
+                        "description": null,
+                        "price": null,
+                        "active": null
+                    },
+                    {
+                        "path": "1",
+                        "left": 1.0,
+                        "right": 2.0,
+                        "level": 1,
+                        "title": "Copy",
+                        "description": null,
+                        "price": null,
+                        "active": null
+                    }
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"Original\"}"
+                }
+            ]
+        },
+        "protectedTree": {
+            "outcome": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property Category::$path. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "rows": []
+        },
+        "unprotectedTree": {
+            "outcome": {
+                "value": {
+                    "path": "3.2",
+                    "left": null,
+                    "right": null,
+                    "level": null
+                }
+            },
+            "rows": []
+        },
+        "protectedElastic": {
+            "outcome": {
+                "failure": "Error",
+                "message": "Cannot set read-only elastic column Category::$_extras. Use individual properties instead."
+            },
+            "rows": []
+        },
+        "unprotectedElastic": {
+            "outcome": {
+                "value": {
+                    "title": "x",
+                    "description": null,
+                    "price": null,
+                    "active": null
+                }
+            },
+            "rows": []
+        },
+        "collisionNew": {
+            "outcome": {
+                "value": [
+                    [
+                        null,
+                        false,
+                        null
+                    ],
+                    7,
+                    true,
+                    null,
+                    {
+                        "title": "Clash",
+                        "level": 7,
+                        "path": null
+                    },
+                    true
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Clash",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "collision",
+                    "_extras": "{\"title\":\"Clash\",\"level\":7}"
+                }
+            ]
+        },
+        "collisionRead": {
+            "outcome": {
+                "value": [
+                    null,
+                    null,
+                    {
+                        "title": null,
+                        "level": null,
+                        "path": null
+                    },
+                    false,
+                    {
+                        "path": "1.1",
+                        "level": 2
+                    }
+                ]
+            },
+            "rows": [
+                {
+                    "name": "Clash",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "collision",
+                    "_extras": "{\"level\":7}"
+                },
+                {
+                    "name": "Under",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "collision",
+                    "_extras": null
+                }
+            ]
+        },
+        "whereElastic": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.title') = 'B' ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "First"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "whereTreeColumn": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE `nodeArHazeltreeElasticCategories`.`level` = 2 ORDER BY `left`",
+                    "names": [
+                        "First",
+                        "Second"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "childrenWhere": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.price') = 25.5) AND (`nodeArHazeltreeElasticCategories`.`left` > 1) AND (`nodeArHazeltreeElasticCategories`.`right` < 2) AND (`nodeArHazeltreeElasticCategories`.`level` = 2) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "First"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "descendantsWhere": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.price') = 25.5) AND (`nodeArHazeltreeElasticCategories`.`left` > 1) AND (`nodeArHazeltreeElasticCategories`.`right` < 2) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "First",
+                        "Deep"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "childrenOrderElastic": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (`nodeArHazeltreeElasticCategories`.`left` > 1) AND (`nodeArHazeltreeElasticCategories`.`right` < 2) AND (`nodeArHazeltreeElasticCategories`.`level` = 2) ORDER BY JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.price')",
+                    "names": [
+                        "First",
+                        "Second"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "rootsWhere": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.title') LIKE '%E%') AND (`nodeArHazeltreeElasticCategories`.`level` = 1) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "Other"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "siblingsNext": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.title') = 'C') AND (`nodeArHazeltreeElasticCategories`.`left` > 1) AND (`nodeArHazeltreeElasticCategories`.`right` < 2) AND (`nodeArHazeltreeElasticCategories`.`left` >= 1.6666666666667) AND (`nodeArHazeltreeElasticCategories`.`level` = 2) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "Second"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "alias": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` `c` WHERE (JSON_VALUE(c.`_extras`, '$.price') = 25.5) AND (c.`left` > 1) AND (c.`right` < 2) AND (c.`level` = 2) ORDER BY c.`left`",
+                    "names": [
+                        "First"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "ancestorsWhere": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE ((JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.title') = 'A') OR (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.title') = 'Z')) AND (`nodeArHazeltreeElasticCategories`.`left` < 1.6) AND (`nodeArHazeltreeElasticCategories`.`right` > 1.625) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "Root"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        },
+        "excludingWhere": {
+            "outcome": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeElasticCategories` WHERE (JSON_VALUE(`nodeArHazeltreeElasticCategories`.`_extras`, '$.price') > 2) AND (NOT ((`nodeArHazeltreeElasticCategories`.`left` >= 1.5) AND (`nodeArHazeltreeElasticCategories`.`right` <= 1.6666666666667))) ORDER BY `nodeArHazeltreeElasticCategories`.`left`",
+                    "names": [
+                        "Root",
+                        "Second"
+                    ]
+                }
+            },
+            "rows": [
+                {
+                    "name": "Root",
+                    "path": "1",
+                    "left": "1",
+                    "right": "2",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"A\",\"price\":10.5,\"active\":true}"
+                },
+                {
+                    "name": "First",
+                    "path": "1.1",
+                    "left": "1.5",
+                    "right": "1.6666666666667",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"B\",\"price\":25.5,\"active\":false}"
+                },
+                {
+                    "name": "Deep",
+                    "path": "1.1.1",
+                    "left": "1.6",
+                    "right": "1.625",
+                    "level": "3",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"D\",\"price\":25.5,\"active\":true}"
+                },
+                {
+                    "name": "Second",
+                    "path": "1.2",
+                    "left": "1.6666666666667",
+                    "right": "1.75",
+                    "level": "2",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"C\",\"price\":5.5,\"active\":true}"
+                },
+                {
+                    "name": "Other",
+                    "path": "2",
+                    "left": "2",
+                    "right": "3",
+                    "level": "1",
+                    "elasticSchemaId": "main",
+                    "_extras": "{\"title\":\"E\",\"price\":1.5,\"active\":true}"
+                }
+            ]
+        }
+    }
+}

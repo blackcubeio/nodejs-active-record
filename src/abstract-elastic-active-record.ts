@@ -16,7 +16,7 @@ import { MagicActiveRecord } from './magic-active-record';
 /**
  * Where a model keeps its elastic properties: a key no column of a table and no property of a schema can have.
  */
-const ELASTIC: unique symbol = Symbol('@blackcube/active-record.elastic');
+export const ELASTIC: unique symbol = Symbol('@blackcube/active-record.elastic');
 
 /**
  * A model with elastic properties (`Blackcube\ActiveRecord\AbstractElasticActiveRecord`, `ElasticTrait`): beside
@@ -46,7 +46,7 @@ export abstract class AbstractElasticActiveRecord extends MagicActiveRecord impl
     /** The JSON Schema of a model without a schema. */
     defaultJsonSchema = '{"type": "object","properties": {},"required": []}';
 
-    private [ELASTIC]: Elastic = new Elastic(this);
+    protected [ELASTIC]: Elastic = new Elastic(this);
 
     /**
      * Drop the schemas read so far: they are read again from the table.
