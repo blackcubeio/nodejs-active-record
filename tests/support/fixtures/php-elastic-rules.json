@@ -373,6 +373,7 @@
                     "rule": "length",
                     "min": 3,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -393,6 +394,7 @@
                     "rule": "length",
                     "min": null,
                     "max": 50,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -413,6 +415,74 @@
                     "rule": "length",
                     "min": 3,
                     "max": 10,
+                    "exactly": null,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "exactLength": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "zip",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "zip",
+                    "rule": "length",
+                    "min": null,
+                    "max": null,
+                    "exactly": 5,
+                    "skipOnEmpty": true
+                }
+            ]
+        ]
+    },
+    "exactLengthRequired": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"zip\": {\"type\": \"string\", \"minLength\": 5, \"maxLength\": 5}}, \"required\": [\"zip\"]}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "zip",
+                    "rule": "required"
+                },
+                {
+                    "property": "zip",
+                    "rule": "string",
+                    "skipOnEmpty": false
+                },
+                {
+                    "property": "zip",
+                    "rule": "length",
+                    "min": null,
+                    "max": null,
+                    "exactly": 5,
+                    "skipOnEmpty": false
+                }
+            ]
+        ]
+    },
+    "zeroLength": {
+        "schema": "{\"type\": \"object\", \"properties\": {\"zip\": {\"type\": \"string\", \"minLength\": 0, \"maxLength\": 0}}}",
+        "read": true,
+        "rules": [
+            [
+                {
+                    "property": "zip",
+                    "rule": "string",
+                    "skipOnEmpty": true
+                },
+                {
+                    "property": "zip",
+                    "rule": "length",
+                    "min": null,
+                    "max": null,
+                    "exactly": 0,
                     "skipOnEmpty": true
                 }
             ]
@@ -495,6 +565,7 @@
                     "rule": "length",
                     "min": 6,
                     "max": 80,
+                    "exactly": null,
                     "skipOnEmpty": false
                 },
                 {
@@ -680,6 +751,7 @@
                     "rule": "length",
                     "min": 2,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": false
                 }
             ],
@@ -713,6 +785,7 @@
                     "rule": "length",
                     "min": 3,
                     "max": 20,
+                    "exactly": null,
                     "skipOnEmpty": false
                 }
             ],
@@ -797,6 +870,7 @@
                     "rule": "length",
                     "min": 0,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -821,6 +895,7 @@
                     "rule": "length",
                     "min": 2,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": false
                 }
             ]
@@ -841,6 +916,7 @@
                     "rule": "length",
                     "min": null,
                     "max": 9,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -861,6 +937,7 @@
                     "rule": "length",
                     "min": 2,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -881,6 +958,7 @@
                     "rule": "length",
                     "min": 2,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]
@@ -901,6 +979,7 @@
                     "rule": "length",
                     "min": 4,
                     "max": null,
+                    "exactly": null,
                     "skipOnEmpty": true
                 }
             ]

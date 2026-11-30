@@ -316,13 +316,14 @@ new ElasticRulesManager().getRules(product);
 // [
 //     { property: 'sku', rule: 'required' },
 //     { property: 'sku', rule: 'string', skipOnEmpty: false },
-//     { property: 'sku', rule: 'length', min: null, max: 8, skipOnEmpty: false },
+//     { property: 'sku', rule: 'length', min: null, max: 8, exactly: null, skipOnEmpty: false },
 //     { property: 'price', rule: 'number', min: null, max: null, skipOnEmpty: true },
 // ]
 ```
 
 The rules are `required`, `string`, `email`, `url`, `ip`, `length`, `regex`, `integer`, `number`, `boolean` and `in`
-(`RuleType`).
+(`RuleType`). A schema that gives the same `minLength` and `maxLength` gives a `length` rule with `exactly`, and
+`min` and `max` at `null`.
 
 ## Access traits
 

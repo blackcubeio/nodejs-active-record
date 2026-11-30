@@ -25,7 +25,7 @@ const PRODUCTS = '{{%nodeArElasticProducts}}';
 const RULES: IRule[] = [
     { property: 'sku', rule: RuleType.REQUIRED },
     { property: 'sku', rule: RuleType.STRING, skipOnEmpty: false },
-    { property: 'sku', rule: RuleType.LENGTH, min: 3, max: 20, skipOnEmpty: false },
+    { property: 'sku', rule: RuleType.LENGTH, min: 3, max: 20, exactly: null, skipOnEmpty: false },
     { property: 'price', rule: RuleType.NUMBER, min: 0, max: null, skipOnEmpty: true },
     { property: 'inStock', rule: RuleType.BOOLEAN, skipOnEmpty: true },
 ];

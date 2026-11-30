@@ -89,8 +89,10 @@ export class JsonSchemaRuleMapper {
             rules.push({ property: propertyName, rule: RuleType.STRING, skipOnEmpty });
         }
 
-        if (min !== null || max !== null) {
-            rules.push({ property: propertyName, rule: RuleType.LENGTH, min, max, skipOnEmpty });
+        if (min !== null && min === max) {
+            rules.push({ property: propertyName, rule: RuleType.LENGTH, min: null, max: null, exactly: min, skipOnEmpty });
+        } else if (min !== null || max !== null) {
+            rules.push({ property: propertyName, rule: RuleType.LENGTH, min, max, exactly: null, skipOnEmpty });
         }
 
         if (typeof property.pattern === 'string') {

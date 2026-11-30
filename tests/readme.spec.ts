@@ -439,7 +439,7 @@ dbDescribe('README', () => {
         expect(new ElasticRulesManager().getRules(product)).toEqual([
             { property: 'sku', rule: 'required' },
             { property: 'sku', rule: 'string', skipOnEmpty: false },
-            { property: 'sku', rule: 'length', min: null, max: 8, skipOnEmpty: false },
+            { property: 'sku', rule: 'length', min: null, max: 8, exactly: null, skipOnEmpty: false },
             { property: 'price', rule: 'number', min: null, max: null, skipOnEmpty: true },
         ]);
     });
