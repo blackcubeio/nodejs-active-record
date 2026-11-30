@@ -54,12 +54,14 @@ export interface IIpRule extends IRuleOnValue {
 }
 
 /**
- * The length of the value is between `min` and `max`; `null` for a bound the schema does not give.
+ * The length of the value is between `min` and `max`; `null` for a bound the schema does not give. When the schema
+ * gives the same two bounds, the length is `exactly` that one, and `min` and `max` are `null`.
  */
 export interface ILengthRule extends IRuleOnValue {
     rule: RuleType.LENGTH;
     min: number | null;
     max: number | null;
+    exactly: number | null;
 }
 
 /**

@@ -25,7 +25,7 @@ const ARTICLES = '{{%nodeArElasticArticles}}';
 const RULES: IRule[] = [
     { property: 'author', rule: RuleType.REQUIRED },
     { property: 'author', rule: RuleType.STRING, skipOnEmpty: false },
-    { property: 'author', rule: RuleType.LENGTH, min: 2, max: null, skipOnEmpty: false },
+    { property: 'author', rule: RuleType.LENGTH, min: 2, max: null, exactly: null, skipOnEmpty: false },
     { property: 'rating', rule: RuleType.INTEGER, min: 1, max: 5, skipOnEmpty: true },
 ];
 

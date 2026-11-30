@@ -42,7 +42,7 @@ function typed(given: IRule[], type: RuleType): IRule[] {
  * | `Email`, `isIdnEnabled()`                          | `{ rule: 'email', idn }`                            |
  * | `Url`                                              | `{ rule: 'url' }`                                   |
  * | `Ip`, `isIpv4Allowed()`, `isIpv6Allowed()`         | `{ rule: 'ip', version }`                           |
- * | `Length`, `getMin()`, `getMax()`                   | `{ rule: 'length', min, max }`                      |
+ * | `Length`, `getMin()`, `getMax()`, `getExactly()`   | `{ rule: 'length', min, max, exactly }`             |
  * | `Regex`, `getPattern()` between its two `/`        | `{ rule: 'regex', pattern }` as the schema writes it |
  * | `Integer`, `getMin()`, `getMax()`                  | `{ rule: 'integer', min, max }`                     |
  * | `Number`, `getMin()`, `getMax()`                   | `{ rule: 'number', min, max }`                      |
@@ -62,6 +62,7 @@ describe('JsonSchemaRuleMapperCest', () => {
     const IPV4 = '{"type": "object", "properties": {"ip": {"type": "string", "format": "ipv4"}}}';
     const IPV6 = '{"type": "object", "properties": {"ip": {"type": "string", "format": "ipv6"}}}';
     const CODE = '{"type": "object", "properties": {"code": {"type": "string", "pattern": "^[A-Z]{3}[0-9]{3}$"}}}';
+    const ZIP = '{"type": "object", "properties": {"zip": {"type": "string", "minLength": 5, "maxLength": 5}}}';
 
     const requiredName: IRule[] = [
         { property: 'name', rule: RuleType.REQUIRED },
@@ -74,6 +75,10 @@ describe('JsonSchemaRuleMapperCest', () => {
     const code: IRule[] = [
         { property: 'code', rule: RuleType.STRING, skipOnEmpty: true },
         { property: 'code', rule: RuleType.REGEX, pattern: '^[A-Z]{3}[0-9]{3}$', skipOnEmpty: true },
+    ];
+    const zip: IRule[] = [
+        { property: 'zip', rule: RuleType.STRING, skipOnEmpty: true },
+        { property: 'zip', rule: RuleType.LENGTH, min: null, max: null, exactly: 5, skipOnEmpty: true },
     ];
 
     it('testRequiredPropertyGeneratesRequiredRule', () => {
@@ -268,22 +273,37 @@ describe('JsonSchemaRuleMapperCest', () => {
     it('testLengthValidationPasses', () => {
         expect(rules('name', '{"type": "object", "properties": {"name": {"type": "string", "minLength": 3, "maxLength": 10}}}')).toEqual([
             { property: 'name', rule: RuleType.STRING, skipOnEmpty: true },
-            { property: 'name', rule: RuleType.LENGTH, min: 3, max: 10, skipOnEmpty: true },
+            { property: 'name', rule: RuleType.LENGTH, min: 3, max: 10, exactly: null, skipOnEmpty: true },
         ]);
     });
 
     it('testLengthValidationFailsTooShort', () => {
         expect(rules('name', '{"type": "object", "properties": {"name": {"type": "string", "minLength": 3}}}')).toEqual([
             { property: 'name', rule: RuleType.STRING, skipOnEmpty: true },
-            { property: 'name', rule: RuleType.LENGTH, min: 3, max: null, skipOnEmpty: true },
+            { property: 'name', rule: RuleType.LENGTH, min: 3, max: null, exactly: null, skipOnEmpty: true },
         ]);
     });
 
     it('testLengthValidationFailsTooLong', () => {
         expect(rules('name', '{"type": "object", "properties": {"name": {"type": "string", "maxLength": 5}}}')).toEqual([
             { property: 'name', rule: RuleType.STRING, skipOnEmpty: true },
-            { property: 'name', rule: RuleType.LENGTH, min: null, max: 5, skipOnEmpty: true },
+            { property: 'name', rule: RuleType.LENGTH, min: null, max: 5, exactly: null, skipOnEmpty: true },
         ]);
+    });
+
+    it('testEqualMinAndMaxLengthGeneratesExactLengthRule', () => {
+        const given = typed(rules('zip', ZIP), RuleType.LENGTH);
+
+        expect(given).toHaveLength(1);
+        expect(given[0]).toMatchObject({ exactly: 5, min: null, max: null });
+    });
+
+    it('testExactLengthValidationPasses', () => {
+        expect(rules('zip', ZIP)).toEqual(zip);
+    });
+
+    it('testExactLengthValidationFails', () => {
+        expect(rules('zip', ZIP)).toEqual(zip);
     });
 
     it('testPatternGeneratesRegexRule', () => {

@@ -203,7 +203,7 @@ dbDescribe('ElasticRulesManagerCest', () => {
             };
         }
 
-        expect(Object.keys(measures)).toHaveLength(56);
+        expect(Object.keys(measures)).toHaveLength(59);
         expect(replayed).toEqual(expected);
     });
 });
