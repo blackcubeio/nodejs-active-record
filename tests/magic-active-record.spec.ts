@@ -134,6 +134,10 @@ dbDescribe('MagicActiveRecord', () => {
         expect(() => {
             dynamic.unknown = 1;
         }).toThrow(new UnknownPropertyError('Setting unknown property: Customer::unknown'));
+        expect(() => {
+            dynamic.link = { href: '/a' };
+        }).toThrow(new InvalidCallError('Setting a method: Customer::link'));
+        expect(typeof dynamic.link).toBe('function');
 
         await customer.save();
 
