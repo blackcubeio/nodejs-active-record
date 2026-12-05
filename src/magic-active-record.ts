@@ -104,16 +104,27 @@ export class MagicActiveRecord extends ActiveRecord {
     }
 
     /**
-     * The model behind what reads and writes the names it does not have as members.
+     * The model behind what reads and writes the names it does not have as members. A method is not written over by
+     * its name: the value would hide the method on the model without reaching an elastic property of that name,
+     * which `set()` writes and `get()` reads.
+     *
+     * @throws InvalidCallError when the name of a method is written as a property
      */
     protected static proxied<TModel extends MagicActiveRecord>(model: TModel): TModel {
         const isMember = (target: TModel, property: string | symbol): boolean => typeof property === 'symbol' || property in target;
+        const writeMember = (target: TModel, property: string | symbol, value: unknown, receiver: unknown): boolean => {
+            if (typeof property === 'string' && Object.hasOwn(target, property) === false && target.method(property) !== null) {
+                throw new InvalidCallError(`Setting a method: ${target.constructor.name}::${property}`);
+            }
+
+            return Reflect.set(target, property, value, receiver);
+        };
 
         return new Proxy(model, {
             deleteProperty: (target, property) => (isMember(target, property) === true ? Reflect.deleteProperty(target, property) : target.magicUnset(property as string)),
             get: (target, property, receiver) => (isMember(target, property) === true ? Reflect.get(target, property, receiver) : (receiver as TModel).magicGet(property as string)),
             has: (target, property) => isMember(target, property) === true || target.magicIsset(property as string),
-            set: (target, property, value, receiver) => (isMember(target, property) === true ? Reflect.set(target, property, value, receiver) : (receiver as TModel).magicSet(property as string, value)),
+            set: (target, property, value, receiver) => (isMember(target, property) === true ? writeMember(target, property, value, receiver) : (receiver as TModel).magicSet(property as string, value)),
         });
     }
 

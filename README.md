@@ -365,6 +365,9 @@ await archived.save();
 - A name is read as a property only when the model does not have it as a member: a declared property is read
   directly, even when a getter exists. A name no one knows is `undefined`, as on any object; writing it raises an
   error.
+- An elastic property that bears the name of a method of the model (`link`, `save`…) is written by
+  `set(name, value)` and read by `get(name)`: as a property, the name gives the method, and writing it raises an
+  error.
 - A relation is read by `await model.relation(name)`; its name gives it once it is read.
 - A scope is called by a method the query class declares, with an object: `active({ active: false })`.
 - `model.get(name)` of a model with elastic properties gives an elastic property too.
