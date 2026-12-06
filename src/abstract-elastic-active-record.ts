@@ -8,6 +8,7 @@ import { phpUcfirst } from '@blackcube/php-js-toolkit';
 import type { IRow, TableSchema } from '@blackcube/query';
 import type { ValidateFunction } from 'ajv';
 import type { AbstractActiveRecord } from './active-record';
+import { UnknownPropertyError } from './active-record.errors';
 import { Elastic, UNHANDLED } from './elastic/elastic';
 import type { IElastic } from './elastic/elastic.interfaces';
 import { ElasticSchemaCache } from './elastic/elastic-schema-cache';
@@ -36,8 +37,8 @@ export const ELASTIC: unique symbol = Symbol('@blackcube/active-record.elastic')
  *     await product.save();                         // the JSON column holds {"sku":"A-12"}
  *
  * The names of the elastic properties are read without their case. A name the model declares — a column, a method —
- * is the one of the model: an elastic property of the same name is read by `getElasticValues()`. The JSON column
- * itself is read-only from outside, unless `protectElastic(false)` is called.
+ * is the one of the model: an elastic property of the same name is read by `getElasticValues()` and written by
+ * `setElasticValue()`. The JSON column itself is read-only from outside, unless `protectElastic(false)` is called.
  *
  * The schemas are read with the schema of the table: by `readTableSchema()` and by every method that reads or writes
  * the table. Reading an elastic property of a model that has a schema before that raises an error.
@@ -167,6 +168,17 @@ export abstract class AbstractElasticActiveRecord extends MagicActiveRecord impl
         await ElasticSchemaCache.preloadAllSchemas();
 
         return tableSchema;
+    }
+
+    /**
+     * Set a property of the schema, whatever the model declares under its name.
+     *
+     * @throws UnknownPropertyError when the schema has no such property
+     */
+    setElasticValue(name: string, value: unknown): void {
+        if (this[ELASTIC].setValue(name, value) === false) {
+            throw new UnknownPropertyError(`Setting unknown elastic property: ${this.constructor.name}::${name}`);
+        }
     }
 
     protected override magicGet(name: string): unknown {
