@@ -382,19 +382,29 @@ export class Elastic {
             this.setSchemaId(value);
             isHandled = true;
         } else {
-            this.ensureDeserialized();
-            this.ensureInitialized();
-
-            const elasticName = this.nameOf(name);
-
-            if (elasticName !== null) {
-                this.attributeValues.set(elasticName, { value, encoded: null });
-                this.dirty = true;
-                isHandled = true;
-            }
+            isHandled = this.setValue(name, value);
         }
 
         return isHandled;
+    }
+
+    /**
+     * Set an elastic property.
+     *
+     * @returns whether the schema has the property
+     */
+    setValue(name: string, value: unknown): boolean {
+        this.ensureDeserialized();
+        this.ensureInitialized();
+
+        const elasticName = this.nameOf(name);
+
+        if (elasticName !== null) {
+            this.attributeValues.set(elasticName, { value, encoded: null });
+            this.dirty = true;
+        }
+
+        return elasticName !== null;
     }
 
     /**

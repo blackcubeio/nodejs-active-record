@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { InvalidConfigError } from '../src/active-record.errors';
+import { InvalidConfigError, UnknownPropertyError } from '../src/active-record.errors';
 import type { ICache } from '../src/cache.interfaces';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';
@@ -502,6 +502,35 @@ dbDescribe('ElasticTraitCest', () => {
         expect(model.getPropertyPlaceholder('subject')).toBe('Model-defined placeholder');
         expect(model.getPropertyPlaceholder('message')).toBe('Hello, I would like...');
         expect(model.getPropertyPlaceholder('internal')).toBe('');
+    });
+
+    describe('a name the model and the schema both have', () => {
+        it('writes the elastic property by setElasticValue(), and leaves the one of the model', async () => {
+            await ensureTestData();
+            const titledSchemaId = await schema('TitledSchema', JSON.stringify({
+                type: 'object',
+                properties: {
+                    title: { type: 'string' },
+                    description: { type: 'string' },
+                },
+            }));
+
+            await ElasticSchemaCache.clearSchemaCache();
+            await ElasticSchemaCache.preloadAllSchemas();
+
+            const model = withSchema(new TestModel(), titledSchemaId);
+
+            model.setTitle('Of the model');
+            model.setElasticValue('title', 'Of the schema');
+            model.setElasticValue('DESCRIPTION', 'Whatever the case');
+            await model.insert();
+
+            const loaded = await one(model.getId()) as TestModel;
+
+            expect(loaded.getTitle()).toBe('Of the model');
+            expect(loaded.getElasticValues()).toEqual({ title: 'Of the schema', description: 'Whatever the case' });
+            expect(() => loaded.setElasticValue('unknown', 'value')).toThrow(UnknownPropertyError);
+        });
     });
 
     describe('the cache of the schemas', () => {

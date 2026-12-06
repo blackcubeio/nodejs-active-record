@@ -368,6 +368,8 @@ await archived.save();
 - An elastic property that bears the name of a method of the model (`link`, `save`…) is written by
   `set(name, value)` and read by `get(name)`: as a property, the name gives the method, and writing it raises an
   error.
+- An elastic property that bears the name of a property the model declares (`name`, `title`…) is written by
+  `setElasticValue(name, value)` and read in `getElasticValues()`: the name itself is the property of the model.
 - A relation is read by `await model.relation(name)`; its name gives it once it is read.
 - A scope is called by a method the query class declares, with an object: `active({ active: false })`.
 - `model.get(name)` of a model with elastic properties gives an elastic property too.
