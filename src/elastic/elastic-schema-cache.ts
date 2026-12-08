@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpStrtolower } from '@blackcube/php-js-toolkit';
+import { phpStrtolower } from '@blackcube/php-compat';
 import { InvalidConfigError } from '../active-record.errors';
 import type { ICache } from '../cache.interfaces';
 import { MemoryCache } from '../memory-cache';

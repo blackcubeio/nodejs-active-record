@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpNumber } from '@blackcube/php-js-toolkit';
+import { phpNumber } from '@blackcube/php-compat';
 import {
     ColumnType,
     In,

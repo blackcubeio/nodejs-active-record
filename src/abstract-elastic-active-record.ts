@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpUcfirst } from '@blackcube/php-js-toolkit';
+import { phpUcfirst } from '@blackcube/php-compat';
 import type { IRow, TableSchema } from '@blackcube/query';
 import type { ValidateFunction } from 'ajv';
 import type { AbstractActiveRecord } from './active-record';

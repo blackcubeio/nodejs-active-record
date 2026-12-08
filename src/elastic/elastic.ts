@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpInteger, phpJsonEncode, phpJsonMembers, phpLcfirst, phpStrtolower, phpUcfirst } from '@blackcube/php-js-toolkit';
+import { phpInteger, phpJsonEncode, phpJsonMembers, phpLcfirst, phpStrtolower, phpUcfirst } from '@blackcube/php-compat';
 import type { ValidateFunction } from 'ajv';
 import { ElasticSchemaCache, type IElasticAttributeNames } from './elastic-schema-cache';
 import { createSchemaReader } from './schema-reader';

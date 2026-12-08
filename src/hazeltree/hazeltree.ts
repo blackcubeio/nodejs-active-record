@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpFloatval, phpInteger, phpLcfirst } from '@blackcube/php-js-toolkit';
+import { phpFloatval, phpInteger, phpLcfirst } from '@blackcube/php-compat';
 import { type Connection, type ICondition, InvalidArgumentError } from '@blackcube/query';
 import type { IProperties } from '../active-record.interfaces';
 import { InvalidItemConfigurationError } from './hazeltree.errors';
