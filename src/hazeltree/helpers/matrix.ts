@@ -10,7 +10,7 @@ import {
     phpIntdiv,
     phpMultiply,
     phpSubtract,
-} from '@blackcube/php-compat';
+} from '@blackcube/nodejs-php-compat';
 import type { IMatrixData, IMatrixValue } from '../hazeltree.interfaces';
 
 /**

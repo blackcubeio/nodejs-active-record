@@ -11,7 +11,7 @@ import type { IArrayable } from './traits.interfaces';
  * `@Arrayable()` carries this key here. It is a registered symbol: the same one from the ES module and from the
  * CommonJS build of the package.
  */
-export const ARRAYABLE: unique symbol = Symbol.for('@blackcube/active-record.arrayable');
+export const ARRAYABLE: unique symbol = Symbol.for('@blackcube/nodejs-active-record.arrayable');
 
 /**
  * Whether a value converts itself to an object of values.

@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { PHP_ASCII_SPACE, phpStrtoupper } from '@blackcube/php-compat';
-import { Expression, type ICondition, type IExpression, type IParams, isExpression, keyedList, type SortDirection } from '@blackcube/query';
+import { PHP_ASCII_SPACE, phpStrtoupper } from '@blackcube/nodejs-php-compat';
+import { Expression, type ICondition, type IExpression, type IParams, isExpression, keyedList, type SortDirection } from '@blackcube/nodejs-query';
 import type { AbstractElasticActiveRecord } from './abstract-elastic-active-record';
 import { AbstractScopableQuery } from './abstract-scopable-query';
 import type { AbstractActiveRecord } from './active-record';

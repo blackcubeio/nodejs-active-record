@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type ICondition, type IJoin, LogicError } from '@blackcube/query';
+import { type ICondition, type IJoin, LogicError } from '@blackcube/nodejs-query';
 import type { ActiveQuery, IRelationSetter } from '../active-query';
 import type { AbstractActiveRecord } from '../active-record';
 import type { JoinWith } from '../join-with';

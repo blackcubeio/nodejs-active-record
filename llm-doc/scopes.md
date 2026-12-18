@@ -4,7 +4,7 @@ Files: `src/active-query.ts` (`ActiveQuery`, `:96`), `src/abstract-scopable-quer
 
 ## `ActiveQuery<TModel>`
 
-A `Query` of `@blackcube/query` — same clauses, same conditions (see its `llm-doc`) — built for a model class: `Model.query()` or `new ActiveQuery(Model)`. `from` is the table of the model.
+A `Query` of `@blackcube/nodejs-query` — same clauses, same conditions (see its `llm-doc`) — built for a model class: `Model.query()` or `new ActiveQuery(Model)`. `from` is the table of the model.
 
 | Method | Returns / does |
 |---|---|

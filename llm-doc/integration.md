@@ -8,7 +8,7 @@
 ## Installation
 
 ```bash
-npm install @blackcube/active-record @blackcube/query
+npm install @blackcube/nodejs-active-record @blackcube/nodejs-query
 ```
 
 `tsconfig.json`: `"experimentalDecorators": true` — the decorators are the legacy TypeScript ones, the form NestJS uses.
@@ -16,8 +16,8 @@ npm install @blackcube/active-record @blackcube/query
 ## Connection (`src/connection-provider.ts`)
 
 ```typescript
-import { Connection } from '@blackcube/query';
-import { ConnectionProvider } from '@blackcube/active-record';
+import { Connection } from '@blackcube/nodejs-query';
+import { ConnectionProvider } from '@blackcube/nodejs-active-record';
 
 ConnectionProvider.set(new Connection({ url: process.env.DB_URL as string, tablePrefix: process.env.DB_TABLE_PREFIX ?? '' }));
 ```
@@ -37,8 +37,8 @@ Set the connection before the first model is used; close it (`await connection.c
 A query of models given as the **value of a condition** is built only when its class is registered on the query builder of the connection (measured on the build, 2026-12-09):
 
 ```typescript
-import { QueryExpressionBuilder } from '@blackcube/query';
-import { ActiveQuery } from '@blackcube/active-record';
+import { QueryExpressionBuilder } from '@blackcube/nodejs-query';
+import { ActiveQuery } from '@blackcube/nodejs-active-record';
 
 Article.query().andWhere(['in', 'id', Tag.query().select('articleId')]);
 // NotSupportedError: Expression of class ActiveQuery can not be built in QueryBuilder
@@ -100,5 +100,5 @@ A model with its own query class overrides `static query()` (`scopes.md`).
 | `yiisoft/cache` | `ICache` (`get`, `set`, `delete`) |
 | schemas kept for the process | kept an hour, in a cache that can be dropped from outside |
 | uninitialized typed property | `undefined` |
-| `IntegrityException` | `QueryError` of `@blackcube/query` |
+| `IntegrityException` | `QueryError` of `@blackcube/nodejs-query` |
 | `RepositoryTrait`, `PrivatePropertiesTrait`, `MagicComposeActiveRecordTrait`, the migration of the schema table | not in the package |

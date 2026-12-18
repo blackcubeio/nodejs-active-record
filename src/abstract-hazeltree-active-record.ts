@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { phpUcfirst } from '@blackcube/php-compat';
-import type { IRow } from '@blackcube/query';
+import { phpUcfirst } from '@blackcube/nodejs-php-compat';
+import type { IRow } from '@blackcube/nodejs-query';
 import type { ActiveQuery, IModelSource } from './active-query';
 import type { AbstractActiveRecord } from './active-record';
 import type { IProperties } from './active-record.interfaces';

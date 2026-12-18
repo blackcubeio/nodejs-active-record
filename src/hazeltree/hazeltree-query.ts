@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type ICondition, type IFrom, type IOrderBy, SortDirection } from '@blackcube/query';
+import { type ICondition, type IFrom, type IOrderBy, SortDirection } from '@blackcube/nodejs-query';
 import { HazeltreeDirection, HazeltreeScope } from './hazeltree.enums';
 import type { IHazeltreeNavigation, IHazeltreeNode } from './hazeltree.interfaces';
 import { TreeHelper } from './helpers/tree-helper';

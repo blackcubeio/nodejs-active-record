@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { SortDirection } from '@blackcube/query';
+import { SortDirection } from '@blackcube/nodejs-query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';
 import { ElasticSchemaCache } from '../src/elastic/elastic-schema-cache';

@@ -10,7 +10,7 @@ import type { ICustomTableName } from './traits.interfaces';
 /**
  * Where a model keeps the name of its table.
  */
-const TABLE_NAME: unique symbol = Symbol.for('@blackcube/active-record.table-name');
+const TABLE_NAME: unique symbol = Symbol.for('@blackcube/nodejs-active-record.table-name');
 
 /**
  * A model that may keep the name of its table.

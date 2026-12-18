@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Connection, type IStatementResult, type Param } from '@blackcube/query';
+import { Connection, type IStatementResult, type Param } from '@blackcube/nodejs-query';
 
 /**
  * Whether the suite has a test database: `DB_URL`, read from `.env` (see `.env.example`).

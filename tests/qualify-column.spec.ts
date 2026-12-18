@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Expression } from '@blackcube/query';
+import { Expression } from '@blackcube/nodejs-query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { dbDescribe, testConnection, type TestConnection } from './support/database-helper';
 import { createTables, dropTables, type IScopableMeasure, scopableMeasure } from './support/scopable-measure';

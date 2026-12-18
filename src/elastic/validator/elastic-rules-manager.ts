@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isPlainObject } from '@blackcube/php-compat';
+import { isPlainObject } from '@blackcube/nodejs-php-compat';
 import type { Ajv } from 'ajv';
 import { createSchemaReader } from '../schema-reader';
 import { JsonSchemaRuleMapper } from './json-schema-rule-mapper';

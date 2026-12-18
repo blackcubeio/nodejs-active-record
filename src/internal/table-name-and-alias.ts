@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { isExpression, type IExpression, LogicError } from '@blackcube/query';
+import { isExpression, type IExpression, LogicError } from '@blackcube/nodejs-query';
 import type { ActiveQuery } from '../active-query';
 
 /**

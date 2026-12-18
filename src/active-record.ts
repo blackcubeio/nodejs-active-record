@@ -17,7 +17,7 @@ import {
     keyedList,
     LogicError,
     type TableSchema,
-} from '@blackcube/query';
+} from '@blackcube/nodejs-query';
 import { ActiveQuery, type IModelSource } from './active-query';
 import { InvalidCallError, InvalidConfigError } from './active-record.errors';
 import type {
@@ -36,7 +36,7 @@ import { isOptimisticLock, OptimisticLockError } from './optimistic-lock';
 /**
  * Where a model keeps what is not a property: a key no column of a table can have.
  */
-const RECORD: unique symbol = Symbol('@blackcube/active-record.record');
+const RECORD: unique symbol = Symbol('@blackcube/nodejs-active-record.record');
 
 /**
  * What a model keeps beside its properties.

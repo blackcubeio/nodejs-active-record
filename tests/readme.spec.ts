@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { SortDirection } from '@blackcube/query';
+import { SortDirection } from '@blackcube/nodejs-query';
 import { AbstractElasticActiveRecord } from '../src/abstract-elastic-active-record';
 import { AbstractElasticQuery } from '../src/abstract-elastic-query';
 import { AbstractHazeltreeActiveRecord } from '../src/abstract-hazeltree-active-record';
