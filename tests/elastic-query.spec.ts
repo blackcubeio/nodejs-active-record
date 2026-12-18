@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Expression, type IParams, SortDirection } from '@blackcube/query';
+import { Expression, type IParams, SortDirection } from '@blackcube/nodejs-query';
 import type { IActiveRecordConstructor } from '../src/active-record.interfaces';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type IIndexBy, type IRow, SortDirection } from '@blackcube/query';
+import { type IIndexBy, type IRow, SortDirection } from '@blackcube/nodejs-query';
 import { ActiveQuery } from '../src/active-query';
 import { AbstractActiveRecord, ActiveRecord } from '../src/active-record';
 import { ConnectionProvider } from '../src/connection-provider';

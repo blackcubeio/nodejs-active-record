@@ -67,7 +67,7 @@ class Product extends AbstractElasticActiveRecord {
 | a property changed, schema set | the properties of the schema only |
 | a property changed, no schema | every value |
 
-A value that was not set again is rewritten the way PHP rewrites it (`phpJsonMembers()` of `@blackcube/php-compat`): `{}` becomes `[]`, `2.50` becomes `2.5`, keys keep their order, an integer keeps all its digits. Example (README, played by `tests/readme.spec.ts`): `sku = 'A-12'`, `price = 25.5` → `_extras` holds `{"sku":"A-12","price":25.5}`.
+A value that was not set again is rewritten the way PHP rewrites it (`phpJsonMembers()` of `@blackcube/nodejs-php-compat`): `{}` becomes `[]`, `2.50` becomes `2.5`, keys keep their order, an integer keeps all its digits. Example (README, played by `tests/readme.spec.ts`): `sku = 'A-12'`, `price = 25.5` → `_extras` holds `{"sku":"A-12","price":25.5}`.
 
 ## Metadata
 

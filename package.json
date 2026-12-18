@@ -1,7 +1,7 @@
 {
-    "name": "@blackcube/active-record",
+    "name": "@blackcube/nodejs-active-record",
     "version": "1.0.0-beta01",
-    "description": "Blackcube active record: models and queries of models on @blackcube/query, named scopes, Elastic (dynamic properties of a JSON column) and Hazeltree (trees on rational numbers)",
+    "description": "Blackcube active record: models and queries of models on @blackcube/nodejs-query, named scopes, Elastic (dynamic properties of a JSON column) and Hazeltree (trees on rational numbers)",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
     "type": "module",
@@ -19,8 +19,8 @@
         "dist"
     ],
     "dependencies": {
-        "@blackcube/php-compat": "^1.0.0-beta07",
-        "@blackcube/query": "^1.0.0-beta01",
+        "@blackcube/nodejs-php-compat": "^1.0.0-beta07",
+        "@blackcube/nodejs-query": "^1.0.0-beta01",
         "ajv": "^8.20.0"
     },
     "devDependencies": {

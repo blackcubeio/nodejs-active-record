@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type IRow, keyedList } from '@blackcube/query';
+import { type IRow, keyedList } from '@blackcube/nodejs-query';
 import { ActiveQuery } from '../src/active-query';
 import type { AbstractActiveRecord } from '../src/active-record';
 import { InvalidCallError } from '../src/active-record.errors';

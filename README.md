@@ -1,6 +1,6 @@
-# @blackcube/active-record
+# @blackcube/nodejs-active-record
 
-The models of Blackcube for Node, on `@blackcube/query`: a row of a table as an object, queries that give models,
+The models of Blackcube for Node, on `@blackcube/nodejs-query`: a row of a table as an object, queries that give models,
 relations and events — with the three building blocks of Blackcube: named scopes, Elastic (dynamic properties
 described by a JSON Schema and stored in one JSON column) and Hazeltree (trees on rational numbers). It is the port
 of `yiisoft/active-record` and of `blackcube/active-record`: the same method names, the same SQL, the same rows. A
@@ -9,7 +9,7 @@ database written by the PHP is read by Node, and the other way round. No framewo
 ## Installation
 
 ```bash
-npm install @blackcube/active-record @blackcube/query
+npm install @blackcube/nodejs-active-record @blackcube/nodejs-query
 ```
 
 The decorators are the ones of TypeScript: `"experimentalDecorators": true` in `tsconfig.json`.
@@ -17,8 +17,8 @@ The decorators are the ones of TypeScript: `"experimentalDecorators": true` in `
 ## Connection
 
 ```typescript
-import { Connection } from '@blackcube/query';
-import { ConnectionProvider } from '@blackcube/active-record';
+import { Connection } from '@blackcube/nodejs-query';
+import { ConnectionProvider } from '@blackcube/nodejs-active-record';
 
 ConnectionProvider.set(new Connection({ url: 'mysql://login:password@127.0.0.1:3306/blackcube' }));
 ```
@@ -28,7 +28,7 @@ Every model takes this connection; `ConnectionProvider.set(connection, 'archive'
 ## Models
 
 ```typescript
-import { ActiveRecord } from '@blackcube/active-record';
+import { ActiveRecord } from '@blackcube/nodejs-active-record';
 
 class Contact extends ActiveRecord {
     id?: number;
@@ -60,7 +60,7 @@ neither read nor written yet, `await model.readTableSchema()` first.
 
 ## Queries
 
-A query of models is a query of `@blackcube/query` — same conditions, same methods — that gives models.
+A query of models is a query of `@blackcube/nodejs-query` — same conditions, same methods — that gives models.
 
 ```typescript
 const contact = await Contact.query().where({ id: 12 }).one();          // a Contact, or null
@@ -82,7 +82,7 @@ for await (const model of Contact.query().each()) {
 relations as properties. A `declare` tells TypeScript about them without creating a member.
 
 ```typescript
-import { type ActiveQuery, MagicActiveRecord } from '@blackcube/active-record';
+import { type ActiveQuery, MagicActiveRecord } from '@blackcube/nodejs-active-record';
 
 class Customer extends MagicActiveRecord {
     declare readonly displayName: string;
@@ -377,7 +377,7 @@ await archived.save();
   writes its own properties whatever they are declared. A field written `#name` is out of its reach: a column is
   not to be declared so.
 - The validation rules are plain objects: applying them belongs to the package of a framework.
-- An error of the database is a `QueryError` of `@blackcube/query`.
+- An error of the database is a `QueryError` of `@blackcube/nodejs-query`.
 - Not ported: `RepositoryTrait`, the migration of the table of the schemas, `MagicComposeActiveRecordTrait`.
 
 ## Scripts

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { LogicError } from '@blackcube/query';
+import { LogicError } from '@blackcube/nodejs-query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { Detail, type EachTestQuery, Label, Owner, OwnerLabel } from './support/batched-eager-models';
 import { dbDescribe, testConnection, type TestConnection } from './support/database-helper';

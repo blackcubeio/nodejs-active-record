@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { InvalidArgumentError, SortDirection } from '@blackcube/query';
+import { InvalidArgumentError, SortDirection } from '@blackcube/nodejs-query';
 import { ActiveQuery } from '../src/active-query';
 import { ConnectionProvider } from '../src/connection-provider';
 import { InvalidItemConfigurationError } from '../src/hazeltree/hazeltree.errors';

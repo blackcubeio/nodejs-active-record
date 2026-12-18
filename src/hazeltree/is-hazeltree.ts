@@ -10,7 +10,7 @@ import type { IHazeltreeNode } from './hazeltree.interfaces';
  * The mark of a node of a tree. The PHP tests `instanceof HazeltreeInterface`; a model that is a node carries this
  * key here. It is a registered symbol: the same one from the ES module and from the CommonJS build of the package.
  */
-export const HAZELTREE: unique symbol = Symbol.for('@blackcube/active-record.hazeltree');
+export const HAZELTREE: unique symbol = Symbol.for('@blackcube/nodejs-active-record.hazeltree');
 
 /**
  * Whether a value is a node of a tree.

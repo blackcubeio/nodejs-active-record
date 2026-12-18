@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { Connection } from '@blackcube/query';
+import type { Connection } from '@blackcube/nodejs-query';
 import { AbstractHazeltreeActiveRecord } from '../../../src/abstract-hazeltree-active-record';
 import { AbstractHazeltreeQuery } from '../../../src/abstract-hazeltree-query';
 import type { IModelSource } from '../../../src/active-query';

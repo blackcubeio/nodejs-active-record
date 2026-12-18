@@ -1,12 +1,12 @@
-# @blackcube/active-record — LLM index
+# @blackcube/nodejs-active-record — LLM index
 
-**Role:** the models of Blackcube for Node, on `@blackcube/query`: a row as an object, queries that give models, relations, events, plus named scopes with qualified columns, Elastic (properties described by a JSON Schema, stored in one JSON column, usable as columns in a query) and Hazeltree (trees on rational numbers: `path`, `left`, `right`, `level`). No framework. Same method names, same SQL and same stored values as the PHP packages: a database written by one is read by the other.
+**Role:** the models of Blackcube for Node, on `@blackcube/nodejs-query`: a row as an object, queries that give models, relations, events, plus named scopes with qualified columns, Elastic (properties described by a JSON Schema, stored in one JSON column, usable as columns in a query) and Hazeltree (trees on rational numbers: `path`, `left`, `right`, `level`). No framework. Same method names, same SQL and same stored values as the PHP packages: a database written by one is read by the other.
 
 ## Package card
 
 | | |
 |---|---|
-| Package | `@blackcube/active-record` |
+| Package | `@blackcube/nodejs-active-record` |
 | Entry | the package root only (`package.json:11-17`); ES module and CommonJS; 81 runtime exports (`src/index.ts`) |
 | Models | `AbstractActiveRecord`, `ActiveRecord`, `MagicActiveRecord`, `ConnectionProvider`, `isActiveRecord()`, `OptimisticLockError`, `isOptimisticLock()` |
 | Queries | `ActiveQuery`, `JoinWith`, `AbstractScopableQuery`, `ScopeParameters`, `BatchedDataReader` |
@@ -15,8 +15,8 @@
 | Hazeltree | `AbstractHazeltreeActiveRecord`, `AbstractHazeltreeQuery`, `Hazeltree`, `HazeltreeQuery`, `HazeltreeScope`, `HazeltreeDirection`, `TreeHelper`, `Matrix`, `isHazeltree()` |
 | Combined | `AbstractHazeltreeElasticActiveRecord`, `AbstractHazeltreeElasticQuery` |
 | Access decorators | `ArrayAccess`, `ArrayIterator`, `Arrayable`, `CustomConnection`, `CustomTableName`, `Factory`, `PopulateProperty`, `isArrayable()` |
-| Errors | `InvalidCallError`, `InvalidConfigError`, `UnknownPropertyError`, `UnknownScopeError`, `OptimisticLockError` (all extend `QueryError` of `@blackcube/query`), `InvalidItemConfigurationError`, `InvalidSegmentError` |
-| Requires | `@blackcube/query` ^1.0.0-beta01, `@blackcube/php-compat` ^1.0.0-beta07, `ajv` ^8.20.0 (`package.json:21-25`); TypeScript `"experimentalDecorators": true`; MySQL / MariaDB (`JSON_VALUE()`) |
+| Errors | `InvalidCallError`, `InvalidConfigError`, `UnknownPropertyError`, `UnknownScopeError`, `OptimisticLockError` (all extend `QueryError` of `@blackcube/nodejs-query`), `InvalidItemConfigurationError`, `InvalidSegmentError` |
+| Requires | `@blackcube/nodejs-query` ^1.0.0-beta01, `@blackcube/nodejs-php-compat` ^1.0.0-beta07, `ajv` ^8.20.0 (`package.json:21-25`); TypeScript `"experimentalDecorators": true`; MySQL / MariaDB (`JSON_VALUE()`) |
 | PHP counterpart | `yiisoft/active-record` + `blackcube/active-record` |
 | License | BSD-3-Clause |
 

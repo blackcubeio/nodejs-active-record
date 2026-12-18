@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { IRow } from '@blackcube/query';
+import type { IRow } from '@blackcube/nodejs-query';
 import type { ValidateFunction } from 'ajv';
 
 /**

@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { phpUcfirst } from '@blackcube/php-compat';
-import type { IRow, TableSchema } from '@blackcube/query';
+import { phpUcfirst } from '@blackcube/nodejs-php-compat';
+import type { IRow, TableSchema } from '@blackcube/nodejs-query';
 import type { ValidateFunction } from 'ajv';
 import type { AbstractActiveRecord } from './active-record';
 import { UnknownPropertyError } from './active-record.errors';
@@ -17,7 +17,7 @@ import { MagicActiveRecord } from './magic-active-record';
 /**
  * Where a model keeps its elastic properties: a key no column of a table and no property of a schema can have.
  */
-export const ELASTIC: unique symbol = Symbol('@blackcube/active-record.elastic');
+export const ELASTIC: unique symbol = Symbol('@blackcube/nodejs-active-record.elastic');
 
 /**
  * A model with elastic properties (`Blackcube\ActiveRecord\AbstractElasticActiveRecord`, `ElasticTrait`): beside

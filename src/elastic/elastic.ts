@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpInteger, phpJsonEncode, phpJsonMembers, phpLcfirst, phpStrtolower, phpUcfirst } from '@blackcube/php-compat';
+import { phpInteger, phpJsonEncode, phpJsonMembers, phpLcfirst, phpStrtolower, phpUcfirst } from '@blackcube/nodejs-php-compat';
 import type { ValidateFunction } from 'ajv';
 import { ElasticSchemaCache, type IElasticAttributeNames } from './elastic-schema-cache';
 import { createSchemaReader } from './schema-reader';
@@ -12,7 +12,7 @@ import { createSchemaReader } from './schema-reader';
 /**
  * What an elastic lookup gives for a name that is not one of the elastic properties: the model looks further.
  */
-export const UNHANDLED: unique symbol = Symbol('@blackcube/active-record.elastic.unhandled');
+export const UNHANDLED: unique symbol = Symbol('@blackcube/nodejs-active-record.elastic.unhandled');
 
 /**
  * What takes the error of a schema that cannot be read.

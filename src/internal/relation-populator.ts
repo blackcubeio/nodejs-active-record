@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { phpNumber } from '@blackcube/php-compat';
-import type { IIndexBy, IKeyedList, IRow } from '@blackcube/query';
+import { phpNumber } from '@blackcube/nodejs-php-compat';
+import type { IIndexBy, IKeyedList, IRow } from '@blackcube/nodejs-query';
 import type { ActiveQuery } from '../active-query';
 import type { AbstractActiveRecord, IRelatedRecords } from '../active-record';
 import type { ILink } from '../active-record.interfaces';

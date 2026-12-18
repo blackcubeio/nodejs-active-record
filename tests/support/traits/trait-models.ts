@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { SortDirection } from '@blackcube/query';
+import { SortDirection } from '@blackcube/nodejs-query';
 import type { ActiveQuery } from '../../../src/active-query';
 import { ActiveRecord } from '../../../src/active-record';
 import { MagicActiveRecord } from '../../../src/magic-active-record';

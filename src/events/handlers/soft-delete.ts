@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Equals } from '@blackcube/query';
+import { Equals } from '@blackcube/nodejs-query';
 import { AfterCreateQuery } from '../after-create-query';
 import { BeforeDelete } from '../before-delete';
 import type { IEventHandler, IEventHandlersDecorator, IEventValue } from '../events.interfaces';

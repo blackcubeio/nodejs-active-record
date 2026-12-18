@@ -8,10 +8,10 @@ import type { AbstractActiveRecord } from './active-record';
 
 /**
  * The mark of a model. The PHP tests `instanceof ActiveRecordInterface`; a model carries this key here, as an
- * expression of `@blackcube/query` carries its own. It is a registered symbol: the same one from the ES module and
+ * expression of `@blackcube/nodejs-query` carries its own. It is a registered symbol: the same one from the ES module and
  * from the CommonJS build of the package.
  */
-export const ACTIVE_RECORD: unique symbol = Symbol.for('@blackcube/active-record.active-record');
+export const ACTIVE_RECORD: unique symbol = Symbol.for('@blackcube/nodejs-active-record.active-record');
 
 /**
  * Whether a value is a model.

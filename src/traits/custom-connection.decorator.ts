@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { Connection } from '@blackcube/query';
+import type { Connection } from '@blackcube/nodejs-query';
 import type { AbstractActiveRecord } from '../active-record';
 import { ConnectionProvider } from '../connection-provider';
 import type { ICustomConnection } from './traits.interfaces';
@@ -12,7 +12,7 @@ import type { ICustomConnection } from './traits.interfaces';
 /**
  * Where a model keeps the name of its connection.
  */
-const CONNECTION_NAME: unique symbol = Symbol.for('@blackcube/active-record.connection-name');
+const CONNECTION_NAME: unique symbol = Symbol.for('@blackcube/nodejs-active-record.connection-name');
 
 /**
  * A model that may keep the name of its connection.
