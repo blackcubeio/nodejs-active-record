@@ -19,7 +19,7 @@
         "dist"
     ],
     "dependencies": {
-        "@blackcube/php-js-toolkit": "^1.0.0-beta07",
+        "@blackcube/php-compat": "^1.0.0-beta07",
         "@blackcube/query": "^1.0.0-beta01",
         "ajv": "^8.20.0"
     },

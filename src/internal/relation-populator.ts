@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpNumber } from '@blackcube/php-js-toolkit';
+import { phpNumber } from '@blackcube/php-compat';
 import type { IIndexBy, IKeyedList, IRow } from '@blackcube/query';
 import type { ActiveQuery } from '../active-query';
 import type { AbstractActiveRecord, IRelatedRecords } from '../active-record';

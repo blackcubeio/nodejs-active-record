@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpUcfirst } from '@blackcube/php-js-toolkit';
+import { phpUcfirst } from '@blackcube/php-compat';
 import type { IRow } from '@blackcube/query';
 import { AbstractElasticActiveRecord, ELASTIC } from './abstract-elastic-active-record';
 import type { ActiveQuery, IModelSource } from './active-query';
