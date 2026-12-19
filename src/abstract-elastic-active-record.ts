@@ -39,6 +39,8 @@ export const ELASTIC: unique symbol = Symbol('@blackcube/nodejs-active-record.el
  * The names of the elastic properties are read without their case. A name the model declares — a column, a method —
  * is the one of the model: an elastic property of the same name is read by `getElasticValues()` and written by
  * `setElasticValue()`. The JSON column itself is read-only from outside, unless `protectElastic(false)` is called.
+ * Every column of the table is declared on the model: a column it does not declare is refused when a row is read
+ * (`UnknownPropertyError`), as in PHP.
  *
  * The schemas are read with the schema of the table: by `readTableSchema()` and by every method that reads or writes
  * the table. Reading an elastic property of a model that has a schema before that raises an error.
@@ -203,18 +205,22 @@ export abstract class AbstractElasticActiveRecord extends MagicActiveRecord impl
 
     /**
      * Set the value of a property: by the setter of the model when it has one, as the JSON column or the id of the
-     * schema, as an elastic property when the model does not declare the name, on the model itself otherwise.
+     * schema, on the model when it declares the name, as an elastic property otherwise. A name that is none of them
+     * does not exist, as in PHP: a column of the table the model does not declare is refused when a row is read.
+     *
+     * @throws UnknownPropertyError for a name the model does not declare and the schema does not have
      */
     protected override populateProperty(name: string, value: unknown): void {
         const setter = this.method(`set${phpUcfirst(name)}`);
 
         if (setter !== null) {
             setter.call(this, value);
-        } else if (
-            this[ELASTIC].populateProperty(name, value) === false
-            && (Object.hasOwn(this, name) === true || this[ELASTIC].set(name, value) === false)
-        ) {
-            super.populateProperty(name, value);
+        } else if (this[ELASTIC].populateProperty(name, value) === false) {
+            if (Object.hasOwn(this, name) === true) {
+                super.populateProperty(name, value);
+            } else if (this[ELASTIC].set(name, value) === false) {
+                throw new UnknownPropertyError(`Setting unknown property: ${this.constructor.name}::${name}`);
+            }
         }
     }
 
