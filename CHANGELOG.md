@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ## [1.0.0] - 2026-12-19
 
-Initial release, published as `@blackcube/nodejs-active-record`. It follows the beta named `@blackcube/active-record`.
+Initial release.
 
 - The port of `yiisoft/active-record` on `@blackcube/nodejs-query`: `ActiveRecord`, `MagicActiveRecord` (relations
   and getters as properties, events), `ActiveQuery` (`one`, `all`, `each`, `batch`, `asArray`, `findByPk`, `with`,
