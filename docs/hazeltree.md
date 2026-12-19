@@ -42,7 +42,7 @@ AbstractHazeltreeQuery        — tree navigation (children, parent, siblings, r
 ### Model
 
 ```typescript
-import { type AbstractActiveRecord, AbstractHazeltreeActiveRecord, type IModelSource } from '@blackcube/nodejs-active-record';
+import { type AbstractActiveRecord, AbstractHazeltreeActiveRecord, type IModelSource } from '@blackcube/active-record';
 
 class Menu extends AbstractHazeltreeActiveRecord {
     protected id?: number;
@@ -65,7 +65,7 @@ class Menu extends AbstractHazeltreeActiveRecord {
 ### Query class
 
 ```typescript
-import { type AbstractActiveRecord, AbstractHazeltreeQuery } from '@blackcube/nodejs-active-record';
+import { type AbstractActiveRecord, AbstractHazeltreeQuery } from '@blackcube/active-record';
 
 class MenuQuery<TModel extends AbstractActiveRecord = AbstractActiveRecord> extends AbstractHazeltreeQuery<TModel> {
     // scopes, etc.
@@ -207,7 +207,7 @@ const wouldExceed = await node.wouldExceedMaxLevel(target, 'into', 5);
 For models that need both tree structure and dynamic attributes:
 
 ```typescript
-import { AbstractHazeltreeElasticActiveRecord, AbstractHazeltreeElasticQuery } from '@blackcube/nodejs-active-record';
+import { AbstractHazeltreeElasticActiveRecord, AbstractHazeltreeElasticQuery } from '@blackcube/active-record';
 
 class Content extends AbstractHazeltreeElasticActiveRecord {
 }

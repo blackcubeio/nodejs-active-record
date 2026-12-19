@@ -14,7 +14,7 @@ import type {
     IRow,
     Query,
     TableSchema,
-} from '@blackcube/nodejs-query';
+} from '@blackcube/query';
 
 /**
  * The values of the properties of a model, by name.
@@ -456,7 +456,7 @@ export interface IActiveRecord {
 
 /**
  * A query that gives models: the ones of a class, or the ones a relation links to a model
- * (`Yiisoft\ActiveRecord\ActiveQueryInterface`). It is a `Query` of `@blackcube/nodejs-query`.
+ * (`Yiisoft\ActiveRecord\ActiveQueryInterface`). It is a `Query` of `@blackcube/query`.
  */
 export interface IActiveQuery extends Query {
     /**

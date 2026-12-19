@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { QueryError } from '@blackcube/nodejs-query';
+import { QueryError } from '@blackcube/query';
 
 /**
  * A model that holds the version of its row (`Yiisoft\ActiveRecord\OptimisticLockInterface`): `update()` and

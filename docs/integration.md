@@ -5,7 +5,7 @@
 ### Setting up a query class
 
 ```typescript
-import { type AbstractActiveRecord, AbstractScopableQuery, ActiveRecord, type IModelSource } from '@blackcube/nodejs-active-record';
+import { type AbstractActiveRecord, AbstractScopableQuery, ActiveRecord, type IModelSource } from '@blackcube/active-record';
 
 class ProductQuery<TModel extends AbstractActiveRecord = AbstractActiveRecord> extends AbstractScopableQuery<TModel> {
     active(parameters: { active?: boolean } = {}): this {
@@ -50,12 +50,12 @@ await Product.query().atDate({ date: '2025-06-01' }).available().all();
 
 ### Subquery support (expression builders)
 
-The query builder of `@blackcube/nodejs-query` builds only its own `Query` class as a sub-query. Any query of models
+The query builder of `@blackcube/query` builds only its own `Query` class as a sub-query. Any query of models
 throws `NotSupportedError` when used as a subquery. Register your query classes where the connection is created:
 
 ```typescript
-import { QueryExpressionBuilder } from '@blackcube/nodejs-query';
-import { ActiveQuery } from '@blackcube/nodejs-active-record';
+import { QueryExpressionBuilder } from '@blackcube/query';
+import { ActiveQuery } from '@blackcube/active-record';
 
 connection.getQueryBuilder().setExpressionBuilders(new Map([
     [ActiveQuery, QueryExpressionBuilder],
@@ -149,7 +149,7 @@ class ContentQuery<TModel extends AbstractHazeltreeElasticActiveRecord = Abstrac
 For models that only need a row to fill their properties through their setters, without Elastic or Hazeltree:
 
 ```typescript
-import { ActiveRecord, PopulateProperty } from '@blackcube/nodejs-active-record';
+import { ActiveRecord, PopulateProperty } from '@blackcube/active-record';
 
 @PopulateProperty()
 class SimpleModel extends ActiveRecord {

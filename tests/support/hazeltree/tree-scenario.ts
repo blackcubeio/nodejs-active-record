@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { Connection } from '@blackcube/nodejs-query';
+import type { Connection } from '@blackcube/query';
 import { properties } from '../elastic/elastic-models';
 import { TreeNode, TreeNodeFactory } from './tree-models';
 

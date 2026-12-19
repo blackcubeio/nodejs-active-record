@@ -18,7 +18,7 @@ import {
     keyedList,
     Query,
     type QueryBuilder,
-} from '@blackcube/nodejs-query';
+} from '@blackcube/query';
 import type { AbstractActiveRecord, IRelatedRecords } from './active-record';
 import { InvalidCallError, InvalidConfigError } from './active-record.errors';
 import type { ILink } from './active-record.interfaces';
@@ -80,7 +80,7 @@ interface IActiveQueryState {
 }
 
 /**
- * A query that gives models (`Yiisoft\ActiveRecord\ActiveQuery`): a `Query` of `@blackcube/nodejs-query` on the table of
+ * A query that gives models (`Yiisoft\ActiveRecord\ActiveQuery`): a `Query` of `@blackcube/query` on the table of
  * a model, whose rows fill models of its class.
  *
  *     const customers = await Customer.query().andWhere({ active: 1 }).orderBy('name').all();

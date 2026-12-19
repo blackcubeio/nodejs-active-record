@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { InvalidArgumentError } from '@blackcube/nodejs-query';
+import { InvalidArgumentError } from '@blackcube/query';
 import type { AbstractActiveRecord, IRelatedRecords } from '../active-record';
 import { composeMethods, isArrayValue } from '../internal/traits';
 import { isActiveRecord } from '../is-active-record';

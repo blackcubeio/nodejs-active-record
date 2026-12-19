@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpNumber } from '@blackcube/nodejs-php-compat';
+import { phpNumber } from '@blackcube/php-compat';
 import {
     ColumnType,
     In,
@@ -12,7 +12,7 @@ import {
     type IRow,
     JsonOverlaps,
     LogicError,
-} from '@blackcube/nodejs-query';
+} from '@blackcube/query';
 import type { ActiveQuery } from '../active-query';
 import type { AbstractActiveRecord } from '../active-record';
 import { isActiveRecord } from '../is-active-record';
