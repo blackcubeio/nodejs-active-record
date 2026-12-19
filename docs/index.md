@@ -1,6 +1,6 @@
 # ActiveRecord
 
-Models and queries of models on `@blackcube/nodejs-query`, scoped queries, elastic dynamic attributes, Hazeltree
+Models and queries of models on `@blackcube/query`, scoped queries, elastic dynamic attributes, Hazeltree
 nested sets — the Node port of `yiisoft/active-record` and of `blackcube/active-record`.
 
 The same method names, the same SQL, the same rows: a database written by the PHP is read by Node, and the other way
@@ -30,7 +30,7 @@ Queries are transparent.
 - Node with ES2022
 - TypeScript with `"experimentalDecorators": true`
 - MySQL/MariaDB (for JSON column support and tree queries)
-- `@blackcube/nodejs-query`, `@blackcube/nodejs-php-compat`, `ajv` — installed with the package
+- `@blackcube/query`, `@blackcube/php-compat`, `ajv` — installed with the package
 
 ## Caveats
 
@@ -76,7 +76,7 @@ much better than sequential nested sets (which update the entire tree), but it's
   writes its own properties whatever they are declared. A field written `#name` is out of its reach: a column is
   not to be declared so.
 - The validation rules are plain objects: applying them belongs to the package of a framework.
-- An error of the database is a `QueryError` of `@blackcube/nodejs-query`.
+- An error of the database is a `QueryError` of `@blackcube/query`.
 - Not ported: `RepositoryTrait`, the migration of the table of the schemas, `MagicComposeActiveRecordTrait`.
 
 ## Table of contents

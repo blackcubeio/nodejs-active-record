@@ -11,7 +11,7 @@ import type { IModelFactory } from './traits.interfaces';
 /**
  * Where a model keeps its factory.
  */
-const FACTORY: unique symbol = Symbol.for('@blackcube/nodejs-active-record.factory');
+const FACTORY: unique symbol = Symbol.for('@blackcube/active-record.factory');
 
 /**
  * A model that may keep a factory.

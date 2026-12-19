@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { QueryError } from '@blackcube/nodejs-query';
+import { QueryError } from '@blackcube/query';
 
 /**
  * A method called in the wrong way: `insert()` on a model that is not new, `update()` on a new one

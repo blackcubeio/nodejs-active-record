@@ -32,7 +32,7 @@ AbstractElasticQuery        — virtual column resolution in WHERE/ORDER BY
 ### Model
 
 ```typescript
-import { AbstractElasticActiveRecord, type IModelSource } from '@blackcube/nodejs-active-record';
+import { AbstractElasticActiveRecord, type IModelSource } from '@blackcube/active-record';
 
 class Article extends AbstractElasticActiveRecord {
     declare elasticSchemaId: number | null;
@@ -70,7 +70,7 @@ is refused when it is read (`UnknownPropertyError: Setting unknown property: Art
 ### Query class
 
 ```typescript
-import { AbstractElasticActiveRecord, AbstractElasticQuery } from '@blackcube/nodejs-active-record';
+import { AbstractElasticActiveRecord, AbstractElasticQuery } from '@blackcube/active-record';
 
 class ArticleQuery<TModel extends AbstractElasticActiveRecord = AbstractElasticActiveRecord> extends AbstractElasticQuery<TModel> {
     // scopes, etc.
@@ -124,7 +124,7 @@ on a virtual column sorts as text: `10` comes before `9`.
 ### Validation
 
 ```typescript
-import { ElasticRulesManager } from '@blackcube/nodejs-active-record';
+import { ElasticRulesManager } from '@blackcube/active-record';
 
 const rules = new ElasticRulesManager().getRules(article);
 // [{ property: 'author', rule: 'string', skipOnEmpty: true }, …]

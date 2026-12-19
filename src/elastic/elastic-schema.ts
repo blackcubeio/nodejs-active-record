@@ -5,7 +5,7 @@
  */
 
 import { access } from 'node:fs/promises';
-import { PHP_ASCII_SPACE, phpStrtolower } from '@blackcube/nodejs-php-compat';
+import { PHP_ASCII_SPACE, phpStrtolower } from '@blackcube/php-compat';
 import { ActiveQuery, type IModelSource } from '../active-query';
 import type { AbstractActiveRecord } from '../active-record';
 import { DefaultDateTimeOnInsert } from '../events/handlers/default-date-time-on-insert';

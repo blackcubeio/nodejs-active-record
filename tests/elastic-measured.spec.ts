@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Query } from '@blackcube/nodejs-query';
+import { Query } from '@blackcube/query';
 import { AbstractElasticActiveRecord } from '../src/abstract-elastic-active-record';
 import { ConnectionProvider } from '../src/connection-provider';
 import { ElasticSchema } from '../src/elastic/elastic-schema';

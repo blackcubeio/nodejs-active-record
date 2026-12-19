@@ -4,8 +4,8 @@
  * @link https://www.blackcube.io
  */
 
-import { phpFloatval, phpInteger, phpLcfirst } from '@blackcube/nodejs-php-compat';
-import { type Connection, type ICondition, InvalidArgumentError } from '@blackcube/nodejs-query';
+import { phpFloatval, phpInteger, phpLcfirst } from '@blackcube/php-compat';
+import { type Connection, type ICondition, InvalidArgumentError } from '@blackcube/query';
 import type { IProperties } from '../active-record.interfaces';
 import { InvalidItemConfigurationError } from './hazeltree.errors';
 import type { IHazeltreeNode, IHazeltreeQuery } from './hazeltree.interfaces';
@@ -16,7 +16,7 @@ import { TreeHelper } from './helpers/tree-helper';
  * Where a model keeps its place in the tree: a key no column of a table can have. It is a registered symbol: the
  * same one from the ES module and from the CommonJS build of the package.
  */
-export const TREE: unique symbol = Symbol.for('@blackcube/nodejs-active-record.tree');
+export const TREE: unique symbol = Symbol.for('@blackcube/active-record.tree');
 
 /**
  * A method of the model a tree property is read by: `getLeft()`.

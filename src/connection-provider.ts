@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type Connection, InvalidArgumentError } from '@blackcube/nodejs-query';
+import { type Connection, InvalidArgumentError } from '@blackcube/query';
 
 /**
  * The connections of the models, by name (`Yiisoft\Db\Connection\ConnectionProvider`). A model takes the default
