@@ -23,7 +23,7 @@ interface IScopeConstructor {
 **Example — an ActiveScope:**
 
 ```typescript
-import type { IActiveRecordConstructor, IScopableQuery, IScope, IScopeParameters } from '@blackcube/nodejs-active-record';
+import type { IActiveRecordConstructor, IScopableQuery, IScope, IScopeParameters } from '@blackcube/active-record';
 
 class ActiveScope implements IScope {
     static name(): string {
@@ -176,7 +176,7 @@ for await (const article of Article.query().with('tags').each()) {
 ```
 
 The reader is iterable only: `count()`, `indexBy()` and `resultCallback()` throw a `LogicError` of
-`@blackcube/nodejs-query`. Count with
+`@blackcube/query`. Count with
 `await query.count()`.
 
 ## Simple models (setter-first)

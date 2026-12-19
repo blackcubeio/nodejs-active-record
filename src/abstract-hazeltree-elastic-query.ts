@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { Query, QueryBuilder } from '@blackcube/nodejs-query';
+import type { Query, QueryBuilder } from '@blackcube/query';
 import { AbstractElasticQuery } from './abstract-elastic-query';
 import type { AbstractHazeltreeElasticActiveRecord } from './abstract-hazeltree-elastic-active-record';
 import type { AbstractActiveRecord } from './active-record';

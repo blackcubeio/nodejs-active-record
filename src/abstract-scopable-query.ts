@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type BatchQueryResult, type DataReader, Expression, type ICondition, type IParams, isExpression } from '@blackcube/nodejs-query';
+import { type BatchQueryResult, type DataReader, Expression, type ICondition, type IParams, isExpression } from '@blackcube/query';
 import { ActiveQuery } from './active-query';
 import type { AbstractActiveRecord } from './active-record';
 import { UnknownScopeError } from './active-record.errors';

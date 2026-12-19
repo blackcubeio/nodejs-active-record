@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { IIndexBy, IKeyedList, IRow } from '@blackcube/nodejs-query';
+import type { IIndexBy, IKeyedList, IRow } from '@blackcube/query';
 import type { AbstractActiveRecord } from '../active-record';
 import { isActiveRecord } from '../is-active-record';
 

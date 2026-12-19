@@ -12,7 +12,7 @@ import {
     phpModulo,
     phpMultiply,
     phpSubtract,
-} from '@blackcube/nodejs-php-compat';
+} from '@blackcube/php-compat';
 import { InvalidSegmentError } from '../hazeltree.errors';
 import type { IMatrixValue } from '../hazeltree.interfaces';
 import { Matrix } from './matrix';

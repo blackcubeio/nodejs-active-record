@@ -1,7 +1,7 @@
 # Installation
 
 ```bash
-npm install @blackcube/nodejs-active-record @blackcube/nodejs-query
+npm install @blackcube/active-record @blackcube/query
 ```
 
 ## Requirements
@@ -10,13 +10,13 @@ npm install @blackcube/nodejs-active-record @blackcube/nodejs-query
 - TypeScript with `"experimentalDecorators": true` in `tsconfig.json` — the decorators are the legacy TypeScript
   ones, the form NestJS uses
 - MySQL/MariaDB (for JSON column support and tree queries)
-- `@blackcube/nodejs-query`, `@blackcube/nodejs-php-compat`, `ajv`
+- `@blackcube/query`, `@blackcube/php-compat`, `ajv`
 
 ## Connection
 
 ```typescript
-import { Connection } from '@blackcube/nodejs-query';
-import { ConnectionProvider } from '@blackcube/nodejs-active-record';
+import { Connection } from '@blackcube/query';
+import { ConnectionProvider } from '@blackcube/active-record';
 
 ConnectionProvider.set(new Connection({ url: 'mysql://login:password@127.0.0.1:3306/blackcube', tablePrefix: '' }));
 ```

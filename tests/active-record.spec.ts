@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { InvalidArgumentError, Query, type IRow } from '@blackcube/nodejs-query';
+import { InvalidArgumentError, Query, type IRow } from '@blackcube/query';
 import { ActiveRecord } from '../src/active-record';
 import { InvalidConfigError } from '../src/active-record.errors';
 import { ConnectionProvider } from '../src/connection-provider';

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { type BatchQueryResult, DataReader, type IRow, LogicError } from '@blackcube/nodejs-query';
+import { type BatchQueryResult, DataReader, type IRow, LogicError } from '@blackcube/query';
 
 /**
  * The models of a query read by batches, given one after the other (`Blackcube\ActiveRecord\BatchedDataReader`): the

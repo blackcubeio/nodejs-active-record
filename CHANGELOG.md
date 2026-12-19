@@ -8,7 +8,7 @@ All notable changes to this project will be documented in this file.
 
 Initial release.
 
-- The port of `yiisoft/active-record` on `@blackcube/nodejs-query`: `ActiveRecord`, `MagicActiveRecord` (relations
+- The port of `yiisoft/active-record` on `@blackcube/query`: `ActiveRecord`, `MagicActiveRecord` (relations
   and getters as properties, events), `ActiveQuery` (`one`, `all`, `each`, `batch`, `asArray`, `findByPk`, `with`,
   `joinWith`, `innerJoinWith`, `via`, `viaTable`, `inverseOf`), `link` / `unlink`, the optimistic lock, the event
   handlers as decorators (`DefaultValue`, `DefaultValueOnInsert`, `DefaultDateTimeOnInsert`, `SetValueOnUpdate`,

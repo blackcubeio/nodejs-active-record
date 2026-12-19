@@ -1,6 +1,6 @@
-# @blackcube/nodejs-active-record
+# @blackcube/active-record
 
-The models of Blackcube for Node, on `@blackcube/nodejs-query`: a row of a table as an object, queries that give models,
+The models of Blackcube for Node, on `@blackcube/query`: a row of a table as an object, queries that give models,
 relations and events — with named scopes, Elastic (dynamic properties described by a JSON Schema, stored in one JSON
 column) and Hazeltree (trees on rational numbers). The port of `yiisoft/active-record` and of `blackcube/active-record`:
 the same method names, the same SQL, the same rows. No framework. MySQL and MariaDB.
@@ -11,7 +11,7 @@ package.
 ## Installation
 
 ```bash
-npm install @blackcube/nodejs-active-record @blackcube/nodejs-query
+npm install @blackcube/active-record @blackcube/query
 ```
 
 The decorators are the ones of TypeScript: `"experimentalDecorators": true` in `tsconfig.json`.
@@ -19,8 +19,8 @@ The decorators are the ones of TypeScript: `"experimentalDecorators": true` in `
 ## Usage
 
 ```typescript
-import { Connection } from '@blackcube/nodejs-query';
-import { ActiveRecord, ConnectionProvider } from '@blackcube/nodejs-active-record';
+import { Connection } from '@blackcube/query';
+import { ActiveRecord, ConnectionProvider } from '@blackcube/active-record';
 
 ConnectionProvider.set(new Connection({ url: 'mysql://login:password@127.0.0.1:3306/blackcube' }));
 

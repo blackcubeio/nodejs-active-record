@@ -5,7 +5,7 @@ The port of `yiisoft/active-record`: the PHP package documents them for PHP, thi
 ## Models
 
 ```typescript
-import { ActiveRecord } from '@blackcube/nodejs-active-record';
+import { ActiveRecord } from '@blackcube/active-record';
 
 class Contact extends ActiveRecord {
     id?: number;
@@ -37,7 +37,7 @@ neither read nor written yet, `await model.readTableSchema()` first.
 
 ## Queries
 
-A query of models is a query of `@blackcube/nodejs-query` — same conditions, same methods — that gives models.
+A query of models is a query of `@blackcube/query` — same conditions, same methods — that gives models.
 
 ```typescript
 const contact = await Contact.query().where({ id: 12 }).one();          // a Contact, or null
@@ -59,7 +59,7 @@ for await (const model of Contact.query().each()) {
 relations as properties. A `declare` tells TypeScript about them without creating a member.
 
 ```typescript
-import { type ActiveQuery, MagicActiveRecord } from '@blackcube/nodejs-active-record';
+import { type ActiveQuery, MagicActiveRecord } from '@blackcube/active-record';
 
 class Customer extends MagicActiveRecord {
     declare readonly displayName: string;

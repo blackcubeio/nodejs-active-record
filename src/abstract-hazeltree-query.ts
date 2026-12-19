@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { Query, QueryBuilder } from '@blackcube/nodejs-query';
+import type { Query, QueryBuilder } from '@blackcube/query';
 import { AbstractScopableQuery } from './abstract-scopable-query';
 import type { AbstractActiveRecord } from './active-record';
 import { HazeltreeQuery } from './hazeltree/hazeltree-query';
