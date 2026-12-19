@@ -270,10 +270,10 @@ class Category extends AbstractHazeltreeElasticActiveRecord {
 }
 
 /**
- * The examples of the README of the package, played on a real database: what the README says they give is what
- * they give. The tables are created again before each case.
+ * The examples of the documentation (`docs/models.md`, `docs/api.md`, `llm-doc/`), played on a real database: what
+ * the documentation says they give is what they give. The tables are created again before each case.
  */
-dbDescribe('README', () => {
+dbDescribe('documentation examples', () => {
     let connection: TestConnection;
 
     const page = (name: string): Page => {

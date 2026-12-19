@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Package | `@blackcube/nodejs-active-record` |
-| Entry | the package root only (`package.json:11-17`); ES module and CommonJS; 81 runtime exports (`src/index.ts`) |
+| Entry | the package root only (`package.json:19-25`); ES module and CommonJS; 81 runtime exports (`src/index.ts`) |
 | Models | `AbstractActiveRecord`, `ActiveRecord`, `MagicActiveRecord`, `ConnectionProvider`, `isActiveRecord()`, `OptimisticLockError`, `isOptimisticLock()` |
 | Queries | `ActiveQuery`, `JoinWith`, `AbstractScopableQuery`, `ScopeParameters`, `BatchedDataReader` |
 | Events | `AbstractEvent`, 14 event classes (`BeforeInsert` … `AfterPopulate`), `EventDispatcher`, `EventDispatcherProvider`, `AttributeHandlerProvider`, decorators `DefaultValue`, `DefaultValueOnInsert`, `DefaultDateTimeOnInsert`, `SetValueOnUpdate`, `SetDateTimeOnUpdate`, `SoftDelete`, `EventHandlers` and their `…Handler` classes |
@@ -16,7 +16,7 @@
 | Combined | `AbstractHazeltreeElasticActiveRecord`, `AbstractHazeltreeElasticQuery` |
 | Access decorators | `ArrayAccess`, `ArrayIterator`, `Arrayable`, `CustomConnection`, `CustomTableName`, `Factory`, `PopulateProperty`, `isArrayable()` |
 | Errors | `InvalidCallError`, `InvalidConfigError`, `UnknownPropertyError`, `UnknownScopeError`, `OptimisticLockError` (all extend `QueryError` of `@blackcube/nodejs-query`), `InvalidItemConfigurationError`, `InvalidSegmentError` |
-| Requires | `@blackcube/nodejs-query` ^1.0.0-beta01, `@blackcube/nodejs-php-compat` ^1.0.0-beta07, `ajv` ^8.20.0 (`package.json:21-25`); TypeScript `"experimentalDecorators": true`; MySQL / MariaDB (`JSON_VALUE()`) |
+| Requires | `@blackcube/nodejs-query`, `@blackcube/nodejs-php-compat`, `ajv` ^8.20.0 (`package.json:32-36`); TypeScript `"experimentalDecorators": true`; MySQL / MariaDB (`JSON_VALUE()`) |
 | PHP counterpart | `yiisoft/active-record` + `blackcube/active-record` |
 | License | BSD-3-Clause |
 

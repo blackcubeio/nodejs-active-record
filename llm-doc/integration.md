@@ -78,13 +78,14 @@ A model with its own query class overrides `static query()` (`scopes.md`).
 
 ## Build and tests
 
-| Script | Does |
+| Script (`package.json:48-55`) | Does |
 |---|---|
 | `npm run build` | `dist/index.cjs`, `dist/index.es.js`, `dist/types/` |
 | `npm test` | Jest in ES-module mode with `--env-file-if-exists=.env` |
+| `npm publish` | `prepublishOnly`: `npm run build` first, so the published `dist/` is built from the published `src/` |
 
 - Real MySQL / MariaDB database, no mock: `.env` from `.env.example` (`DB_URL`, `DB_TABLE_PREFIX`). The suite creates and drops tables of its own, named `nodeAr…`; without `DB_URL` the cases that need a server are skipped (`dbDescribe`, `tests/support/database-helper.ts:12-17`).
-- 32 spec files, 563 tests on 2026-12-08: the Cests of the PHP package case for case, plus the replay of what PHP returned for the same calls. `tests/readme.spec.ts` plays the examples of the README.
+- 32 spec files, 565 tests on 2026-12-19: the Cests of the PHP package case for case, plus the replay of what PHP returned for the same calls. `tests/readme.spec.ts` plays the examples of `docs/models.md`, `docs/api.md` and of these pages.
 - Fixtures (`tests/support/fixtures/*.json`), measured in PHP: `php-active-record`, `php-active-query`, `php-relations`, `php-link`, `php-join-with`, `php-events` (65 steps), `php-scopable`, `php-elastic`, `php-elastic-query`, `php-elastic-rules` (56 schemas), `php-hazeltree-helpers`, `php-hazeltree-query` (78 navigations), `php-hazeltree-write` (51 scenarios, 373 steps), `php-hazeltree-elastic` (29 steps), `php-traits` (89 calls). A fixture is a measurement: never edit one to make a test pass.
 
 ## Differences of form with the PHP packages
