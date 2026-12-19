@@ -1,0 +1,180 @@
+{
+    "setup": {
+        "scope": [
+            "DROP TABLE IF EXISTS {{%nodeArScopeModels}}",
+            "CREATE TABLE {{%nodeArScopeModels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[active]] BOOLEAN NOT NULL DEFAULT true, [[languageId]] VARCHAR(10) DEFAULT NULL)"
+        ],
+        "qualify": [
+            "DROP TABLE IF EXISTS {{%nodeArQualifyJoinModels}}",
+            "DROP TABLE IF EXISTS {{%nodeArQualifyModels}}",
+            "CREATE TABLE {{%nodeArQualifyModels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[active]] BOOLEAN NOT NULL DEFAULT true, [[languageId]] VARCHAR(10) DEFAULT NULL)",
+            "CREATE TABLE {{%nodeArQualifyJoinModels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[testModelId]] BIGINT NOT NULL, [[label]] VARCHAR(255) NOT NULL, [[active]] BOOLEAN NOT NULL DEFAULT true, FOREIGN KEY ([[testModelId]]) REFERENCES {{%nodeArQualifyModels}}([[id]]))"
+        ],
+        "formulae": [
+            "DROP TABLE IF EXISTS {{%nodeArFormulaeModels}}",
+            "CREATE TABLE {{%nodeArFormulaeModels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[active]] BOOLEAN NOT NULL DEFAULT true, [[languageId]] VARCHAR(10) DEFAULT NULL)"
+        ],
+        "doc": [
+            "DROP TABLE IF EXISTS {{%nodeArDocModels}}",
+            "CREATE TABLE {{%nodeArDocModels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[title]] VARCHAR(255) NOT NULL, [[active]] BOOLEAN NOT NULL DEFAULT true, [[languageId]] VARCHAR(10) DEFAULT NULL)"
+        ],
+        "eager": [
+            "DROP TABLE IF EXISTS {{%nodeArEagerOwnerLabels}}",
+            "DROP TABLE IF EXISTS {{%nodeArEagerLabels}}",
+            "DROP TABLE IF EXISTS {{%nodeArEagerDetails}}",
+            "DROP TABLE IF EXISTS {{%nodeArEagerOwners}}",
+            "CREATE TABLE {{%nodeArEagerOwners}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL)",
+            "CREATE TABLE {{%nodeArEagerDetails}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[ownerId]] BIGINT NOT NULL, [[label]] VARCHAR(255) NOT NULL, CONSTRAINT [[fk-nodeArEagerDetails-ownerId]] FOREIGN KEY ([[ownerId]]) REFERENCES {{%nodeArEagerOwners}}([[id]]) ON DELETE CASCADE)",
+            "CREATE TABLE {{%nodeArEagerLabels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL)",
+            "CREATE TABLE {{%nodeArEagerOwnerLabels}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[ownerId]] BIGINT NOT NULL, [[labelId]] BIGINT NOT NULL, CONSTRAINT [[fk-nodeArEagerOwnerLabels-ownerId]] FOREIGN KEY ([[ownerId]]) REFERENCES {{%nodeArEagerOwners}}([[id]]) ON DELETE CASCADE, CONSTRAINT [[fk-nodeArEagerOwnerLabels-labelId]] FOREIGN KEY ([[labelId]]) REFERENCES {{%nodeArEagerLabels}}([[id]]) ON DELETE CASCADE)"
+        ]
+    },
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArScopeModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArQualifyJoinModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArQualifyModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArFormulaeModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArDocModels}}",
+        "DROP TABLE IF EXISTS {{%nodeArEagerOwnerLabels}}",
+        "DROP TABLE IF EXISTS {{%nodeArEagerLabels}}",
+        "DROP TABLE IF EXISTS {{%nodeArEagerDetails}}",
+        "DROP TABLE IF EXISTS {{%nodeArEagerOwners}}"
+    ],
+    "steps": {
+        "qualify": {
+            "hash": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`active` = TRUE",
+            "operator": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`title` LIKE '%Model%'",
+            "alreadyQualified": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`active` = TRUE",
+            "nestedOr": "SELECT * FROM `nodeArQualifyModels` WHERE (`nodeArQualifyModels`.`active` = TRUE) OR (`nodeArQualifyModels`.`languageId` = 'fr')",
+            "alias": "SELECT * FROM `nodeArQualifyModels` `t` WHERE t.`active` = TRUE",
+            "where": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`active` = TRUE",
+            "orWhere": "SELECT * FROM `nodeArQualifyModels` WHERE (`nodeArQualifyModels`.`active` = TRUE) OR (`nodeArQualifyModels`.`languageId` = 'fr')",
+            "not": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`active` <> TRUE",
+            "nestedAnd": "SELECT * FROM `nodeArQualifyModels` WHERE ((`nodeArQualifyModels`.`active` = TRUE) OR (`nodeArQualifyModels`.`id` > 1)) AND (title IS NOT NULL)",
+            "upperCaseOperator": "SELECT * FROM `nodeArQualifyModels` WHERE (`nodeArQualifyModels`.`active` = TRUE) OR (`nodeArQualifyModels`.`languageId` = 'fr')",
+            "string": "SELECT * FROM `nodeArQualifyModels` WHERE active = 1",
+            "expression": "SELECT * FROM `nodeArQualifyModels` WHERE `active` = 1",
+            "function": "SELECT * FROM `nodeArQualifyModels` WHERE LOWER(title) LIKE '%m%'",
+            "dotted": "SELECT * FROM `nodeArQualifyModels` WHERE `x`.`active` = TRUE",
+            "bracketed": "SELECT * FROM `nodeArQualifyModels` WHERE `active` = TRUE",
+            "between": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`id` BETWEEN 1 AND 3",
+            "in": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`id` IN (1, 2)",
+            "severalColumns": "SELECT * FROM `nodeArQualifyModels` WHERE (`nodeArQualifyModels`.`active` = TRUE) AND (`nodeArQualifyModels`.`languageId` = 'fr') AND (`x`.`title` = 'a')",
+            "fromAlias": "SELECT * FROM `nodeArQualifyModels` `m` WHERE m.`active` = TRUE",
+            "aliasAfterCondition": "SELECT * FROM `nodeArQualifyModels` `t` WHERE (`nodeArQualifyModels`.`active` = TRUE) AND (t.`title` = 'x')",
+            "fromAfterCondition": "SELECT * FROM `nodeArQualifyModels` `z` WHERE (`nodeArQualifyModels`.`active` = TRUE) AND (`nodeArQualifyModels`.`title` = 'x')",
+            "scope": "SELECT * FROM `nodeArQualifyModels` WHERE `nodeArQualifyModels`.`active` = TRUE",
+            "scopeAliased": "SELECT * FROM `nodeArQualifyModels` `t` WHERE t.`active` = FALSE",
+            "scopeJoined": "SELECT `nodeArQualifyModels`.* FROM `nodeArQualifyModels` INNER JOIN `nodeArQualifyJoinModels` ON `nodeArQualifyJoinModels`.`testModelId` = `nodeArQualifyModels`.`id` WHERE `nodeArQualifyModels`.`active` = TRUE"
+        },
+        "scope": {
+            "unknown": [
+                "BadMethodCallException",
+                "Unknown scope or method: TestScopableQuery::nonExistent()"
+            ],
+            "removed": [
+                "BadMethodCallException",
+                "Unknown scope or method: TestScopableQuery::active()"
+            ],
+            "active": "SELECT * FROM `nodeArScopeModels` WHERE `nodeArScopeModels`.`active` = TRUE",
+            "inactive": "SELECT * FROM `nodeArScopeModels` WHERE `nodeArScopeModels`.`active` = FALSE",
+            "withWhere": "SELECT * FROM `nodeArScopeModels` WHERE (`nodeArScopeModels`.`active` = TRUE) AND (`nodeArScopeModels`.`title` LIKE '%FR%')"
+        },
+        "formulae": {
+            "one": [
+                "(CHAR_LENGTH(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[title]], '')), LOWER(:search), ''))) \/ CHAR_LENGTH(:search)",
+                {
+                    ":search": "hello"
+                }
+            ],
+            "two": [
+                "(CHAR_LENGTH(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[title]], '')), LOWER(:search), ''))) \/ CHAR_LENGTH(:search) + (CHAR_LENGTH(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[languageId]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE({{%nodeArFormulaeModels}}.[[languageId]], '')), LOWER(:search), ''))) \/ CHAR_LENGTH(:search)",
+                {
+                    ":search": "ab"
+                }
+            ],
+            "aliased": [
+                "(CHAR_LENGTH(LOWER(COALESCE(t.[[title]], ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(t.[[title]], '')), LOWER(:search), ''))) \/ CHAR_LENGTH(:search)",
+                {}
+            ],
+            "none": [
+                "",
+                {}
+            ],
+            "sql": "SELECT `nodeArFormulaeModels`.*, (CHAR_LENGTH(LOWER(COALESCE(`nodeArFormulaeModels`.`title`, ''))) - CHAR_LENGTH(REPLACE(LOWER(COALESCE(`nodeArFormulaeModels`.`title`, '')), LOWER('hello'), ''))) \/ CHAR_LENGTH(:search) AS `relevance` FROM `nodeArFormulaeModels` HAVING `relevance` > 0 ORDER BY `relevance` DESC"
+        },
+        "doc": {
+            "qualified": "SELECT * FROM `nodeArDocModels` WHERE `nodeArDocModels`.`active` = TRUE",
+            "aliased": "SELECT * FROM `nodeArDocModels` `p` WHERE p.`active` = TRUE"
+        },
+        "eager": {
+            "hasOne": {
+                "owners": 50,
+                "populated": 50,
+                "related": 50,
+                "statements": [
+                    "SELECT * FROM `nodeArEagerOwners`",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40)",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (41, 42, 43, 44, 45, 46, 47, 48, 49, 50)"
+                ]
+            },
+            "withoutRelation": {
+                "owners": 50,
+                "populated": 0,
+                "related": 0,
+                "statements": [
+                    "SELECT * FROM `nodeArEagerOwners`"
+                ]
+            },
+            "defaultSize": {
+                "owners": 50,
+                "populated": 50,
+                "related": 50,
+                "statements": [
+                    "SELECT * FROM `nodeArEagerOwners`",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50)"
+                ]
+            },
+            "errors": {
+                "count": [
+                    "LogicException",
+                    "count() is not supported on a batched data reader."
+                ],
+                "indexBy": [
+                    "LogicException",
+                    "indexBy() is not supported on a batched data reader."
+                ],
+                "resultCallback": [
+                    "LogicException",
+                    "resultCallback() is not supported on a batched data reader."
+                ]
+            },
+            "hasMany": {
+                "owners": 50,
+                "populated": 50,
+                "related": 80,
+                "statements": [
+                    "SELECT * FROM `nodeArEagerOwners`",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40)",
+                    "SELECT * FROM `nodeArEagerDetails` WHERE `ownerId` IN (41, 42, 43, 44, 45, 46, 47, 48, 49, 50)"
+                ]
+            },
+            "via": {
+                "owners": 50,
+                "populated": 50,
+                "related": 80,
+                "statements": [
+                    "SELECT * FROM `nodeArEagerOwners`",
+                    "SELECT * FROM `nodeArEagerOwnerLabels` WHERE `ownerId` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)",
+                    "SELECT * FROM `nodeArEagerLabels` WHERE `id` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70)",
+                    "SELECT * FROM `nodeArEagerOwnerLabels` WHERE `ownerId` IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40)",
+                    "SELECT * FROM `nodeArEagerLabels` WHERE `id` IN (21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80)",
+                    "SELECT * FROM `nodeArEagerOwnerLabels` WHERE `ownerId` IN (41, 42, 43, 44, 45, 46, 47, 48, 49, 50)",
+                    "SELECT * FROM `nodeArEagerLabels` WHERE `id` IN (41, 42, 43, 44, 45, 46, 47, 48, 49, 50)"
+                ]
+            }
+        }
+    }
+}

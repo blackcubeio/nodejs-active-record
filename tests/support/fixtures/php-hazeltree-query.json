@@ -1,0 +1,1338 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArHazeltreeQueryNodes}}",
+        "CREATE TABLE {{%nodeArHazeltreeQueryNodes}} ([[id]] BIGINT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL, [[path]] VARCHAR(255) NOT NULL UNIQUE, [[left]] DOUBLE NOT NULL, [[right]] DOUBLE NOT NULL, [[level]] INT NOT NULL)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArHazeltreeQueryNodes}}"
+    ],
+    "table": "{{%nodeArHazeltreeQueryNodes}}",
+    "rows": [
+        {
+            "name": "Root A",
+            "path": "1",
+            "left": 1,
+            "right": 2,
+            "level": 1
+        },
+        {
+            "name": "Child A1",
+            "path": "1.1",
+            "left": 1.5,
+            "right": 1.6666666666666667,
+            "level": 2
+        },
+        {
+            "name": "Grandchild A1a",
+            "path": "1.1.1",
+            "left": 1.6,
+            "right": 1.625,
+            "level": 3
+        },
+        {
+            "name": "Grandchild A1b",
+            "path": "1.1.2",
+            "left": 1.625,
+            "right": 1.6363636363636365,
+            "level": 3
+        },
+        {
+            "name": "Child A2",
+            "path": "1.2",
+            "left": 1.6666666666666667,
+            "right": 1.75,
+            "level": 2
+        },
+        {
+            "name": "Child A3",
+            "path": "1.3",
+            "left": 1.75,
+            "right": 1.8,
+            "level": 2
+        },
+        {
+            "name": "Root B",
+            "path": "2",
+            "left": 2,
+            "right": 3,
+            "level": 1
+        },
+        {
+            "name": "Child B1",
+            "path": "2.1",
+            "left": 2.5,
+            "right": 2.6666666666666665,
+            "level": 2
+        }
+    ],
+    "steps": {
+        "nodes": {
+            "1": {
+                "values": {
+                    "path": "1",
+                    "left": 1,
+                    "right": 2,
+                    "level": 1
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": true,
+                "getLeft": 1,
+                "getRight": 2,
+                "getPath": "1",
+                "getLevel": 1,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1,
+                    2,
+                    "1",
+                    1
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "1.1": {
+                "values": {
+                    "path": "1.1",
+                    "left": 1.5,
+                    "right": 1.6666666666667,
+                    "level": 2
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 1.5,
+                "getRight": 1.6666666666667,
+                "getPath": "1.1",
+                "getLevel": 2,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1.5,
+                    1.6666666666667,
+                    "1.1",
+                    2
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "1.1.1": {
+                "values": {
+                    "path": "1.1.1",
+                    "left": 1.6,
+                    "right": 1.625,
+                    "level": 3
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 1.6,
+                "getRight": 1.625,
+                "getPath": "1.1.1",
+                "getLevel": 3,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1.6,
+                    1.625,
+                    "1.1.1",
+                    3
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "1.1.2": {
+                "values": {
+                    "path": "1.1.2",
+                    "left": 1.625,
+                    "right": 1.6363636363636,
+                    "level": 3
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 1.625,
+                "getRight": 1.6363636363636,
+                "getPath": "1.1.2",
+                "getLevel": 3,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1.625,
+                    1.6363636363636,
+                    "1.1.2",
+                    3
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "1.2": {
+                "values": {
+                    "path": "1.2",
+                    "left": 1.6666666666667,
+                    "right": 1.75,
+                    "level": 2
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 1.6666666666667,
+                "getRight": 1.75,
+                "getPath": "1.2",
+                "getLevel": 2,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1.6666666666667,
+                    1.75,
+                    "1.2",
+                    2
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "1.3": {
+                "values": {
+                    "path": "1.3",
+                    "left": 1.75,
+                    "right": 1.8,
+                    "level": 2
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 1.75,
+                "getRight": 1.8,
+                "getPath": "1.3",
+                "getLevel": 2,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    1.75,
+                    1.8,
+                    "1.3",
+                    2
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "2": {
+                "values": {
+                    "path": "2",
+                    "left": 2,
+                    "right": 3,
+                    "level": 1
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": true,
+                "getLeft": 2,
+                "getRight": 3,
+                "getPath": "2",
+                "getLevel": 1,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    2,
+                    3,
+                    "2",
+                    1
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            },
+            "2.1": {
+                "values": {
+                    "path": "2.1",
+                    "left": 2.5,
+                    "right": 2.6666666666667,
+                    "level": 2
+                },
+                "types": {
+                    "path": "string",
+                    "left": "double",
+                    "right": "double",
+                    "level": "integer"
+                },
+                "isRoot": false,
+                "getLeft": 2.5,
+                "getRight": 2.6666666666667,
+                "getPath": "2.1",
+                "getLevel": 2,
+                "isset": [
+                    true,
+                    true,
+                    true,
+                    true
+                ],
+                "get": [
+                    2.5,
+                    2.6666666666667,
+                    "2.1",
+                    2
+                ],
+                "propertyNames": [
+                    "id",
+                    "name",
+                    "left",
+                    "right",
+                    "path",
+                    "level"
+                ]
+            }
+        },
+        "new": {
+            "values": {
+                "path": null,
+                "left": null,
+                "right": null,
+                "level": null
+            },
+            "isRoot": false,
+            "isset": [
+                false,
+                false,
+                false,
+                false
+            ],
+            "canMove": {
+                "1": true,
+                ".1": false,
+                "": true
+            }
+        },
+        "canMove": {
+            "1.1": false,
+            "1.1.2": false,
+            "1.1.2.4": false,
+            "1.10": true,
+            "1": true,
+            "1.2": true,
+            "2": true,
+            "1.1.": false,
+            "": true
+        },
+        "protection": {
+            "setLeft": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$left. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "setRight": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$right. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "setPath": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$path. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "setLevel": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$level. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "callSetLeft": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$left. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "callSetPath": {
+                "failure": "Error",
+                "message": "Cannot set read-only tree property TreeNode::$path. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+            },
+            "callUnknown": {
+                "failure": "Error",
+                "message": "Call to undefined method TreeNode::getUnknown()"
+            },
+            "getUnknown": {
+                "failure": "Yiisoft\\ActiveRecord\\UnknownPropertyException",
+                "message": "Getting unknown property or relation: TreeNode::unknown"
+            },
+            "setUnknown": {
+                "failure": "Yiisoft\\ActiveRecord\\UnknownPropertyException",
+                "message": "Setting unknown property: TreeNode::unknown"
+            },
+            "issetUnknown": false,
+            "unchanged": {
+                "path": "1.2",
+                "left": 1.6666666666667,
+                "right": 1.75,
+                "level": 2
+            }
+        },
+        "unprotected": {
+            "setLeft": {
+                "value": 0.5
+            },
+            "setLeftString": {
+                "value": 0.25
+            },
+            "setLeftText": {
+                "value": 0
+            },
+            "setLeftNull": {
+                "value": null
+            },
+            "setRightInteger": {
+                "value": 3
+            },
+            "setLevelString": {
+                "value": 4
+            },
+            "setLevelFloat": {
+                "value": 2
+            },
+            "setLevelNull": {
+                "value": null
+            },
+            "setPath": {
+                "value": "3.4"
+            },
+            "callSetLeft": {
+                "failure": "Error",
+                "message": "Call to undefined method TreeNode::setLeft()"
+            },
+            "after": {
+                "path": "3.4",
+                "left": null,
+                "right": 3,
+                "level": null
+            },
+            "isRoot": false
+        },
+        "protectedAgain": {
+            "failure": "Error",
+            "message": "Cannot set read-only tree property TreeNode::$left. Use saveInto(), saveBefore() or saveAfter(), or protectHazeltree(false)."
+        },
+        "navigations": {
+            "none": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "noneReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2.1",
+                        "2",
+                        "1.3",
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1.1",
+                        "1"
+                    ]
+                }
+            },
+            "noneReverseNatural": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "nonePrevious": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2.1",
+                        "2",
+                        "1.3",
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1.1",
+                        "1"
+                    ]
+                }
+            },
+            "noneNext": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "noneOrdered": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `name` DESC",
+                    "paths": [
+                        "2",
+                        "1",
+                        "1.1.2",
+                        "1.1.1",
+                        "2.1",
+                        "1.3",
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "noneIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "relativeAlone": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "relativeReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2.1",
+                        "2",
+                        "1.3",
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1.1",
+                        "1"
+                    ]
+                }
+            },
+            "childrenWithoutNode": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "siblingsWithoutNode": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2.1",
+                        "2",
+                        "1.3",
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1.1",
+                        "1"
+                    ]
+                }
+            },
+            "roots": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`level` = 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "2"
+                    ]
+                }
+            },
+            "rootsPrevious": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`level` = 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2",
+                        "1"
+                    ]
+                }
+            },
+            "rootsReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`level` = 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2",
+                        "1"
+                    ]
+                }
+            },
+            "rootsFromNode": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`level` = 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "2"
+                    ]
+                }
+            },
+            "children": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenOfChild": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` < 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 3) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1.1",
+                        "1.1.2"
+                    ]
+                }
+            },
+            "childrenOfLeaf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` < 1.625) AND (`nodeArHazeltreeQueryNodes`.`level` = 4) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": []
+                }
+            },
+            "childrenIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenIncludeDescendantsIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` >= 1) AND (`nodeArHazeltreeQueryNodes`.`right` <= 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` >= 1) AND (`nodeArHazeltreeQueryNodes`.`right` <= 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "childrenNext": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenPrevious": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "childrenOrdered": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `name` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "childrenWhere": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`id` <> 5) AND (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.1"
+                    ]
+                }
+            },
+            "childrenAlias": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` `t` WHERE (t.`left` > 1) AND (t.`right` < 2) ORDER BY t.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenIncludeAncestors": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "parent": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` > 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1"
+                    ]
+                }
+            },
+            "parentOfGrandchild": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` > 1.625) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1"
+                    ]
+                }
+            },
+            "parentOfRoot": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1) AND (`nodeArHazeltreeQueryNodes`.`right` > 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 0) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": []
+                }
+            },
+            "parentIncludeAncestors": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` > 1.625) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1"
+                    ]
+                }
+            },
+            "parentIncludeAncestorsIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` <= 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` >= 1.625) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1"
+                    ]
+                }
+            },
+            "parentIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` <= 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` >= 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1"
+                    ]
+                }
+            },
+            "parentReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` > 1.625) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.1",
+                        "1"
+                    ]
+                }
+            },
+            "parentIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` > 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1"
+                    ]
+                }
+            },
+            "siblings": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` <> 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` <> 1.6666666666667) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsNext": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsPrevious": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.75) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "siblingsNextOfLast": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.8) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": []
+                }
+            },
+            "siblingsPreviousOfFirst": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.5) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": []
+                }
+            },
+            "siblingsNextIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.5) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsPreviousIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.8) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "siblingsNextIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.6666666666667) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsPreviousIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.75) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1.1"
+                    ]
+                }
+            },
+            "siblingsNextIncludeSelfIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.5) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "siblingsNextReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.3",
+                        "1.2"
+                    ]
+                }
+            },
+            "siblingsPreviousReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.75) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2"
+                    ]
+                }
+            },
+            "siblingsPreviousNatural": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.75) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1.2",
+                        "1.1"
+                    ]
+                }
+            },
+            "siblingsOfGrandchild": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` < 1.6666666666667) AND (`nodeArHazeltreeQueryNodes`.`level` = 3) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1.1",
+                        "1.1.2"
+                    ]
+                }
+            },
+            "rootSiblings": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` <> 1) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "2"
+                    ]
+                }
+            },
+            "rootSiblingsIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`level` = 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "2"
+                    ]
+                }
+            },
+            "rootSiblingsIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` <> 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "rootSiblingsNext": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` >= 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "2"
+                    ]
+                }
+            },
+            "rootSiblingsPrevious": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`right` <= 1) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": []
+                }
+            },
+            "rootSiblingsPreviousOfSecond": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`right` <= 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "1"
+                    ]
+                }
+            },
+            "rootSiblingsNextIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` >= 1) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "2"
+                    ]
+                }
+            },
+            "rootSiblingsPreviousIncludeSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`right` <= 3) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2",
+                        "1"
+                    ]
+                }
+            },
+            "rootSiblingsNextIncludeDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` >= 2 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingSelf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` <> 1.5 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingSelfOnRoot": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` <> 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingDescendants": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` > 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` < 1.6666666666667)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingDescendantsOnRoot": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingDescendantsOnLeaf": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` > 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` < 1.625)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingBoth": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` >= 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.6666666666667)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingBothOtherOrder": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` >= 1.5) AND (`nodeArHazeltreeQueryNodes`.`right` <= 1.6666666666667)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingBothOnRoot": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE NOT ((`nodeArHazeltreeQueryNodes`.`left` >= 1) AND (`nodeArHazeltreeQueryNodes`.`right` <= 2)) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "excludingReverse": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` <> 1.5 ORDER BY `nodeArHazeltreeQueryNodes`.`left` DESC",
+                    "paths": [
+                        "2.1",
+                        "2",
+                        "1.3",
+                        "1.2",
+                        "1.1.2",
+                        "1.1.1",
+                        "1"
+                    ]
+                }
+            },
+            "excludingThenChildren": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "childrenThenExcluding": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` <> 1 ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "modifiersFirst": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` <= 1.6) AND (`nodeArHazeltreeQueryNodes`.`right` >= 1.625) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1"
+                    ]
+                }
+            },
+            "directionFirst": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`left` >= 1.5) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1.1",
+                        "1.2",
+                        "1.3"
+                    ]
+                }
+            },
+            "newNodeChildren": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > NULL) AND (`nodeArHazeltreeQueryNodes`.`right` < NULL) AND (`nodeArHazeltreeQueryNodes`.`level` = 1) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": []
+                }
+            },
+            "newNodeParent": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` < NULL) AND (`nodeArHazeltreeQueryNodes`.`right` > NULL) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": []
+                }
+            },
+            "newNodeExcluding": {
+                "value": {
+                    "sql": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE `nodeArHazeltreeQueryNodes`.`left` IS NOT NULL ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+                    "paths": [
+                        "1",
+                        "1.1",
+                        "1.1.1",
+                        "1.1.2",
+                        "1.2",
+                        "1.3",
+                        "2",
+                        "2.1"
+                    ]
+                }
+            },
+            "newNodeSiblings": {
+                "failure": "TypeError",
+                "message": "Blackcube\\ActiveRecord\\Hazeltree\\Helpers\\TreeHelper::convert(): Argument #1 ($element) must be of type Blackcube\\ActiveRecord\\Hazeltree\\Helpers\\Matrix|string, null given"
+            }
+        },
+        "builtTwice": {
+            "first": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+            "second": "SELECT * FROM `nodeArHazeltreeQueryNodes` WHERE (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) AND (`nodeArHazeltreeQueryNodes`.`left` > 1) AND (`nodeArHazeltreeQueryNodes`.`right` < 2) AND (`nodeArHazeltreeQueryNodes`.`level` = 2) ORDER BY `nodeArHazeltreeQueryNodes`.`left`",
+            "paths": [
+                "1.1",
+                "1.2",
+                "1.3"
+            ],
+            "count": 3
+        },
+        "one": {
+            "siblingsNext": "1.2",
+            "siblingsPrevious": "1.2",
+            "parent": "1",
+            "parentOfRoot": null,
+            "lastChild": "1.3",
+            "lastRoot": "2"
+        }
+    }
+}

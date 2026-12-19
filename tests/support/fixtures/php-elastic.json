@@ -1,0 +1,369 @@
+{
+    "setup": [
+        "DROP TABLE IF EXISTS {{%nodeArElasticModels}}",
+        "CREATE TABLE {{%nodeArElasticModels}} ([[id]] INT PRIMARY KEY AUTO_INCREMENT, [[name]] VARCHAR(255) NOT NULL, [[elasticSchemaId]] BIGINT, [[_extras]] TEXT)"
+    ],
+    "teardown": [
+        "DROP TABLE IF EXISTS {{%nodeArElasticModels}}"
+    ],
+    "schemas": {
+        "plain": "{\"type\":\"object\",\"properties\":{\"description\":{\"type\":\"string\"},\"price\":{\"type\":\"number\"},\"active\":{\"type\":\"boolean\"}}}",
+        "metadata": "{\"type\":\"object\",\"properties\":{\"subject\":{\"type\":\"string\",\"title\":\"Message subject\",\"description\":\"Choose a relevant subject\",\"placeholder\":\"Information request\"},\"message\":{\"type\":\"string\",\"title\":\"Your message\",\"description\":\"Describe your request in detail\",\"placeholder\":\"Hello, I would like...\"},\"priority\":{\"type\":\"integer\",\"title\":\"Priority\",\"placeholder\":\"1\"},\"internal\":{\"type\":\"boolean\"},\"ctaUrl\":{\"type\":\"string\",\"format\":\"file\",\"fileType\":\"png,jpg\"}}}",
+        "values": "{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"count\":{\"type\":\"integer\"},\"ratio\":{\"type\":\"number\"},\"flag\":{\"type\":\"boolean\"},\"tags\":{\"type\":\"array\"},\"nested\":{\"type\":\"object\"},\"Mixed_Case\":{\"type\":\"string\"},\"nothing\":{\"type\":\"string\"}},\"required\":[\"title\"]}",
+        "broken": "{\"type\": \"object\", \"properties\": {\"a\": {\"type\": \"nope\"}}",
+        "notAnObject": "[1, 2]"
+    },
+    "steps": {
+        "written": {
+            "strings": {
+                "serialized": "{\"title\":\"\\u00e9\\/\\u00e8 \\\"q\\\" <b> & 'x' \\ud83d\\ude00 line\\nbreak \\\\ back\",\"Mixed_Case\":\"https:\\/\\/example.com\\/a?b=1&c=2\"}",
+                "raw": "{\"title\":\"\\u00e9\\/\\u00e8 \\\"q\\\" <b> & 'x' \\ud83d\\ude00 line\\nbreak \\\\ back\",\"Mixed_Case\":\"https:\\/\\/example.com\\/a?b=1&c=2\"}",
+                "values": {
+                    "title": "é/è \"q\" <b> & 'x' 😀 line\nbreak \\ back",
+                    "count": null,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": "https://example.com/a?b=1&c=2",
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"\\u00e9\\/\\u00e8 \\\"q\\\" <b> & 'x' \\ud83d\\ude00 line\\nbreak \\\\ back\",\"Mixed_Case\":\"https:\\/\\/example.com\\/a?b=1&c=2\"}"
+            },
+            "numbers": {
+                "serialized": "{\"title\":\"0\",\"count\":42,\"ratio\":19.99}",
+                "raw": "{\"title\":\"0\",\"count\":42,\"ratio\":19.99}",
+                "values": {
+                    "title": "0",
+                    "count": 42,
+                    "ratio": 19.99,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"0\",\"count\":42,\"ratio\":19.99}"
+            },
+            "smallAndLarge": {
+                "serialized": "{\"count\":-7,\"ratio\":0.30000000000000004,\"nested\":{\"big\":1.0e+25,\"small\":1.5e-7,\"negative\":-0.5}}",
+                "raw": "{\"count\":-7,\"ratio\":0.30000000000000004,\"nested\":{\"big\":1.0e+25,\"small\":1.5e-7,\"negative\":-0.5}}",
+                "values": {
+                    "title": null,
+                    "count": -7,
+                    "ratio": 0.30000000000000004,
+                    "flag": null,
+                    "tags": null,
+                    "nested": {
+                        "big": 1.0e+25,
+                        "small": 1.5e-7,
+                        "negative": -0.5
+                    },
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"count\":-7,\"ratio\":0.30000000000000004,\"nested\":{\"big\":1.0e+25,\"small\":1.5e-7,\"negative\":-0.5}}"
+            },
+            "booleansAndNull": {
+                "serialized": "{\"title\":\"\",\"flag\":true,\"nothing\":null}",
+                "raw": "{\"title\":\"\",\"flag\":true,\"nothing\":null}",
+                "values": {
+                    "title": "",
+                    "count": null,
+                    "ratio": null,
+                    "flag": true,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"\",\"flag\":true,\"nothing\":null}"
+            },
+            "arrays": {
+                "serialized": "{\"tags\":[\"a\",\"b\",\"\\u00e9\"],\"nested\":{\"k\":{\"x\":1,\"y\":[1,2]},\"empty\":[],\"flag\":false}}",
+                "raw": "{\"tags\":[\"a\",\"b\",\"\\u00e9\"],\"nested\":{\"k\":{\"x\":1,\"y\":[1,2]},\"empty\":[],\"flag\":false}}",
+                "values": {
+                    "title": null,
+                    "count": null,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": [
+                        "a",
+                        "b",
+                        "é"
+                    ],
+                    "nested": {
+                        "k": {
+                            "x": 1,
+                            "y": [
+                                1,
+                                2
+                            ]
+                        },
+                        "empty": [],
+                        "flag": false
+                    },
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"tags\":[\"a\",\"b\",\"\\u00e9\"],\"nested\":{\"k\":{\"x\":1,\"y\":[1,2]},\"empty\":[],\"flag\":false}}"
+            },
+            "schemaOrder": {
+                "serialized": "{\"title\":\"last set, first written\",\"count\":1,\"flag\":false}",
+                "raw": "{\"title\":\"last set, first written\",\"count\":1,\"flag\":false}",
+                "values": {
+                    "title": "last set, first written",
+                    "count": 1,
+                    "ratio": null,
+                    "flag": false,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"last set, first written\",\"count\":1,\"flag\":false}"
+            },
+            "caseInsensitive": {
+                "serialized": "{\"title\":\"upper\",\"count\":3,\"Mixed_Case\":\"lower\"}",
+                "raw": "{\"title\":\"upper\",\"count\":3,\"Mixed_Case\":\"lower\"}",
+                "values": {
+                    "title": "upper",
+                    "count": 3,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": "lower",
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"upper\",\"count\":3,\"Mixed_Case\":\"lower\"}"
+            },
+            "unknownFiltered": {
+                "serialized": "{\"title\":\"kept\",\"count\":6}",
+                "raw": "{\"title\":\"kept\",\"count\":6}",
+                "values": {
+                    "title": "kept",
+                    "count": 6,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"kept\",\"count\":6}"
+            },
+            "untouchedKeptAsRead": {
+                "serialized": "{ \"title\" : \"as is\",  \"unknown\": 1, \"ratio\": 2.50 }",
+                "raw": "{ \"title\" : \"as is\",  \"unknown\": 1, \"ratio\": 2.50 }",
+                "values": {
+                    "title": "as is",
+                    "count": null,
+                    "ratio": 2.5,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{ \"title\" : \"as is\",  \"unknown\": 1, \"ratio\": 2.50 }"
+            },
+            "onlyUnknown": {
+                "serialized": "[]",
+                "raw": "[]",
+                "values": {
+                    "title": null,
+                    "count": null,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "[]"
+            },
+            "withoutSchema": {
+                "serialized": "{\"free\":\"value\",\"list\":[1,2],\"path\":\"a\\/b\"}",
+                "raw": "{\"free\":\"value\",\"list\":[1,2],\"path\":\"a\\/b\"}",
+                "values": {},
+                "loadedRaw": "{\"free\":\"value\",\"list\":[1,2],\"path\":\"a\\/b\"}"
+            },
+            "setExtrasMethod": {
+                "serialized": "{\"description\":\"Via set_extras\",\"price\":9.5}",
+                "raw": "{\"description\":\"Via set_extras\",\"price\":9.5}",
+                "values": {
+                    "description": "Via set_extras",
+                    "price": 9.5,
+                    "active": null
+                },
+                "loadedRaw": "{\"description\":\"Via set_extras\",\"price\":9.5}"
+            },
+            "othersWrittenBack": {
+                "serialized": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}",
+                "raw": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}",
+                "values": {
+                    "title": "b",
+                    "count": null,
+                    "ratio": 2.5,
+                    "flag": null,
+                    "tags": [
+                        "x",
+                        "y"
+                    ],
+                    "nested": {
+                        "empty": [],
+                        "2": "b",
+                        "1": "c",
+                        "big": 9007199254740993,
+                        "float": 1.0e+17,
+                        "zero": 0
+                    },
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": "{\"title\":\"b\",\"ratio\":2.5,\"tags\":[\"x\",\"y\"],\"nested\":{\"empty\":[],\"2\":\"b\",\"1\":\"c\",\"big\":9007199254740993,\"float\":1.0e+17,\"zero\":-0}}"
+            },
+            "nothingSet": {
+                "serialized": null,
+                "raw": null,
+                "values": {
+                    "title": null,
+                    "count": null,
+                    "ratio": null,
+                    "flag": null,
+                    "tags": null,
+                    "nested": null,
+                    "Mixed_Case": null,
+                    "nothing": null
+                },
+                "loadedRaw": null
+            }
+        },
+        "model": {
+            "attributes": [
+                "description",
+                "price",
+                "active"
+            ],
+            "values": {
+                "description": null,
+                "price": null,
+                "active": null
+            },
+            "serialized": null,
+            "switchedAttributes": [
+                "title",
+                "count",
+                "ratio",
+                "flag",
+                "tags",
+                "nested",
+                "Mixed_Case",
+                "nothing"
+            ],
+            "switchedValues": {
+                "title": "second schema",
+                "count": null,
+                "ratio": null,
+                "flag": null,
+                "tags": null,
+                "nested": null,
+                "Mixed_Case": null,
+                "nothing": null
+            },
+            "switchedSerialized": "{\"title\":\"second schema\"}",
+            "withoutSchema": [
+                [],
+                null,
+                null,
+                true
+            ],
+            "broken": [
+                [],
+                false,
+                [
+                    "TypeError",
+                    "TestModel::getSchemaMetadata(): Return value must be of type array, null returned"
+                ],
+                [
+                    "TypeError",
+                    "TestModel::getSchemaMetadata(): Return value must be of type array, null returned"
+                ]
+            ],
+            "notAnObject": [
+                [],
+                false
+            ],
+            "missing": [
+                [],
+                true
+            ],
+            "issetBefore": [
+                false,
+                false,
+                true,
+                false
+            ],
+            "issetAfter": [
+                true,
+                false,
+                false
+            ],
+            "protected": [
+                "Error",
+                "Cannot set read-only elastic column TestModel::$_extras. Use individual properties instead."
+            ],
+            "protectedMethod": [
+                "Error",
+                "Cannot set read-only elastic column TestModel::$_extras. Use individual properties instead."
+            ],
+            "labels": {
+                "subject": "Message subject",
+                "message": "Your message",
+                "priority": "Priority"
+            },
+            "hints": {
+                "subject": "Choose a relevant subject",
+                "message": "Describe your request in detail"
+            },
+            "placeholders": {
+                "subject": "Information request",
+                "message": "Hello, I would like...",
+                "priority": "1"
+            },
+            "propertyLabels": {
+                "subject": "Message subject",
+                "internal": "Internal",
+                "ctaUrl": "Cta Url",
+                "imageAlt": "Image Alt",
+                "URLValue": " URLValue",
+                "aBCd": "A BCd",
+                "snake_case": "Snake_case",
+                "x": "X",
+                "already Spaced": "Already  Spaced",
+                "Capital": " Capital"
+            },
+            "propertyHints": [
+                "Choose a relevant subject",
+                "",
+                ""
+            ],
+            "propertyPlaceholders": [
+                "1",
+                ""
+            ]
+        },
+        "view": {
+            "fromName": "/base/my_test_schema.php",
+            "custom": "/base/my_custom_view.php",
+            "separators": "/base/my_custom_view_two.php",
+            "accents": "/base/Ete_specialA_voir.php",
+            "accentsInView": "/base/creme_brulee.php",
+            "acronym": "/base/h_t_m_l_bloc.php",
+            "spacesInName": "/base/hero_bloc.php",
+            "emptyView": "/base/kept_name.php",
+            "lowerCase": "/base/already_lower.php"
+        }
+    }
+}
