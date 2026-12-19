@@ -47,7 +47,7 @@ The query of the model must be a tree query: `relativeQuery()` is typed `ActiveQ
 
 - Each write of the tree runs in a transaction: an error in the middle of a move leaves the table as it was.
 - After `delete()` the model is new again and keeps its path.
-- Example (README, played by `tests/readme.spec.ts`): `home.save()` → `1`; `about.saveInto(home)` → `1.1`; `news.saveBefore(about)` → `1.1`, about is `1.2`; `contact.saveAfter('1.2')` → `1.3`; `news.delete()` → contact is `1.2`.
+- Example (played by `tests/readme.spec.ts`): `home.save()` → `1`; `about.saveInto(home)` → `1.1`; `news.saveBefore(about)` → `1.1`, about is `1.2`; `contact.saveAfter('1.2')` → `1.3`; `news.delete()` → contact is `1.2`.
 
 `canMove(targetPath: string): boolean`. Level helpers: `await getSubtreeDepth()`, `getMaxLevelIfMoveBefore(target)`, `getMaxLevelIfMoveAfter(target)`, `getMaxLevelIfMoveInto(target)`, `wouldExceedMaxLevel(target, 'before' | 'after' | 'into', maxLevel)` — another mode → `InvalidArgumentError: Invalid move mode: <mode>`.
 

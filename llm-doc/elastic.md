@@ -50,7 +50,8 @@ class Product extends AbstractElasticActiveRecord {
 |---|---|
 | `model.sku`, `model.get('sku')`, `model.getSku()` | the value from the JSON; names are case-insensitive, as in PHP |
 | `model.sku = 'A'`, `model.set('sku', 'A')`, `model.setSku('A')` | kept in memory, written at the next save |
-| a name the schema does not have, no member: read / write | `undefined` / `UnknownPropertyError` |
+| a name the schema does not have, no member: read / write, `set(name, value)` | `undefined` / `UnknownPropertyError: Setting unknown property: <Class>::<name>` |
+| a column of the table the model does not declare, in a row read | the row is refused: `UnknownPropertyError`, as in PHP — every column is declared on the model |
 | `model._extras` | the JSON as it would be written |
 | `model._extras = '{}'` | `Error: Cannot set read-only elastic column <Class>::$_extras. Use individual properties instead.` (`src/elastic/elastic.ts:520-526`); `protectElastic(false)` lifts it |
 | `model.elasticSchemaId = 3` | allowed; the property names are read again, the values kept in memory |
@@ -67,7 +68,7 @@ class Product extends AbstractElasticActiveRecord {
 | a property changed, schema set | the properties of the schema only |
 | a property changed, no schema | every value |
 
-A value that was not set again is rewritten the way PHP rewrites it (`phpJsonMembers()` of `@blackcube/nodejs-php-compat`): `{}` becomes `[]`, `2.50` becomes `2.5`, keys keep their order, an integer keeps all its digits. Example (README, played by `tests/readme.spec.ts`): `sku = 'A-12'`, `price = 25.5` → `_extras` holds `{"sku":"A-12","price":25.5}`.
+A value that was not set again is rewritten the way PHP rewrites it (`phpJsonMembers()` of `@blackcube/nodejs-php-compat`): `{}` becomes `[]`, `2.50` becomes `2.5`, keys keep their order, an integer keeps all its digits. Example (played by `tests/readme.spec.ts`): `sku = 'A-12'`, `price = 25.5` → `_extras` holds `{"sku":"A-12","price":25.5}`.
 
 ## Metadata
 

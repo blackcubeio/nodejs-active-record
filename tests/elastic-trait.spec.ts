@@ -597,4 +597,34 @@ dbDescribe('ElasticTraitCest', () => {
             expect(withSchema(new TestModel(), added).getElasticAttributes()).toEqual(['added']);
         });
     });
+
+    /**
+     * A name the model does not declare and the schema does not have does not exist: measured in PHP, a row with such
+     * a column, `set()` and the assignment raise `UnknownPropertyException: Setting unknown property: <Class>::<name>`.
+     */
+    describe('a name the model does not declare', () => {
+        it('refuses a row with a column the model does not declare, before the schema column', async () => {
+            await ensureTestData();
+            await connection.createCommand(`ALTER TABLE ${MODELS} ADD [[rank]] INT NOT NULL DEFAULT 1 AFTER [[title]]`).execute();
+            connection.getSchema().refresh();
+
+            const model = withSchema(new TestModel(), schemaId);
+
+            model.setTitle('With a column of its own');
+            model.setElasticValue('description', 'Kept');
+            await model.insert();
+
+            await expect(one(model.getId())).rejects.toThrow(new UnknownPropertyError('Setting unknown property: TestModel::rank'));
+        });
+
+        it('refuses set() and the assignment of a name that does not exist', async () => {
+            await ensureTestData();
+            const model = withSchema(new TestModel(), schemaId);
+
+            expect(() => model.set('unknown', 1)).toThrow(new UnknownPropertyError('Setting unknown property: TestModel::unknown'));
+            expect(() => Reflect.set(model, 'unknown', 1)).toThrow(new UnknownPropertyError('Setting unknown property: TestModel::unknown'));
+            expect(() => model.set('description', 'An elastic property')).not.toThrow();
+            expect(model.getElasticValues().description).toBe('An elastic property');
+        });
+    });
 });

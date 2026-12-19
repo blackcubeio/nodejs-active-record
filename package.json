@@ -4,6 +4,14 @@
     "description": "Blackcube active record: models and queries of models on @blackcube/nodejs-query, named scopes, Elastic (dynamic properties of a JSON column) and Hazeltree (trees on rational numbers)",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
+    "homepage": "https://github.com/blackcubeio/nodejs-active-record",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/blackcubeio/nodejs-active-record.git"
+    },
+    "bugs": {
+        "url": "https://github.com/blackcubeio/nodejs-active-record/issues"
+    },
     "type": "module",
     "module": "./dist/index.es.js",
     "main": "./dist/index.cjs",
@@ -16,7 +24,10 @@
         }
     },
     "files": [
-        "dist"
+        "dist",
+        "docs",
+        "llm-doc",
+        "CHANGELOG.md"
     ],
     "dependencies": {
         "@blackcube/nodejs-php-compat": "^1.0.0-beta07",
@@ -39,6 +50,7 @@
         "build": "rollup -c",
         "prebuild": "npm run clean && tsc --emitDeclarationOnly",
         "build:watch": "rollup -cw",
+        "prepublishOnly": "npm run build",
         "test": "node --env-file-if-exists=.env --experimental-vm-modules node_modules/jest/bin/jest.js"
     }
 }
