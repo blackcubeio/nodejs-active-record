@@ -30,8 +30,8 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/php-compat": "^1.0.0",
-        "@blackcube/query": "^1.0.0",
+        "@blackcube/php-compat": "^1.0",
+        "@blackcube/query": "^1.0",
         "ajv": "^8.20.0"
     },
     "devDependencies": {
