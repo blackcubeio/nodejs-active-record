@@ -54,6 +54,8 @@ const found = await Contact.query().where({ id: contact.id }).one();
 | Package | |
 |---|---|
 | [`blackcube/active-record`](https://packagist.org/packages/blackcube/active-record) ([GitHub](https://github.com/blackcubeio/active-record)) | the PHP original |
+| [`@blackcube/nestjs-active-record`](https://www.npmjs.com/package/@blackcube/nestjs-active-record) ([GitHub](https://github.com/blackcubeio/nestjs-active-record)) | the validation of the Elastic properties of these models in a NestJS application, errors by property |
+| [`blackcube-hazeltree`](https://crates.io/crates/blackcube-hazeltree) ([GitHub](https://github.com/blackcubeio/rust-hazeltree)) | the Hazeltree alone, for Rust |
 
 ## Tests
 
