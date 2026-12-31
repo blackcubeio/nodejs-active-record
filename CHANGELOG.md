@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
+- `package.json` declares its keywords: `active-record`, `orm`, `mysql`, `mariadb`, `json`, `tree`.
+- `@blackcube/php-compat` and `@blackcube/query` are required in `^1.0`.
+- The test suites run one after the other (`maxWorkers: 1`): run together on one database server, their hooks that
+  create the tables went past their time.
+
 ## [1.0.0] - 2026-12-19
 
 Initial release.
